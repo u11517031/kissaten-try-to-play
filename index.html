@@ -1,690 +1,551 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>英打遊戲 - 版本四：日式冰淇淋汽水篇（含通關紀錄）</title>
-  <style>
-    [hidden] { display: none !important; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昭和字律：復古喫茶店 (存檔紀錄版)</title>
+    <style>
+        :root {
+            --bg-color: #f4ece1;
+            --main-color: #8c2d19;
+            --accent-color: #d99b26;
+            --text-color: #362212;
+            --card-bg: #fff8f0;
+            --container-w: 680px;
+        }
 
-    :root {
-      font-family: system-ui, "Microsoft JhengHei", -apple-system, sans-serif;
-      
-      /* --- 日式冰淇淋汽水配色 --- */
-      --bg-soda-top: #e0f9f3;     /* 哈密瓜汽水透光淺綠 */
-      --bg-soda-bottom: #a2e8dd;  /* 汽水深處綠 */
-      
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --card-bg: rgba(255, 255, 255, 0.88);
-      
-      --cherry-color: #ff4d6d;    /* 頂端鮮紅櫻桃 */
-      --cream-white: #fffdfa;     /* 香草冰淇淋白 */
-      --melon-green: #2ec4b6;     /* 汽水綠 */
-      
-      --text-main: #1b4943;
-      --text-muted: #4a7c75;
-      
-      --key-default: #ffffff;
-      --key-active: #ffb4a2;     /* 按對時粉嫩冰淇淋色 */
-    }
+        * { box-sizing: border-box; user-select: none; }
 
-    * { box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(180deg, var(--bg-soda-top) 0%, var(--bg-soda-bottom) 100%);
-      color: var(--text-main);
-      padding: 16px;
-    }
+        h1 { color: var(--main-color); margin: 0 0 4px 0; font-size: 1.8rem; text-shadow: 1px 1px 0px var(--accent-color); }
+        .subtitle { font-size: 0.9rem; margin-bottom: 16px; color: #7d5a44; font-weight: bold; }
 
-    /* 頂部導覽區 */
-    header {
-      width: 100%;
-      max-width: 560px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      z-index: 10;
-    }
+        /* 登入 / 暱稱詢問彈窗 (Modal) */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(54, 34, 18, 0.75);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000;
+        }
+        .modal-box {
+            background: var(--card-bg); border: 4px solid var(--main-color);
+            border-radius: 16px; box-shadow: 8px 8px 0px var(--main-color);
+            padding: 28px; width: 90%; max-width: 420px; text-align: center;
+        }
+        .modal-box h2 { color: var(--main-color); margin-top: 0; }
+        .modal-box p { font-size: 0.95rem; line-height: 1.5; color: #5c4033; }
+        .nickname-input {
+            width: 85%; padding: 10px 14px; font-size: 1.1rem;
+            border: 2px solid var(--main-color); border-radius: 8px;
+            text-align: center; margin: 12px 0; outline: none;
+        }
+        .modal-btns { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
 
-    .btn-back, .btn-record {
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 8px 14px;
-      background: var(--card-bg);
-      border-radius: 20px;
-      border: 2px solid var(--glass-border);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    .btn-back:hover, .btn-record:hover { transform: scale(1.05); }
+        /* 儀表板 */
+        .dashboard {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+            background: var(--card-bg); padding: 10px 20px; border-radius: 12px;
+            border: 2px solid var(--main-color); box-shadow: 4px 4px 0px var(--main-color);
+            margin-bottom: 16px; font-weight: bold; font-size: 0.95rem; align-items: center;
+        }
+        .switch-user-btn {
+            background: #e8d8c8; border: 1.5px solid var(--main-color);
+            border-radius: 6px; padding: 4px 10px; font-size: 0.85rem;
+            cursor: pointer; font-weight: bold; color: var(--main-color);
+        }
+        .switch-user-btn:hover { background: var(--accent-color); color: #fff; }
 
-    .score-board {
-      font-size: 16px;
-      font-weight: 800;
-      background: var(--card-bg);
-      padding: 6px 16px;
-      border-radius: 20px;
-      border: 2px solid var(--glass-border);
-    }
+        .game-container {
+            width: 100%; max-width: var(--container-w); background: var(--card-bg);
+            border: 3px solid var(--main-color); border-radius: 16px;
+            box-shadow: 6px 6px 0px var(--main-color); padding: 20px; position: relative;
+        }
 
-    /* 玩家暱稱狀態列 */
-    .player-bar {
-      width: 100%;
-      max-width: 560px;
-      background: var(--card-bg);
-      border: 2px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 8px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-    }
+        .tab-buttons { display: flex; gap: 10px; margin-bottom: 16px; }
+        .tab-btn {
+            flex: 1; padding: 12px; border: 2px solid var(--main-color);
+            background: var(--bg-color); color: var(--text-color);
+            font-weight: bold; font-size: 0.95rem; cursor: pointer; border-radius: 8px;
+        }
+        .tab-btn.active { background: var(--main-color); color: white; box-shadow: 2px 2px 0px var(--accent-color); }
 
-    .player-stats {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
+        .game-panel { display: none; flex-direction: column; align-items: center; min-height: 460px; }
+        .game-panel.active { display: flex; }
 
-    /* 遊戲掉落主區域（汽水杯容器風格） */
-    #game-container {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      height: 360px;
-      background: rgba(255, 255, 255, 0.45);
-      border: 4px solid var(--glass-border);
-      border-radius: 24px 24px 40px 40px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 12px 30px rgba(46, 196, 182, 0.2);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
+        .customer-box {
+            background: #e8d8c8; border-radius: 12px; border: 2px solid var(--main-color);
+            padding: 12px 16px; width: 100%; text-align: center; margin-bottom: 12px;
+        }
+        .order-speech { font-size: 1.25rem; color: var(--main-color); font-weight: bold; margin-top: 4px; }
 
-    /* 氣泡背景小微動態 */
-    .bg-bubble {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 50%;
-      bottom: -20px;
-      animation: rise 6s infinite ease-in;
-      pointer-events: none;
-    }
-    @keyframes rise {
-      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
-      100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
-    }
+        .stage {
+            width: 100%; height: 160px; background: #fdf6ec; border: 2px dashed #d2b48c;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            position: relative; margin-bottom: 12px; overflow: hidden;
+        }
 
-    /* 掉落中的甜點/字母物件 */
-    .falling-item {
-      position: absolute;
-      width: 54px;
-      height: 54px;
-      background: var(--cream-white);
-      border: 3px solid var(--melon-green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--text-main);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-      transition: top 0.05s linear;
-      z-index: 5;
-    }
-    .falling-item::before {
-      content: "🍒";
-      position: absolute;
-      top: -14px;
-      font-size: 16px;
-    }
+        .target-word { font-size: 1.8rem; letter-spacing: 2px; margin: 6px 0 10px 0; font-weight: bold; }
+        .target-word .matched { color: #2e7d32; text-decoration: underline; text-underline-offset: 4px; }
+        .target-word .unmatched { color: #888; }
 
-    /* 消除時的爆破氣泡動畫 */
-    .pop-effect {
-      position: absolute;
-      pointer-events: none;
-      animation: pop 0.45s forwards ease-out;
-      font-size: 28px;
-      z-index: 6;
-    }
-    @keyframes pop {
-      0% { transform: scale(0.5); opacity: 1; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
+        .text-input {
+            width: 80%; padding: 10px; font-size: 1.2rem; border: 2px solid var(--main-color);
+            border-radius: 8px; text-align: center; outline: none; background: #fff;
+        }
+        .feedback { height: 24px; margin-top: 6px; font-weight: bold; color: var(--main-color); font-size: 0.95rem; }
 
-    /* 控制面板與滑桿 */
-    .controls {
-      width: 100%;
-      max-width: 560px;
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      border: 2px solid var(--glass-border);
-    }
-    .control-group { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+        .keyboard-guide { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 480px; margin-top: 10px; }
+        .kb-row { display: flex; justify-content: center; gap: 4px; }
+        .key {
+            padding: 8px 0; width: 38px; background: #e8d8c8; border: 1px solid var(--main-color);
+            border-radius: 4px; font-size: 0.85rem; font-weight: bold; text-align: center;
+        }
+        .key.active { background: var(--accent-color); color: white; transform: scale(1.15); border-color: #8c2d19; }
 
-    /* 虛擬鍵盤 */
-    .keyboard {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      flex-wrap: wrap;
-      max-width: 560px;
-    }
-    .key {
-      background: var(--key-default);
-      border: 2px solid var(--glass-border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--text-main);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.08);
-      transition: all 0.1s;
-    }
-    .key.active {
-      background: var(--key-active);
-      color: #fff;
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.1);
-    }
+        /* 餐點 CSS 動畫 */
+        .glass-soda { width: 60px; height: 110px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 16px 16px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
+        .soda-syrup { position: absolute; bottom: 0; width: 100%; height: 0%; background: #2e7d32; transition: height 0.3s; }
+        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.7); transition: height 0.3s; }
+        .soda-cherry { position: absolute; top: 4px; left: 20px; width: 18px; height: 18px; background: #d32f2f; border-radius: 50%; opacity: 0; transform: scale(0); transition: all 0.3s; }
 
-    /* 按鈕樣式 */
-    .btn-main {
-      font-weight: 800;
-      font-size: 15px;
-      padding: 9px 20px;
-      border-radius: 20px;
-      border: none;
-      background: var(--cherry-color);
-      color: white;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
-      transition: transform 0.15s;
-    }
-    .btn-main:hover { transform: scale(1.05); }
+        .pudding-plate { width: 110px; height: 16px; background: #ddd; border-radius: 50%; border: 2px solid #888; position: relative; display: flex; justify-content: center; align-items: flex-end; }
+        .pudding-body { position: absolute; bottom: 6px; width: 70px; height: 0px; background: #ffeb3b; border-radius: 12px 12px 4px 4px; border: 2px solid var(--main-color); transition: height 0.3s; overflow: hidden; }
+        .pudding-caramel { position: absolute; top: 0; width: 100%; height: 0%; background: #5d4037; transition: height 0.3s; }
 
-    .btn-sub {
-      font-weight: 700;
-      font-size: 14px;
-      padding: 8px 16px;
-      border-radius: 20px;
-      border: 2px solid var(--melon-green);
-      background: white;
-      color: var(--text-main);
-      cursor: pointer;
-    }
+        .glass-coffee { width: 55px; height: 115px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 12px 12px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
+        .coffee-liquid { position: absolute; bottom: 0; width: 100%; height: 0%; background: #3e2723; transition: height 0.3s; }
 
-    /* 彈出視窗 Modal（暱稱詢問 / 結算 / 歷史紀錄） */
-    .modal {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(6px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      z-index: 20;
-      overflow-y: auto;
-    }
+        .pancake-stack { position: relative; width: 100px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+        .pancake { width: 80px; height: 14px; background: #f57c00; border: 2px solid var(--main-color); border-radius: 10px; margin-top: -4px; opacity: 0; transition: opacity 0.3s; }
 
-    .nickname-input {
-      font: inherit;
-      font-size: 16px;
-      padding: 10px 14px;
-      border: 2px solid var(--melon-green);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 260px;
-      margin: 10px 0 14px;
-      text-align: center;
-      outline: none;
-    }
-    .nickname-input:focus { border-color: var(--cherry-color); }
+        .sundae-glass { width: 65px; height: 120px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 24px 24px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
+        .sundae-sauce { position: absolute; bottom: 0; width: 100%; height: 0%; background: #e91e63; transition: height 0.3s; }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+        /* 黑膠唱片機 */
+        .vinyl-record { width: 80px; height: 80px; background: #111; border-radius: 50%; border: 4px solid var(--accent-color); display: flex; align-items: center; justify-content: center; animation: spin 2.5s linear infinite paused; margin-bottom: 8px; }
+        .vinyl-record.playing { animation-play-state: running; }
+        .vinyl-center { width: 24px; height: 24px; background: var(--main-color); border-radius: 50%; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* 紀錄表格 */
-    .record-list {
-      width: 100%;
-      max-height: 190px;
-      overflow-y: auto;
-      background: #f4fcfb;
-      border: 1px solid #cceee8;
-      border-radius: 12px;
-      padding: 8px;
-      margin: 10px 0 14px;
-      font-size: 13px;
-      text-align: left;
-    }
-    .record-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 8px;
-      border-bottom: 1px dashed #c8ebe5;
-    }
-    .record-item:last-child { border-bottom: none; }
-    .badge-pass {
-      color: #0f766e;
-      font-weight: 800;
-    }
-    .badge-retry {
-      color: #e11d48;
-      font-weight: 700;
-    }
-  </style>
+        .shop-item { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px; background: #e8d8c8; border-radius: 10px; border: 2px solid var(--main-color); }
+        .btn { background: var(--accent-color); border: 2px solid var(--main-color); padding: 8px 16px; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+        .btn-secondary { background: #e8d8c8; color: var(--text-color); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; border-color: #999; }
+
+        /* 紀錄列表 */
+        .record-list { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        .record-list th, .record-list td { border: 1.5px solid var(--main-color); padding: 8px; text-align: center; }
+        .record-list th { background: #e8d8c8; color: var(--main-color); }
+    </style>
 </head>
 <body>
 
-  <header>
-    <a href="../index.html" class="btn-back">🔙 回首頁</a>
-    <div class="score-board">🍨 得分: <span id="score">0</span> / 10</div>
-    <button type="button" class="btn-record" onclick="openRecordsModal()">🏆 通關紀錄</button>
-  </header>
-
-  <!-- 當前玩家資訊列 -->
-  <div class="player-bar">
-    <span>玩家：<strong id="current-player-label">未設定</strong></span>
-    <span class="player-stats" id="current-player-stats">輸入暱稱即可保存通關紀錄</span>
-  </div>
-
-  <div id="game-container">
-    <!-- 背景浮動氣泡 -->
-    <div class="bg-bubble" style="left: 10%; width: 15px; height: 15px; animation-duration: 5s;"></div>
-    <div class="bg-bubble" style="left: 30%; width: 22px; height: 22px; animation-duration: 7s; animation-delay: 1s;"></div>
-    <div class="bg-bubble" style="left: 65%; width: 12px; height: 12px; animation-duration: 4s; animation-delay: 2s;"></div>
-    <div class="bg-bubble" style="left: 85%; width: 18px; height: 18px; animation-duration: 6s; animation-delay: 0.5s;"></div>
-
-    <!-- 遊戲中產生的掉落物件 -->
-    <div id="item-layer"></div>
-
-    <!-- 1. 遊戲前：詢問是否輸入暱稱 Modal -->
-    <div id="nickname-modal" class="modal" hidden>
-      <h2 style="margin: 0 0 6px;">🍹 要輸入暱稱嗎？</h2>
-      <p style="font-size: 14px; color: var(--text-muted); margin: 0 0 8px;">
-        輸入相同的暱稱，下次重開網頁就能找回通關紀錄！
-      </p>
-      <input id="nickname-input" class="nickname-input" type="text" maxlength="16" placeholder="例如：小華、小明">
-      <div id="found-record-hint" style="font-size: 13px; color: #0f766e; font-weight: 700; min-height: 1.4em; margin-bottom: 10px;"></div>
-      <div class="btn-row">
-        <button type="button" class="btn-main" onclick="confirmNicknameAndStart()">使用暱稱開始</button>
-        <button type="button" class="btn-sub" onclick="startAsGuest()">先略過（訪客遊玩）</button>
-      </div>
-    </div>
-
-    <!-- 2. 遊戲結束結算 Modal -->
-    <div id="end-modal" class="modal" hidden>
-      <h2 style="font-size: 28px; margin: 0 0 6px;" id="end-title">🍨 練習完成！</h2>
-      <p style="font-size: 17px; font-weight: 700; margin: 0 0 6px;">最終得分：<span id="final-score">0</span> / 10 分</p>
-      <p id="save-status" style="font-size: 13px; color: var(--text-muted); margin: 0 0 18px;"></p>
-      <div class="btn-row">
-        <button type="button" class="btn-main" onclick="startGameDirect()">再喝一杯汽水</button>
-        <button type="button" class="btn-sub" onclick="openNicknameModal()">切換暱稱</button>
-      </div>
-    </div>
-
-    <!-- 3. 查詢歷史通關紀錄 Modal -->
-    <div id="records-modal" class="modal" hidden>
-      <h2 style="margin: 0 0 6px;">🏆 歷史通關紀錄</h2>
-      <div style="display:flex; gap:8px; width:100%; max-width:340px; justify-content:center; margin-top:4px;">
-        <input id="search-nickname" class="nickname-input" style="margin:0; padding:6px 12px; font-size:14px;" type="text" placeholder="輸入暱稱查詢紀錄">
-        <button type="button" class="btn-sub" onclick="renderRecords()">查詢</button>
-      </div>
-      <div id="record-summary" style="font-size: 13px; color: var(--text-muted); margin-top: 8px; font-weight: 700;"></div>
-      <div id="record-list" class="record-list"></div>
-      <button type="button" class="btn-main" onclick="closeRecordsModal()">關閉</button>
-    </div>
-  </div>
-
-  <div class="controls">
-    <div class="control-group">
-      <label for="speed-range">掉落時間:</label>
-      <input type="range" id="speed-range" min="3" max="14" value="8">
-      <span id="speed-val">8</span> 秒
-    </div>
-    <div class="btn-row">
-      <button type="button" class="btn-sub" onclick="openNicknameModal()">👤 暱稱</button>
-      <button id="start-btn" type="button" class="btn-main" onclick="handleStartClick()">開始遊戲 🍹</button>
-    </div>
-  </div>
-
-  <!-- 10鍵鍵盤區 -->
-  <div class="keyboard">
-    <div class="key" id="key-A">A</div>
-    <div class="key" id="key-S">S</div>
-    <div class="key" id="key-D">D</div>
-    <div class="key" id="key-F">F</div>
-    <div class="key" id="key-G">G</div>
-    <div class="key" id="key-H">H</div>
-    <div class="key" id="key-J">J</div>
-    <div class="key" id="key-K">K</div>
-    <div class="key" id="key-L">L</div>
-    <div class="key" id="key-;">;</div>
-  </div>
-
-  <script>
-    const KEYS = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';'];
-    const STORAGE_KEY = 'cream_soda_typing_records_v4';
-    const PASS_SCORE = 6; // 滿 6 分視為「通關」
-
-    let score = 0;
-    let totalRounds = 0;
-    let currentKey = '';
-    let gameInterval = null;
-    let itemTop = 0;
-    let isPlaying = false;
-    let currentNickname = ''; // 空字串代表未設定或訪客
-
-    const speedRange = document.getElementById('speed-range');
-    const speedVal = document.getElementById('speed-val');
-    const scoreEl = document.getElementById('score');
-    const itemLayer = document.getElementById('item-layer');
-    const nicknameModal = document.getElementById('nickname-modal');
-    const nicknameInput = document.getElementById('nickname-input');
-    const foundRecordHint = document.getElementById('found-record-hint');
-    const endModal = document.getElementById('end-modal');
-    const recordsModal = document.getElementById('records-modal');
-    const finalScoreEl = document.getElementById('final-score');
-    const endTitle = document.getElementById('end-title');
-    const saveStatus = document.getElementById('save-status');
-    const playerLabel = document.getElementById('current-player-label');
-    const playerStats = document.getElementById('current-player-stats');
-
-    // --- 讀取與儲存 localStorage 工具 ---
-    function loadAllRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveAllRecords(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function updatePlayerBar() {
-      if (!currentNickname) {
-        playerLabel.textContent = '訪客（不保存紀錄）';
-        playerStats.textContent = '點「暱稱」可載入舊紀錄';
-        return;
-      }
-      const all = loadAllRecords();
-      const list = all[currentNickname] || [];
-      playerLabel.textContent = currentNickname;
-
-      if (list.length === 0) {
-        playerStats.textContent = '新玩家！完成回合後將自動紀錄';
-      } else {
-        const best = Math.max(...list.map(r => r.score));
-        const passes = list.filter(r => r.passed).length;
-        playerStats.textContent = `最高分：${best} 分｜已通關 ${passes} 次（共 ${list.length} 場）`;
-      }
-    }
-
-    // 即時提示該暱稱是否有舊紀錄
-    nicknameInput.addEventListener('input', () => {
-      const name = nicknameInput.value.trim();
-      if (!name) {
-        foundRecordHint.textContent = '';
-        return;
-      }
-      const all = loadAllRecords();
-      const list = all[name] || [];
-      if (list.length > 0) {
-        const best = Math.max(...list.map(r => r.score));
-        foundRecordHint.textContent = `✨ 找到「${name}」的紀錄！共玩過 ${list.length} 次，最高 ${best} 分`;
-      } else {
-        foundRecordHint.textContent = `🍦 歡迎新朋友「${name}」！`;
-      }
-    });
-
-    // --- 視窗控制 ---
-    function hideAllModals() {
-      nicknameModal.hidden = true;
-      endModal.hidden = true;
-      recordsModal.hidden = true;
-    }
-
-    function handleStartClick() {
-      // 每次開始前若還沒輸入暱稱，先詢問是否要輸入
-      if (!currentNickname) {
-        openNicknameModal();
-      } else {
-        startGameDirect();
-      }
-    }
-
-    function openNicknameModal() {
-      isPlaying = false;
-      clearInterval(gameInterval);
-      hideAllModals();
-      nicknameInput.value = currentNickname;
-      nicknameInput.dispatchEvent(new Event('input'));
-      nicknameModal.hidden = false;
-      nicknameInput.focus();
-    }
-
-    function confirmNicknameAndStart() {
-      const name = nicknameInput.value.trim();
-      currentNickname = name;
-      updatePlayerBar();
-      startGameDirect();
-    }
-
-    function startAsGuest() {
-      currentNickname = '';
-      updatePlayerBar();
-      startGameDirect();
-    }
-
-    function openRecordsModal() {
-      isPlaying = false;
-      clearInterval(gameInterval);
-      hideAllModals();
-      document.getElementById('search-nickname').value = currentNickname;
-      renderRecords();
-      recordsModal.hidden = false;
-    }
-
-    function closeRecordsModal() {
-      recordsModal.hidden = true;
-    }
-
-    function renderRecords() {
-      const query = document.getElementById('search-nickname').value.trim();
-      const all = loadAllRecords();
-      const listEl = document.getElementById('record-list');
-      const summaryEl = document.getElementById('record-summary');
-
-      if (!query) {
-        const names = Object.keys(all);
-        if (names.length === 0) {
-          summaryEl.textContent = '目前還沒有任何遊玩紀錄';
-          listEl.innerHTML = '<div style="text-align:center;color:#6c8e88;padding:12px;">先輸入暱稱玩一場試試看吧！</div>';
-          return;
-        }
-        summaryEl.textContent = `這台電腦共有 ${names.length} 位玩家的紀錄`;
-        listEl.innerHTML = names.map(name => {
-          const games = all[name];
-          const best = Math.max(...games.map(g => g.score));
-          const passes = games.filter(g => g.passed).length;
-          return `<div class="record-item" style="cursor:pointer;" onclick="document.getElementById('search-nickname').value='${name.replace(/'/g, "\\'")}';renderRecords();">
-            <span><strong>${name}</strong>（共 ${games.length} 場）</span>
-            <span>最高 ${best} 分｜通關 ${passes} 次</span>
-          </div>`;
-        }).join('');
-        return;
-      }
-
-      const list = all[query] || [];
-      if (list.length === 0) {
-        summaryEl.textContent = `找不到「${query}」的紀錄`;
-        listEl.innerHTML = '<div style="text-align:center;color:#6c8e88;padding:12px;">尚未有通關紀錄</div>';
-        return;
-      }
-
-      const best = Math.max(...list.map(r => r.score));
-      const passes = list.filter(r => r.passed).length;
-      summaryEl.textContent = `「${query}」最高分：${best} 分｜通關 ${passes} 次（共 ${list.length} 場）`;
-
-      listEl.innerHTML = [...list].reverse().map(r => `
-        <div class="record-item">
-          <span>${r.time}（${r.speed}秒）</span>
-          <span>${r.score}/10 分 <span class="${r.passed ? 'badge-pass' : 'badge-retry'}">${r.passed ? '✅ 通關' : '再接再厲'}</span></span>
+    <!-- 暱稱登入視窗 -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-box">
+            <h2>☕ 歡迎光臨昭和喫茶店</h2>
+            <p>請問要輸入您的<strong>暱稱</strong>來保存或讀取通關紀錄嗎？<br><small>(下次開啟網頁輸入相同暱稱即可接續進度！)</small></p>
+            <input type="text" id="nickname-input" class="nickname-input" placeholder="輸入暱稱 (例如: 小明)" maxlength="12">
+            <div id="login-msg" style="font-size:0.85rem; color:#2e7d32; height:18px; font-weight:bold;"></div>
+            <div class="modal-btns">
+                <button class="btn" id="confirm-login-btn">開始 / 讀取紀錄</button>
+                <button class="btn btn-secondary" id="guest-login-btn">先不輸入 (訪客)</button>
+            </div>
         </div>
-      `).join('');
-    }
+    </div>
 
-    // --- 遊戲核心邏輯 ---
-    speedRange.addEventListener('input', (e) => {
-      speedVal.textContent = e.target.value;
-    });
+    <h1>☕ 昭和字律：復古喫茶店</h1>
+    <div class="subtitle">Show Typing Kissaten — Auto-Save Edition</div>
 
-    function startGameDirect() {
-      hideAllModals();
-      score = 0;
-      totalRounds = 0;
-      scoreEl.textContent = score;
-      isPlaying = true;
-      nextTurn();
-    }
+    <div class="dashboard">
+        <div>👤 玩家: <span id="player-name">訪客</span></div>
+        <div>💰 營業額: <span id="money">0</span> 円</div>
+        <div>🏆 通關數: <span id="cleared-count">0</span> 道</div>
+        <div>⭐ 正確率: <span id="accuracy">100</span>%</div>
+        <button class="switch-user-btn" id="switch-user-btn">切換暱稱</button>
+    </div>
 
-    function nextTurn() {
-      if (totalRounds >= 10) {
-        endGame();
-        return;
-      }
-      
-      totalRounds++;
-      itemLayer.innerHTML = '';
-      currentKey = KEYS[Math.floor(Math.random() * KEYS.length)];
-      
-      document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
-      const keyEl = document.getElementById(`key-${currentKey}`);
-      if (keyEl) keyEl.classList.add('active');
+    <div class="game-container">
+        <div class="tab-buttons">
+            <button class="tab-btn active" id="btn-cafe">🍮 喫茶店經營</button>
+            <button class="tab-btn" id="btn-music">🎷 黑膠唱片機</button>
+            <button class="tab-btn" id="btn-records">📜 通關紀錄表</button>
+        </div>
 
-      const item = document.createElement('div');
-      item.className = 'falling-item';
-      item.textContent = currentKey;
-      
-      const containerWidth = document.getElementById('game-container').clientWidth - 62;
-      const randomX = Math.floor(Math.random() * Math.max(containerWidth, 1));
-      item.style.left = `${randomX}px`;
-      item.style.top = '0px';
-      itemLayer.appendChild(item);
+        <!-- 模式一：經營 -->
+        <div id="cafe-panel" class="game-panel active">
+            <div class="customer-box">
+                <div>👤 顧客點餐：</div>
+                <div class="order-speech" id="customer-order">Melon Soda (冰淇淋蘇打)</div>
+            </div>
+            <div class="stage" id="stage"></div>
+            <div class="target-word" id="cafe-target"></div>
+            <input type="text" class="text-input" id="cafe-input" placeholder="直接打英文（全小寫即可）..." autocomplete="off">
+            <div class="feedback" id="cafe-feedback"></div>
+            <div class="keyboard-guide">
+                <div class="kb-row" id="kb-row-1"></div>
+                <div class="kb-row" id="kb-row-2"></div>
+                <div class="kb-row" id="kb-row-3"></div>
+            </div>
+        </div>
 
-      itemTop = 0;
-      const duration = parseInt(speedRange.value, 10) * 1000;
-      const stepTime = 50;
-      const maxTop = document.getElementById('game-container').clientHeight - 60;
-      const stepDist = maxTop / (duration / stepTime);
+        <!-- 模式二：黑膠 -->
+        <div id="music-panel" class="game-panel">
+            <div id="shop-view" style="width: 100%;">
+                <p style="text-align: center; font-weight: bold;">唱片行 (請先透過經營賺取 100 円)</p>
+                <div class="shop-item">
+                    <div>
+                        <strong>📀 City Pop 單曲: "Plastic Love"</strong><br>
+                        <small>難度：★★☆ | 價格：100 円</small>
+                    </div>
+                    <button class="btn" id="buy-btn">購買黑膠唱片</button>
+                </div>
+            </div>
+            <div id="music-view" style="display: none; width: 100%; text-align: center;">
+                <div style="display: flex; justify-content: center;">
+                    <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
+                </div>
+                <div style="font-weight: bold; margin-bottom: 8px;">🎵 正在播放：Plastic Love</div>
+                <div class="target-word" id="music-target"></div>
+                <input type="text" class="text-input" id="music-input" placeholder="輸入歌詞..." autocomplete="off">
+                <div class="feedback" id="music-feedback"></div>
+            </div>
+        </div>
 
-      clearInterval(gameInterval);
-      gameInterval = setInterval(() => {
-        if (!isPlaying) return;
-        itemTop += stepDist;
-        item.style.top = `${itemTop}px`;
+        <!-- 模式三：所有玩家紀錄表 -->
+        <div id="records-panel" class="game-panel">
+            <h3 style="margin: 0 0 8px 0; color: var(--main-color);">📜 本機玩家通關排行榜</h3>
+            <p style="font-size: 0.85rem; margin: 0 0 10px 0; color: #666;">資料已自動儲存在此瀏覽器中，重開網頁仍會保留。</p>
+            <table class="record-list">
+                <thead>
+                    <tr>
+                        <th>玩家暱稱</th>
+                        <th>營業額 (円)</th>
+                        <th>完成餐點數</th>
+                        <th>已購黑膠</th>
+                        <th>正確率</th>
+                    </tr>
+                </thead>
+                <tbody id="records-tbody"></tbody>
+            </table>
+        </div>
+    </div>
 
-        if (itemTop >= maxTop) {
-          clearInterval(gameInterval);
-          nextTurn();
+    <script>
+        const STORAGE_KEY = "showa_kissaten_saves_v1";
+
+        // 當前玩家資料
+        let currentUser = null; // null 代表訪客（不存檔）
+        let money = 0;
+        let clearedCount = 0;
+        let totalTyped = 0;
+        let correctTyped = 0;
+        let hasRecord = false;
+
+        let currentCafeIndex = 0;
+        let currentMusicIndex = 0;
+
+        const cafeOrders = [
+            { id: 'soda', text: "melon soda", display: "Melon Soda (冰淇淋蘇打)", reward: 40 },
+            { id: 'pudding', text: "caramel pudding", display: "Caramel Pudding (焦糖布丁)", reward: 50 },
+            { id: 'coffee', text: "iced coffee", display: "Iced Coffee (特調冰咖啡)", reward: 35 },
+            { id: 'pancake', text: "hot pancake", display: "Hot Pancake (經典手工鬆餅)", reward: 60 },
+            { id: 'sundae', text: "strawberry sundae", display: "Strawberry Sundae (草莓聖代)", reward: 55 }
+        ];
+
+        const lyrics = [
+            "don't worry about it",
+            "i'm just playing games",
+            "dance to the plastic beat",
+            "showa retro night cafe"
+        ];
+
+        // --- 存檔 / 讀檔系統 (localStorage) ---
+        function getAllSaves() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
         }
-      }, stepTime);
-    }
 
-    window.addEventListener('keydown', (e) => {
-      // 在輸入暱稱時不要觸發遊戲按鍵
-      if (!isPlaying || e.target.tagName === 'INPUT') return;
-      
-      let pressedKey = e.key.toUpperCase();
-      if (e.key === ';') pressedKey = ';';
-
-      if (pressedKey === currentKey) {
-        score++;
-        scoreEl.textContent = score;
-        
-        const item = document.querySelector('.falling-item');
-        if (item) {
-          const pop = document.createElement('div');
-          pop.className = 'pop-effect';
-          pop.textContent = '✨🫧';
-          pop.style.left = item.style.left;
-          pop.style.top = item.style.top;
-          itemLayer.appendChild(pop);
+        function saveCurrentProgress() {
+            if (!currentUser) return; // 訪客模式不寫入存檔
+            const saves = getAllSaves();
+            saves[currentUser] = {
+                money,
+                clearedCount,
+                totalTyped,
+                correctTyped,
+                hasRecord,
+                lastPlayed: new Date().toLocaleString('zh-TW')
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saves));
         }
 
-        clearInterval(gameInterval);
-        setTimeout(nextTurn, 200);
-      }
-    });
+        function loadPlayer(name) {
+            currentUser = name;
+            const saves = getAllSaves();
+            if (name && saves[name]) {
+                const data = saves[name];
+                money = data.money || 0;
+                clearedCount = data.clearedCount || 0;
+                totalTyped = data.totalTyped || 0;
+                correctTyped = data.correctTyped || 0;
+                hasRecord = !!data.hasRecord;
+            } else {
+                // 新玩家或訪客歸零
+                money = 0;
+                clearedCount = 0;
+                totalTyped = 0;
+                correctTyped = 0;
+                hasRecord = false;
+                if (name) saveCurrentProgress();
+            }
 
-    function endGame() {
-      isPlaying = false;
-      clearInterval(gameInterval);
-      itemLayer.innerHTML = '';
-      document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+            // 更新 UI 狀態
+            document.getElementById('player-name').innerText = name ? name : "訪客 (未存檔)";
+            document.getElementById('login-modal').style.display = 'none';
+            if (hasRecord) {
+                document.getElementById('shop-view').style.display = 'none';
+                document.getElementById('music-view').style.display = 'block';
+                loadMusicTarget();
+            } else {
+                document.getElementById('shop-view').style.display = 'block';
+                document.getElementById('music-view').style.display = 'none';
+            }
+            updateDisplay();
+            loadCafeTarget();
+            document.getElementById('cafe-input').focus();
+        }
 
-      const passed = score >= PASS_SCORE;
-      endTitle.textContent = passed ? '🎉 恭喜通關！' : '🍨 練習完成！';
-      finalScoreEl.textContent = score;
+        function renderRecordsTable() {
+            const saves = getAllSaves();
+            const tbody = document.getElementById('records-tbody');
+            tbody.innerHTML = '';
+            const names = Object.keys(saves);
+            if (names.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5">目前尚無存檔紀錄</td></tr>`;
+                return;
+            }
+            names.forEach(name => {
+                const d = saves[name];
+                const acc = d.totalTyped === 0 ? 100 : Math.round((d.correctTyped / d.totalTyped) * 100);
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${name}</strong></td>
+                        <td>${d.money}</td>
+                        <td>${d.clearedCount}</td>
+                        <td>${d.hasRecord ? '✅ 已擁有' : '—'}</td>
+                        <td>${acc}%</td>
+                    </tr>`;
+            });
+        }
 
-      if (currentNickname) {
-        const all = loadAllRecords();
-        if (!all[currentNickname]) all[currentNickname] = [];
-        all[currentNickname].push({
-          score,
-          passed,
-          speed: Number(speedRange.value),
-          time: new Date().toLocaleString('zh-TW', {
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit'
-          })
+        // 登入彈窗事件
+        document.getElementById('nickname-input').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            const saves = getAllSaves();
+            const msg = document.getElementById('login-msg');
+            if (val && saves[val]) {
+                msg.innerText = `✨ 找到「${val}」的存檔！(營業額 ${saves[val].money} 円)`;
+            } else {
+                msg.innerText = '';
+            }
         });
-        saveAllRecords(all);
-        updatePlayerBar();
-        saveStatus.textContent = `已為「${currentNickname}」保存本次紀錄！`;
-      } else {
-        saveStatus.textContent = '（目前為訪客模式，紀錄未保存；點「切換暱稱」即可保存）';
-      }
 
-      endModal.hidden = false;
-    }
+        document.getElementById('confirm-login-btn').addEventListener('click', () => {
+            const val = document.getElementById('nickname-input').value.trim();
+            if (!val) {
+                alert("請輸入暱稱，或點擊「先不輸入 (訪客)」喔！");
+                return;
+            }
+            loadPlayer(val);
+        });
 
-    updatePlayerBar();
-  </script>
+        document.getElementById('guest-login-btn').addEventListener('click', () => loadPlayer(null));
+
+        document.getElementById('switch-user-btn').addEventListener('click', () => {
+            document.getElementById('nickname-input').value = currentUser || '';
+            document.getElementById('login-msg').innerText = '';
+            document.getElementById('login-modal').style.display = 'flex';
+        });
+
+        // --- 鍵盤 UI ---
+        const row1 = ["q","w","e","r","t","y","u","i","o","p"];
+        const row2 = ["a","s","d","f","g","h","j","k","l"];
+        const row3 = ["z","x","c","v","b","n","m"];
+
+        function initKeyboardUI() {
+            const create = (arr, id) => {
+                const el = document.getElementById(id);
+                el.innerHTML = '';
+                arr.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'key'; div.id = `key-${c}`; div.innerText = c;
+                    el.appendChild(div);
+                });
+            };
+            create(row1, 'kb-row-1'); create(row2, 'kb-row-2'); create(row3, 'kb-row-3');
+        }
+
+        function updateKeyboardGuide(nextChar) {
+            document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+            if (nextChar) {
+                const el = document.getElementById(`key-${nextChar.toLowerCase()}`);
+                if (el) el.classList.add('active');
+            }
+        }
+
+        // --- 頁籤切換 ---
+        document.getElementById('btn-cafe').addEventListener('click', () => switchMode('cafe'));
+        document.getElementById('btn-music').addEventListener('click', () => switchMode('music'));
+        document.getElementById('btn-records').addEventListener('click', () => switchMode('records'));
+
+        function switchMode(mode) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`btn-${mode}`).classList.add('active');
+            document.getElementById(`${mode}-panel`).classList.add('active');
+
+            if (mode === 'cafe') document.getElementById('cafe-input').focus();
+            if (mode === 'music' && hasRecord) {
+                document.getElementById('vinyl').classList.add('playing');
+                document.getElementById('music-input').focus();
+            } else {
+                document.getElementById('vinyl').classList.remove('playing');
+            }
+            if (mode === 'records') renderRecordsTable();
+        }
+
+        // --- 經營模式邏輯 ---
+        function loadCafeTarget() {
+            const order = cafeOrders[currentCafeIndex];
+            document.getElementById('customer-order').innerText = order.display;
+            renderStage(order.id);
+            renderTarget('cafe-target', order.text, '');
+            document.getElementById('cafe-input').value = '';
+            updateKeyboardGuide(order.text[0]);
+        }
+
+        function renderStage(id) {
+            const s = document.getElementById('stage');
+            if (id === 'soda') s.innerHTML = `<div class="glass-soda"><div class="soda-syrup" id="st-1"></div><div class="soda-water" id="st-2"></div><div class="soda-cherry" id="st-3"></div></div>`;
+            else if (id === 'pudding') s.innerHTML = `<div class="pudding-plate"><div class="pudding-body" id="st-1"><div class="pudding-caramel" id="st-2"></div></div></div>`;
+            else if (id === 'coffee') s.innerHTML = `<div class="glass-coffee"><div class="coffee-liquid" id="st-1"></div></div>`;
+            else if (id === 'pancake') s.innerHTML = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div></div>`;
+            else if (id === 'sundae') s.innerHTML = `<div class="sundae-glass"><div class="sundae-sauce" id="st-1"></div></div>`;
+        }
+
+        function updateStageAnimation(id, p) {
+            if (id === 'soda') {
+                document.getElementById('st-1').style.height = `${Math.min(p*100,30)}%`;
+                document.getElementById('st-2').style.height = `${Math.min(p*100,85)}%`;
+                if (p >= 1) { document.getElementById('st-3').style.opacity = '1'; document.getElementById('st-3').style.transform = 'scale(1)'; }
+            } else if (id === 'pudding') {
+                document.getElementById('st-1').style.height = `${Math.min(p*70,55)}px`;
+                document.getElementById('st-2').style.height = `${Math.min(p*100,40)}%`;
+            } else if (id === 'coffee' || id === 'sundae') {
+                document.getElementById('st-1').style.height = `${Math.min(p*100,85)}%`;
+            } else if (id === 'pancake') {
+                if (p > 0.2) document.getElementById('p1').style.opacity = '1';
+                if (p > 0.5) document.getElementById('p2').style.opacity = '1';
+                if (p > 0.8) document.getElementById('p3').style.opacity = '1';
+            }
+        }
+
+        document.getElementById('cafe-input').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const target = cafeOrders[currentCafeIndex].text;
+            totalTyped++;
+            if (target.startsWith(val)) {
+                correctTyped++;
+                renderTarget('cafe-target', target, val);
+                document.getElementById('cafe-feedback').innerText = '';
+                updateStageAnimation(cafeOrders[currentCafeIndex].id, val.length / target.length);
+                updateKeyboardGuide(target[val.length] || '');
+
+                if (val === target) {
+                    const reward = cafeOrders[currentCafeIndex].reward;
+                    money += reward;
+                    clearedCount++;
+                    saveCurrentProgress(); // 即時自動存檔！
+                    document.getElementById('cafe-feedback').innerText = `✨ 完成！獲得 ${reward} 円 (進度已自動存檔)`;
+                    currentCafeIndex = (currentCafeIndex + 1) % cafeOrders.length;
+                    updateDisplay();
+                    setTimeout(loadCafeTarget, 600);
+                }
+            } else {
+                document.getElementById('cafe-feedback').innerText = "❌ 按錯字母囉，請繼續輸入小寫！";
+            }
+            updateDisplay();
+        });
+
+        // --- 音遊購買與打字 ---
+        document.getElementById('buy-btn').addEventListener('click', () => {
+            if (money >= 100) {
+                money -= 100;
+                hasRecord = true;
+                saveCurrentProgress();
+                updateDisplay();
+                document.getElementById('shop-view').style.display = 'none';
+                document.getElementById('music-view').style.display = 'block';
+                document.getElementById('vinyl').classList.add('playing');
+                loadMusicTarget();
+            } else {
+                alert("營業額不足 100 円！");
+            }
+        });
+
+        function loadMusicTarget() {
+            renderTarget('music-target', lyrics[currentMusicIndex], '');
+            document.getElementById('music-input').value = '';
+        }
+
+        document.getElementById('music-input').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const target = lyrics[currentMusicIndex];
+            totalTyped++;
+            if (target.startsWith(val)) {
+                correctTyped++;
+                renderTarget('music-target', target, val);
+                if (val === target) {
+                    money += 50;
+                    clearedCount++;
+                    saveCurrentProgress();
+                    document.getElementById('music-feedback').innerText = "🎶 完成！+50 円 (已存檔)";
+                    currentMusicIndex = (currentMusicIndex + 1) % lyrics.length;
+                    updateDisplay();
+                    setTimeout(loadMusicTarget, 600);
+                }
+            }
+            updateDisplay();
+        });
+
+        function renderTarget(id, target, input) {
+            document.getElementById(id).innerHTML = `<span class="matched">${target.substring(0, input.length)}</span><span class="unmatched">${target.substring(input.length)}</span>`;
+        }
+
+        function updateDisplay() {
+            document.getElementById('money').innerText = money;
+            document.getElementById('cleared-count').innerText = clearedCount;
+            document.getElementById('accuracy').innerText = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+        }
+
+        initKeyboardUI();
+        updateDisplay();
+        loadCafeTarget();
+    </script>
 </body>
 </html>
