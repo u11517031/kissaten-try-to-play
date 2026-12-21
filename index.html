@@ -3,149 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>英打喫茶店 </title>
+    <title>英打喫茶店 | 昭和復古打字遊戲</title>
     <style>
         :root {
+            /* 保留原本的主要色調 */
             --bg-color: #f4ece1;
             --main-color: #8c2d19;
             --accent-color: #d99b26;
             --text-color: #362212;
             --card-bg: #fff8f0;
-            --container-w: 680px;
+            --wood-dark: #5c3a21;
+            --wood-light: #a67b5b;
+            --tile-color: #efe2d1;
+            --container-w: 720px;
         }
 
         * { box-sizing: border-box; user-select: none; }
 
         body {
-            font-family: 'Courier New', Courier, monospace, "Microsoft JhengHei", sans-serif;
+            font-family: 'Courier New', Courier, "Microsoft JhengHei", sans-serif;
             background-color: var(--bg-color);
+            /* 復古喫茶店壁紙微紋理 */
+            background-image: 
+                radial-gradient(rgba(140, 45, 25, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(217, 155, 38, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
+            padding: 16px 20px 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
         }
 
-        h1 { color: var(--main-color); margin: 0 0 4px 0; font-size: 1.8rem; text-shadow: 1px 1px 0px var(--accent-color); }
-        .subtitle { font-size: 0.9rem; margin-bottom: 16px; color: #7d5a44; font-weight: bold; }
+        /* 昭和招牌標題 */
+        .signboard {
+            text-align: center;
+            margin-bottom: 14px;
+            padding: 10px 28px;
+            background: var(--card-bg);
+            border: 3px solid var(--main-color);
+            border-radius: 14px;
+            box-shadow: 0 4px 0 var(--main-color), inset 0 0 0 3px var(--accent-color);
+            position: relative;
+        }
 
-        /* 登入 / 暱稱詢問彈窗 (Modal) */
+        h1 {
+            color: var(--main-color);
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0px rgba(217, 155, 38, 0.4);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            margin-top: 4px;
+            color: #7d5a44;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* 登入 / 暱稱詢問彈窗 */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(54, 34, 18, 0.75);
+            background: rgba(54, 34, 18, 0.78);
             display: flex; align-items: center; justify-content: center;
             z-index: 1000;
+            backdrop-filter: blur(2px);
         }
         .modal-box {
-            background: var(--card-bg); border: 4px solid var(--main-color);
-            border-radius: 16px; box-shadow: 8px 8px 0px var(--main-color);
-            padding: 28px; width: 90%; max-width: 420px; text-align: center;
+            background: var(--card-bg);
+            border: 4px solid var(--main-color);
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px var(--main-color), inset 0 0 0 4px var(--accent-color);
+            padding: 28px 24px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
         }
-        .modal-box h2 { color: var(--main-color); margin-top: 0; }
-        .modal-box p { font-size: 0.95rem; line-height: 1.5; color: #5c4033; }
+        .modal-box h2 { color: var(--main-color); margin-top: 0; letter-spacing: 1px; }
+        .modal-box p { font-size: 0.95rem; line-height: 1.6; color: #5c4033; }
         .nickname-input {
             width: 85%; padding: 10px 14px; font-size: 1.1rem;
             border: 2px solid var(--main-color); border-radius: 8px;
             text-align: center; margin: 12px 0; outline: none;
+            background: #fff;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
         }
-        .modal-btns { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+        .modal-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
 
         /* 儀表板 */
         .dashboard {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
-            background: var(--card-bg); padding: 10px 20px; border-radius: 12px;
-            border: 2px solid var(--main-color); box-shadow: 4px 4px 0px var(--main-color);
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+            background: var(--card-bg); padding: 10px 22px; border-radius: 50px;
+            border: 2.5px solid var(--main-color);
+            box-shadow: 4px 4px 0px var(--main-color);
             margin-bottom: 16px; font-weight: bold; font-size: 0.95rem; align-items: center;
         }
-        .switch-user-btn {
-            background: #e8d8c8; border: 1.5px solid var(--main-color);
-            border-radius: 6px; padding: 4px 10px; font-size: 0.85rem;
-            cursor: pointer; font-weight: bold; color: var(--main-color);
+        .stat-pill {
+            padding: 2px 8px;
+            border-right: 1.5px dashed #d2b48c;
         }
-        .switch-user-btn:hover { background: var(--accent-color); color: #fff; }
+        .stat-pill:last-of-type { border-right: none; }
+        .switch-user-btn {
+            background: var(--accent-color); border: 2px solid var(--main-color);
+            border-radius: 20px; padding: 4px 12px; font-size: 0.85rem;
+            cursor: pointer; font-weight: bold; color: #fff;
+            box-shadow: 0 2px 0 var(--main-color);
+            transition: transform 0.1s;
+        }
+        .switch-user-btn:active { transform: translateY(2px); box-shadow: none; }
 
+        /* 主遊戲外框（含昭和紅白遮雨棚） */
         .game-container {
             width: 100%; max-width: var(--container-w); background: var(--card-bg);
-            border: 3px solid var(--main-color); border-radius: 16px;
-            box-shadow: 6px 6px 0px var(--main-color); padding: 20px; position: relative;
+            border: 3.5px solid var(--main-color); border-radius: 16px;
+            box-shadow: 7px 7px 0px var(--main-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 復古條紋遮雨棚 */
+        .awning {
+            height: 22px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--main-color) 0px,
+                var(--main-color) 28px,
+                #fff8f0 28px,
+                #fff8f0 56px
+            );
+            border-bottom: 3px solid var(--main-color);
+            box-shadow: 0 3px 6px rgba(54, 34, 18, 0.18);
+        }
+
+        .game-body {
+            padding: 18px 20px 22px;
         }
 
         .tab-buttons { display: flex; gap: 10px; margin-bottom: 16px; }
         .tab-btn {
-            flex: 1; padding: 12px; border: 2px solid var(--main-color);
+            flex: 1; padding: 11px; border: 2.5px solid var(--main-color);
             background: var(--bg-color); color: var(--text-color);
-            font-weight: bold; font-size: 0.95rem; cursor: pointer; border-radius: 8px;
+            font-weight: bold; font-size: 0.95rem; cursor: pointer; border-radius: 10px;
+            box-shadow: 0 3px 0 var(--main-color);
+            transition: all 0.12s;
         }
-        .tab-btn.active { background: var(--main-color); color: white; box-shadow: 2px 2px 0px var(--accent-color); }
+        .tab-btn.active {
+            background: var(--main-color); color: #fff8f0;
+            box-shadow: 0 3px 0 var(--accent-color);
+            transform: translateY(-1px);
+        }
+        .tab-btn:active { transform: translateY(2px); box-shadow: none; }
 
-        .game-panel { display: none; flex-direction: column; align-items: center; min-height: 460px; }
+        .game-panel { display: none; flex-direction: column; align-items: center; min-height: 470px; }
         .game-panel.active { display: flex; }
 
+        /* 顧客對話氣泡 */
         .customer-box {
-            background: #e8d8c8; border-radius: 12px; border: 2px solid var(--main-color);
-            padding: 12px 16px; width: 100%; text-align: center; margin-bottom: 12px;
+            background: #fff;
+            border-radius: 14px;
+            border: 2.5px solid var(--main-color);
+            padding: 10px 18px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 12px;
+            position: relative;
+            box-shadow: 3px 3px 0px rgba(140, 45, 25, 0.15);
         }
-        .order-speech { font-size: 1.25rem; color: var(--main-color); font-weight: bold; margin-top: 4px; }
+        .customer-box::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 50%; transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--main-color) transparent transparent;
+        }
+        .order-speech { font-size: 1.25rem; color: var(--main-color); font-weight: bold; margin-top: 2px; }
 
+        /* 昭和喫茶店吧台舞台（磁磚牆 + 木紋櫃台） */
         .stage {
-            width: 100%; height: 160px; background: #fdf6ec; border: 2px dashed #d2b48c;
-            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            width: 100%; height: 185px;
+            background-color: var(--tile-color);
+            background-image:
+                linear-gradient(rgba(140, 45, 25, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(140, 45, 25, 0.08) 1px, transparent 1px);
+            background-size: 32px 20px;
+            border: 3px solid var(--main-color);
+            border-radius: 12px;
+            display: flex; align-items: flex-end; justify-content: center;
             position: relative; margin-bottom: 12px; overflow: hidden;
+            padding-bottom: 26px;
+            box-shadow: inset 0 6px 14px rgba(54, 34, 18, 0.12);
+        }
+        /* 溫暖吊燈光暈 */
+        .stage::before {
+            content: '';
+            position: absolute;
+            top: -30px; left: 50%; transform: translateX(-50%);
+            width: 240px; height: 140px;
+            background: radial-gradient(circle, rgba(217, 155, 38, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        /* 木質吧台桌面 */
+        .stage::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 28px;
+            background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-dark) 100%);
+            border-top: 3px solid var(--main-color);
+        }
+        .item-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            filter: drop-shadow(0 4px 4px rgba(54,34,18,0.22));
         }
 
-        .target-word { font-size: 1.8rem; letter-spacing: 2px; margin: 6px 0 10px 0; font-weight: bold; }
-        .target-word .matched { color: #2e7d32; text-decoration: underline; text-underline-offset: 4px; }
-        .target-word .unmatched { color: #888; }
+        /* 打字文字區 */
+        .target-word {
+            font-size: 1.9rem; letter-spacing: 3px; margin: 4px 0 8px 0;
+            font-weight: bold;
+            background: #fff;
+            padding: 4px 18px;
+            border-radius: 8px;
+            border: 2px dashed #d2b48c;
+        }
+        .target-word .matched { color: #2e7d32; text-decoration: underline; text-underline-offset: 5px; }
+        .target-word .unmatched { color: #a89888; }
 
         .text-input {
-            width: 80%; padding: 10px; font-size: 1.2rem; border: 2px solid var(--main-color);
-            border-radius: 8px; text-align: center; outline: none; background: #fff;
+            width: 82%; padding: 10px 14px; font-size: 1.2rem;
+            border: 2.5px solid var(--main-color); border-radius: 10px;
+            text-align: center; outline: none; background: #fff;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
         }
+        .text-input:focus { border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(217,155,38,0.25); }
         .feedback { height: 24px; margin-top: 6px; font-weight: bold; color: var(--main-color); font-size: 0.95rem; }
 
-        .keyboard-guide { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 480px; margin-top: 10px; }
-        .kb-row { display: flex; justify-content: center; gap: 4px; }
-        .key {
-            padding: 8px 0; width: 38px; background: #e8d8c8; border: 1px solid var(--main-color);
-            border-radius: 4px; font-size: 0.85rem; font-weight: bold; text-align: center;
+        /* 復古打字機風格虛擬鍵盤 */
+        .keyboard-guide {
+            display: flex; flex-direction: column; gap: 5px;
+            width: 100%; max-width: 490px; margin-top: 10px;
+            background: #e8d8c8;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--main-color);
         }
-        .key.active { background: var(--accent-color); color: white; transform: scale(1.15); border-color: #8c2d19; }
+        .kb-row { display: flex; justify-content: center; gap: 5px; }
+        .key {
+            padding: 7px 0; width: 38px;
+            background: #fff8f0;
+            border: 2px solid var(--main-color);
+            border-radius: 6px;
+            font-size: 0.85rem; font-weight: bold; text-align: center;
+            box-shadow: 0 2px 0 var(--main-color);
+            transition: all 0.08s;
+        }
+        .key.active {
+            background: var(--accent-color); color: white;
+            transform: translateY(-2px) scale(1.08);
+            border-color: var(--main-color);
+            box-shadow: 0 3px 0 var(--main-color);
+        }
 
-        /* 餐點 CSS 動畫 */
-        .glass-soda { width: 60px; height: 110px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 16px 16px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
+        /* 精緻化 5 款餐點動畫 */
+        /* 1. 哈密瓜蘇打 */
+        .glass-soda {
+            width: 68px; height: 118px; border: 4px solid var(--main-color); border-top: none;
+            border-radius: 4px 4px 18px 18px; position: relative;
+            background: rgba(255,255,255,0.75); overflow: hidden;
+        }
+        .glass-soda::after {
+            content: ''; position: absolute; top: 8px; left: 8px; width: 6px; height: 85%;
+            background: rgba(255,255,255,0.5); border-radius: 4px; z-index: 4;
+        }
         .soda-syrup { position: absolute; bottom: 0; width: 100%; height: 0%; background: #2e7d32; transition: height 0.3s; }
-        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.7); transition: height 0.3s; }
-        .soda-cherry { position: absolute; top: 4px; left: 20px; width: 18px; height: 18px; background: #d32f2f; border-radius: 50%; opacity: 0; transform: scale(0); transition: all 0.3s; }
+        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.85); transition: height 0.3s; }
+        .soda-cherry {
+            position: absolute; top: 6px; left: 22px; width: 20px; height: 20px;
+            background: radial-gradient(circle at 6px 6px, #ff6b6b, #c62828);
+            border-radius: 50%; border: 1.5px solid #5c1818;
+            opacity: 0; transform: scale(0); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 5;
+        }
+        .soda-cherry::before {
+            content: ''; position: absolute; top: -10px; left: 9px; width: 2px; height: 11px;
+            background: #5c3a21; transform: rotate(18deg);
+        }
 
-        .pudding-plate { width: 110px; height: 16px; background: #ddd; border-radius: 50%; border: 2px solid #888; position: relative; display: flex; justify-content: center; align-items: flex-end; }
-        .pudding-body { position: absolute; bottom: 6px; width: 70px; height: 0px; background: #ffeb3b; border-radius: 12px 12px 4px 4px; border: 2px solid var(--main-color); transition: height 0.3s; overflow: hidden; }
-        .pudding-caramel { position: absolute; top: 0; width: 100%; height: 0%; background: #5d4037; transition: height 0.3s; }
+        /* 2. 焦糖布丁 */
+        .pudding-plate {
+            width: 126px; height: 18px; background: #fff8f0; border-radius: 50%;
+            border: 3px solid var(--main-color); position: relative;
+            display: flex; justify-content: center; align-items: flex-end;
+        }
+        .pudding-body {
+            position: absolute; bottom: 8px; width: 78px; height: 0px;
+            background: linear-gradient(180deg, #ffd54f 0%, #fbc02d 100%);
+            border-radius: 16px 16px 4px 4px; border: 3px solid var(--main-color);
+            transition: height 0.3s; overflow: hidden;
+        }
+        .pudding-caramel {
+            position: absolute; top: 0; width: 100%; height: 0%;
+            background: linear-gradient(180deg, #4e342e 0%, #6d4c41 100%);
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            transition: height 0.3s;
+        }
 
-        .glass-coffee { width: 55px; height: 115px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 12px 12px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
-        .coffee-liquid { position: absolute; bottom: 0; width: 100%; height: 0%; background: #3e2723; transition: height 0.3s; }
+        /* 3. 特調冰咖啡 */
+        .glass-coffee {
+            width: 62px; height: 120px; border: 4px solid var(--main-color); border-top: none;
+            border-radius: 4px 4px 14px 14px; position: relative;
+            background: rgba(255,255,255,0.75); overflow: hidden;
+        }
+        .glass-coffee::after {
+            content: ''; position: absolute; top: 8px; left: 8px; width: 6px; height: 85%;
+            background: rgba(255,255,255,0.45); border-radius: 4px;
+        }
+        .coffee-liquid { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #4e342e, #2c1a16); transition: height 0.3s; }
 
-        .pancake-stack { position: relative; width: 100px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-        .pancake { width: 80px; height: 14px; background: #f57c00; border: 2px solid var(--main-color); border-radius: 10px; margin-top: -4px; opacity: 0; transition: opacity 0.3s; }
+        /* 4. 手工鬆餅 */
+        .pancake-stack { position: relative; width: 112px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+        .pancake {
+            width: 92px; height: 18px;
+            background: linear-gradient(180deg, #ffb74d 0%, #e65100 100%);
+            border: 2.5px solid var(--main-color); border-radius: 12px;
+            margin-top: -5px; opacity: 0; transition: opacity 0.3s;
+        }
 
-        .sundae-glass { width: 65px; height: 120px; border: 4px solid var(--main-color); border-top: none; border-radius: 0 0 24px 24px; position: relative; background: rgba(255,255,255,0.8); overflow: hidden; }
-        .sundae-sauce { position: absolute; bottom: 0; width: 100%; height: 0%; background: #e91e63; transition: height 0.3s; }
+        /* 5. 草莓聖代 */
+        .sundae-glass {
+            width: 72px; height: 124px; border: 4px solid var(--main-color); border-top: none;
+            border-radius: 6px 6px 28px 28px; position: relative;
+            background: rgba(255,255,255,0.8); overflow: hidden;
+        }
+        .sundae-sauce { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #f48fb1, #c2185b); transition: height 0.3s; }
 
-        /* 黑膠唱片機 */
-        .vinyl-record { width: 80px; height: 80px; background: #111; border-radius: 50%; border: 4px solid var(--accent-color); display: flex; align-items: center; justify-content: center; animation: spin 2.5s linear infinite paused; margin-bottom: 8px; }
+        /* 黑膠唱片機（含溝槽反光與唱臂） */
+        .turntable {
+            background: var(--wood-dark);
+            border: 3.5px solid var(--main-color);
+            border-radius: 14px;
+            padding: 14px 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 4px 4px 0 var(--main-color);
+            margin-bottom: 10px;
+        }
+        .vinyl-record {
+            width: 96px; height: 96px;
+            background: repeating-radial-gradient(#111 0, #111 3px, #242424 4px, #111 6px);
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            display: flex; align-items: center; justify-content: center;
+            animation: spin 2.5s linear infinite paused;
+        }
         .vinyl-record.playing { animation-play-state: running; }
-        .vinyl-center { width: 24px; height: 24px; background: var(--main-color); border-radius: 50%; }
+        .vinyl-center {
+            width: 30px; height: 30px; background: var(--main-color);
+            border-radius: 50%; border: 2px solid var(--accent-color);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .vinyl-center::after { content: ''; width: 8px; height: 8px; background: #fff8f0; border-radius: 50%; }
+        .tonearm {
+            position: absolute; right: 10px; top: 14px;
+            width: 6px; height: 56px;
+            background: var(--accent-color); border: 1.5px solid #362212;
+            border-radius: 4px; transform-origin: top center;
+            transform: rotate(22deg); transition: transform 0.4s ease;
+        }
+        .turntable.active .tonearm { transform: rotate(38deg); }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .shop-item { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px; background: #e8d8c8; border-radius: 10px; border: 2px solid var(--main-color); }
-        .btn { background: var(--accent-color); border: 2px solid var(--main-color); padding: 8px 16px; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+        .shop-item {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; padding: 16px; background: #e8d8c8;
+            border-radius: 12px; border: 2.5px solid var(--main-color);
+            box-shadow: 3px 3px 0 rgba(140,45,25,0.2);
+        }
+        .btn {
+            background: var(--accent-color); border: 2.5px solid var(--main-color);
+            padding: 8px 18px; color: white; font-weight: bold; border-radius: 8px;
+            cursor: pointer; font-size: 0.95rem;
+            box-shadow: 0 3px 0 var(--main-color);
+        }
+        .btn:active { transform: translateY(2px); box-shadow: none; }
         .btn-secondary { background: #e8d8c8; color: var(--text-color); }
-        .btn:disabled { background: #ccc; cursor: not-allowed; border-color: #999; }
+        .btn:disabled { background: #ccc; cursor: not-allowed; border-color: #999; box-shadow: none; }
 
         /* 紀錄列表 */
-        .record-list { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-        .record-list th, .record-list td { border: 1.5px solid var(--main-color); padding: 8px; text-align: center; }
+        .record-list { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; background: #fff; }
+        .record-list th, .record-list td { border: 2px solid var(--main-color); padding: 9px; text-align: center; }
         .record-list th { background: #e8d8c8; color: var(--main-color); }
     </style>
 </head>
@@ -154,7 +410,7 @@
     <!-- 暱稱登入視窗 -->
     <div class="modal-overlay" id="login-modal">
         <div class="modal-box">
-            <h2>☕ 歡迎光臨英打喫茶店</h2>
+            <h2>☕ 歡迎光臨 英打喫茶店</h2>
             <p>請問要輸入您的<strong>暱稱</strong>來保存或讀取通關紀錄嗎？<br><small>(下次開啟網頁輸入相同暱稱即可接續進度！)</small></p>
             <input type="text" id="nickname-input" class="nickname-input" placeholder="輸入暱稱 (例如: 小明)" maxlength="12">
             <div id="login-msg" style="font-size:0.85rem; color:#2e7d32; height:18px; font-weight:bold;"></div>
@@ -165,94 +421,98 @@
         </div>
     </div>
 
-    <h1>☕ 昭和字律：復古喫茶店</h1>
-    <div class="subtitle">Show Typing Kissaten — Auto-Save Edition</div>
+    <div class="signboard">
+        <h1>☕ 英打喫茶店</h1>
+        <div class="subtitle">SHOWA TYPING KISSATEN</div>
+    </div>
 
     <div class="dashboard">
-        <div>👤 玩家: <span id="player-name">訪客</span></div>
-        <div>💰 營業額: <span id="money">0</span> 円</div>
-        <div>🏆 通關數: <span id="cleared-count">0</span> 道</div>
-        <div>⭐ 正確率: <span id="accuracy">100</span>%</div>
+        <div class="stat-pill">👤 <span id="player-name">訪客</span></div>
+        <div class="stat-pill">💰 <span id="money">0</span> 円</div>
+        <div class="stat-pill">🏆 <span id="cleared-count">0</span> 道</div>
+        <div class="stat-pill">⭐ <span id="accuracy">100</span>%</div>
         <button class="switch-user-btn" id="switch-user-btn">切換暱稱</button>
     </div>
 
     <div class="game-container">
-        <div class="tab-buttons">
-            <button class="tab-btn active" id="btn-cafe">🍮 喫茶店經營</button>
-            <button class="tab-btn" id="btn-music">🎷 黑膠唱片機</button>
-            <button class="tab-btn" id="btn-records">📜 通關紀錄表</button>
-        </div>
-
-        <!-- 模式一：經營 -->
-        <div id="cafe-panel" class="game-panel active">
-            <div class="customer-box">
-                <div>👤 顧客點餐：</div>
-                <div class="order-speech" id="customer-order">Melon Soda (冰淇淋蘇打)</div>
+        <div class="awning"></div>
+        <div class="game-body">
+            <div class="tab-buttons">
+                <button class="tab-btn active" id="btn-cafe">🍮 喫茶店經營</button>
+                <button class="tab-btn" id="btn-music">🎷 黑膠唱片機</button>
+                <button class="tab-btn" id="btn-records">📜 通關紀錄表</button>
             </div>
-            <div class="stage" id="stage"></div>
-            <div class="target-word" id="cafe-target"></div>
-            <input type="text" class="text-input" id="cafe-input" placeholder="直接打英文（全小寫即可）..." autocomplete="off">
-            <div class="feedback" id="cafe-feedback"></div>
-            <div class="keyboard-guide">
-                <div class="kb-row" id="kb-row-1"></div>
-                <div class="kb-row" id="kb-row-2"></div>
-                <div class="kb-row" id="kb-row-3"></div>
-            </div>
-        </div>
 
-        <!-- 模式二：黑膠 -->
-        <div id="music-panel" class="game-panel">
-            <div id="shop-view" style="width: 100%;">
-                <p style="text-align: center; font-weight: bold;">唱片行 (請先透過經營賺取 100 円)</p>
-                <div class="shop-item">
-                    <div>
-                        <strong>📀 City Pop 單曲: "Plastic Love"</strong><br>
-                        <small>難度：★★☆ | 價格：100 円</small>
+            <!-- 模式一：經營 -->
+            <div id="cafe-panel" class="game-panel active">
+                <div class="customer-box">
+                    <div style="font-size:0.9rem; color:#7d5a44;">👤 顧客點餐：</div>
+                    <div class="order-speech" id="customer-order">Melon Soda (冰淇淋蘇打)</div>
+                </div>
+                <div class="stage" id="stage"></div>
+                <div class="target-word" id="cafe-target"></div>
+                <input type="text" class="text-input" id="cafe-input" placeholder="直接打英文（全小寫即可）..." autocomplete="off">
+                <div class="feedback" id="cafe-feedback"></div>
+                <div class="keyboard-guide">
+                    <div class="kb-row" id="kb-row-1"></div>
+                    <div class="kb-row" id="kb-row-2"></div>
+                    <div class="kb-row" id="kb-row-3"></div>
+                </div>
+            </div>
+
+            <!-- 模式二：黑膠 -->
+            <div id="music-panel" class="game-panel">
+                <div id="shop-view" style="width: 100%;">
+                    <p style="text-align: center; font-weight: bold; color: #7d5a44;">唱片行（請先透過經營賺取 100 円）</p>
+                    <div class="shop-item">
+                        <div>
+                            <strong>📀 City Pop 單曲: "Plastic Love"</strong><br>
+                            <small>難度：★★☆ | 價格：100 円</small>
+                        </div>
+                        <button class="btn" id="buy-btn">購買黑膠唱片</button>
                     </div>
-                    <button class="btn" id="buy-btn">購買黑膠唱片</button>
+                </div>
+                <div id="music-view" style="display: none; width: 100%; text-align: center;">
+                    <div class="turntable" id="turntable">
+                        <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
+                        <div class="tonearm"></div>
+                    </div>
+                    <div style="font-weight: bold; margin-bottom: 8px; color: var(--main-color);">🎵 正在播放：Plastic Love</div>
+                    <div class="target-word" id="music-target"></div>
+                    <input type="text" class="text-input" id="music-input" placeholder="輸入歌詞..." autocomplete="off">
+                    <div class="feedback" id="music-feedback"></div>
                 </div>
             </div>
-            <div id="music-view" style="display: none; width: 100%; text-align: center;">
-                <div style="display: flex; justify-content: center;">
-                    <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
-                </div>
-                <div style="font-weight: bold; margin-bottom: 8px;">🎵 正在播放：Plastic Love</div>
-                <div class="target-word" id="music-target"></div>
-                <input type="text" class="text-input" id="music-input" placeholder="輸入歌詞..." autocomplete="off">
-                <div class="feedback" id="music-feedback"></div>
-            </div>
-        </div>
 
-        <!-- 模式三：所有玩家紀錄表 -->
-        <div id="records-panel" class="game-panel">
-            <h3 style="margin: 0 0 8px 0; color: var(--main-color);">📜 本機玩家通關排行榜</h3>
-            <p style="font-size: 0.85rem; margin: 0 0 10px 0; color: #666;">資料已自動儲存在此瀏覽器中，重開網頁仍會保留。</p>
-            <table class="record-list">
-                <thead>
-                    <tr>
-                        <th>玩家暱稱</th>
-                        <th>營業額 (円)</th>
-                        <th>完成餐點數</th>
-                        <th>已購黑膠</th>
-                        <th>正確率</th>
-                    </tr>
-                </thead>
-                <tbody id="records-tbody"></tbody>
-            </table>
+            <!-- 模式三：所有玩家紀錄表 -->
+            <div id="records-panel" class="game-panel">
+                <h3 style="margin: 0 0 8px 0; color: var(--main-color);">📜 本機玩家通關排行榜</h3>
+                <p style="font-size: 0.85rem; margin: 0 0 10px 0; color: #666;">資料已自動儲存在此瀏覽器中，重開網頁仍會保留。</p>
+                <table class="record-list">
+                    <thead>
+                        <tr>
+                            <th>玩家暱稱</th>
+                            <th>營業額 (円)</th>
+                            <th>完成餐點數</th>
+                            <th>已購黑膠</th>
+                            <th>正確率</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-tbody"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_kissaten_saves_v1";
+        const STORAGE_KEY = "english_typing_kissaten_saves_v1";
 
-        // 當前玩家資料
-        let currentUser = null; // null 代表訪客（不存檔）
+        let currentUser = null;
         let money = 0;
         let clearedCount = 0;
         let totalTyped = 0;
         let correctTyped = 0;
         let hasRecord = false;
-
         let currentCafeIndex = 0;
         let currentMusicIndex = 0;
 
@@ -271,24 +531,17 @@
             "showa retro night cafe"
         ];
 
-        // --- 存檔 / 讀檔系統 (localStorage) ---
+        // --- 存檔 / 讀檔系統 ---
         function getAllSaves() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-            } catch (e) {
-                return {};
-            }
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+            catch (e) { return {}; }
         }
 
         function saveCurrentProgress() {
-            if (!currentUser) return; // 訪客模式不寫入存檔
+            if (!currentUser) return;
             const saves = getAllSaves();
             saves[currentUser] = {
-                money,
-                clearedCount,
-                totalTyped,
-                correctTyped,
-                hasRecord,
+                money, clearedCount, totalTyped, correctTyped, hasRecord,
                 lastPlayed: new Date().toLocaleString('zh-TW')
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saves));
@@ -305,17 +558,11 @@
                 correctTyped = data.correctTyped || 0;
                 hasRecord = !!data.hasRecord;
             } else {
-                // 新玩家或訪客歸零
-                money = 0;
-                clearedCount = 0;
-                totalTyped = 0;
-                correctTyped = 0;
-                hasRecord = false;
+                money = 0; clearedCount = 0; totalTyped = 0; correctTyped = 0; hasRecord = false;
                 if (name) saveCurrentProgress();
             }
 
-            // 更新 UI 狀態
-            document.getElementById('player-name').innerText = name ? name : "訪客 (未存檔)";
+            document.getElementById('player-name').innerText = name ? name : "訪客";
             document.getElementById('login-modal').style.display = 'none';
             if (hasRecord) {
                 document.getElementById('shop-view').style.display = 'none';
@@ -353,29 +600,20 @@
             });
         }
 
-        // 登入彈窗事件
         document.getElementById('nickname-input').addEventListener('input', (e) => {
             const val = e.target.value.trim();
             const saves = getAllSaves();
-            const msg = document.getElementById('login-msg');
-            if (val && saves[val]) {
-                msg.innerText = `✨ 找到「${val}」的存檔！(營業額 ${saves[val].money} 円)`;
-            } else {
-                msg.innerText = '';
-            }
+            document.getElementById('login-msg').innerText =
+                (val && saves[val]) ? `✨ 找到「${val}」的存檔！(營業額 ${saves[val].money} 円)` : '';
         });
 
         document.getElementById('confirm-login-btn').addEventListener('click', () => {
             const val = document.getElementById('nickname-input').value.trim();
-            if (!val) {
-                alert("請輸入暱稱，或點擊「先不輸入 (訪客)」喔！");
-                return;
-            }
+            if (!val) { alert("請輸入暱稱，或點擊「先不輸入 (訪客)」喔！"); return; }
             loadPlayer(val);
         });
 
         document.getElementById('guest-login-btn').addEventListener('click', () => loadPlayer(null));
-
         document.getElementById('switch-user-btn').addEventListener('click', () => {
             document.getElementById('nickname-input').value = currentUser || '';
             document.getElementById('login-msg').innerText = '';
@@ -389,8 +627,7 @@
 
         function initKeyboardUI() {
             const create = (arr, id) => {
-                const el = document.getElementById(id);
-                el.innerHTML = '';
+                const el = document.getElementById(id); el.innerHTML = '';
                 arr.forEach(c => {
                     const div = document.createElement('div');
                     div.className = 'key'; div.id = `key-${c}`; div.innerText = c;
@@ -422,14 +659,16 @@
             if (mode === 'cafe') document.getElementById('cafe-input').focus();
             if (mode === 'music' && hasRecord) {
                 document.getElementById('vinyl').classList.add('playing');
+                document.getElementById('turntable').classList.add('active');
                 document.getElementById('music-input').focus();
             } else {
                 document.getElementById('vinyl').classList.remove('playing');
+                document.getElementById('turntable').classList.remove('active');
             }
             if (mode === 'records') renderRecordsTable();
         }
 
-        // --- 經營模式邏輯 ---
+        // --- 經營模式 ---
         function loadCafeTarget() {
             const order = cafeOrders[currentCafeIndex];
             document.getElementById('customer-order').innerText = order.display;
@@ -441,11 +680,13 @@
 
         function renderStage(id) {
             const s = document.getElementById('stage');
-            if (id === 'soda') s.innerHTML = `<div class="glass-soda"><div class="soda-syrup" id="st-1"></div><div class="soda-water" id="st-2"></div><div class="soda-cherry" id="st-3"></div></div>`;
-            else if (id === 'pudding') s.innerHTML = `<div class="pudding-plate"><div class="pudding-body" id="st-1"><div class="pudding-caramel" id="st-2"></div></div></div>`;
-            else if (id === 'coffee') s.innerHTML = `<div class="glass-coffee"><div class="coffee-liquid" id="st-1"></div></div>`;
-            else if (id === 'pancake') s.innerHTML = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div></div>`;
-            else if (id === 'sundae') s.innerHTML = `<div class="sundae-glass"><div class="sundae-sauce" id="st-1"></div></div>`;
+            let inner = '';
+            if (id === 'soda') inner = `<div class="glass-soda"><div class="soda-syrup" id="st-1"></div><div class="soda-water" id="st-2"></div><div class="soda-cherry" id="st-3"></div></div>`;
+            else if (id === 'pudding') inner = `<div class="pudding-plate"><div class="pudding-body" id="st-1"><div class="pudding-caramel" id="st-2"></div></div></div>`;
+            else if (id === 'coffee') inner = `<div class="glass-coffee"><div class="coffee-liquid" id="st-1"></div></div>`;
+            else if (id === 'pancake') inner = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div></div>`;
+            else if (id === 'sundae') inner = `<div class="sundae-glass"><div class="sundae-sauce" id="st-1"></div></div>`;
+            s.innerHTML = `<div class="item-wrapper">${inner}</div>`;
         }
 
         function updateStageAnimation(id, p) {
@@ -454,8 +695,8 @@
                 document.getElementById('st-2').style.height = `${Math.min(p*100,85)}%`;
                 if (p >= 1) { document.getElementById('st-3').style.opacity = '1'; document.getElementById('st-3').style.transform = 'scale(1)'; }
             } else if (id === 'pudding') {
-                document.getElementById('st-1').style.height = `${Math.min(p*70,55)}px`;
-                document.getElementById('st-2').style.height = `${Math.min(p*100,40)}%`;
+                document.getElementById('st-1').style.height = `${Math.min(p*75,62)}px`;
+                document.getElementById('st-2').style.height = `${Math.min(p*100,38)}%`;
             } else if (id === 'coffee' || id === 'sundae') {
                 document.getElementById('st-1').style.height = `${Math.min(p*100,85)}%`;
             } else if (id === 'pancake') {
@@ -478,10 +719,8 @@
 
                 if (val === target) {
                     const reward = cafeOrders[currentCafeIndex].reward;
-                    money += reward;
-                    clearedCount++;
-                    saveCurrentProgress(); // 即時自動存檔！
-                    document.getElementById('cafe-feedback').innerText = `✨ 完成！獲得 ${reward} 円 (進度已自動存檔)`;
+                    money += reward; clearedCount++; saveCurrentProgress();
+                    document.getElementById('cafe-feedback').innerText = `✨ 完成！獲得 ${reward} 円 (已自動存檔)`;
                     currentCafeIndex = (currentCafeIndex + 1) % cafeOrders.length;
                     updateDisplay();
                     setTimeout(loadCafeTarget, 600);
@@ -492,16 +731,14 @@
             updateDisplay();
         });
 
-        // --- 音遊購買與打字 ---
+        // --- 音遊 ---
         document.getElementById('buy-btn').addEventListener('click', () => {
             if (money >= 100) {
-                money -= 100;
-                hasRecord = true;
-                saveCurrentProgress();
-                updateDisplay();
+                money -= 100; hasRecord = true; saveCurrentProgress(); updateDisplay();
                 document.getElementById('shop-view').style.display = 'none';
                 document.getElementById('music-view').style.display = 'block';
                 document.getElementById('vinyl').classList.add('playing');
+                document.getElementById('turntable').classList.add('active');
                 loadMusicTarget();
             } else {
                 alert("營業額不足 100 円！");
@@ -521,9 +758,7 @@
                 correctTyped++;
                 renderTarget('music-target', target, val);
                 if (val === target) {
-                    money += 50;
-                    clearedCount++;
-                    saveCurrentProgress();
+                    money += 50; clearedCount++; saveCurrentProgress();
                     document.getElementById('music-feedback').innerText = "🎶 完成！+50 円 (已存檔)";
                     currentMusicIndex = (currentMusicIndex + 1) % lyrics.length;
                     updateDisplay();
