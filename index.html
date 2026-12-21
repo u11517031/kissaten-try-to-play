@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>英打遊戲 - 版本四：日式冰淇淋汽水篇（含通關紀錄）</title>
+  <style>
+    [hidden] { display: none !important; }
+
+    :root {
+      font-family: system-ui, "Microsoft JhengHei", -apple-system, sans-serif;
+      
+      /* --- 日式冰淇淋汽水配色 --- */
+      --bg-soda-top: #e0f9f3;     /* 哈密瓜汽水透光淺綠 */
+      --bg-soda-bottom: #a2e8dd;  /* 汽水深處綠 */
+      
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      
+      --cherry-color: #ff4d6d;    /* 頂端鮮紅櫻桃 */
+      --cream-white: #fffdfa;     /* 香草冰淇淋白 */
+      --melon-green: #2ec4b6;     /* 汽水綠 */
+      
+      --text-main: #1b4943;
+      --text-muted: #4a7c75;
+      
+      --key-default: #ffffff;
+      --key-active: #ffb4a2;     /* 按對時粉嫩冰淇淋色 */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--bg-soda-top) 0%, var(--bg-soda-bottom) 100%);
+      color: var(--text-main);
+      padding: 16px;
+    }
+
+    /* 頂部導覽區 */
+    header {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      z-index: 10;
+    }
+
+    .btn-back, .btn-record {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn-back:hover, .btn-record:hover { transform: scale(1.05); }
+
+    .score-board {
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--card-bg);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--glass-border);
+    }
+
+    /* 玩家暱稱狀態列 */
+    .player-bar {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border: 2px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 8px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .player-stats {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* 遊戲掉落主區域（汽水杯容器風格） */
+    #game-container {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 360px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 4px solid var(--glass-border);
+      border-radius: 24px 24px 40px 40px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(46, 196, 182, 0.2);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    /* 氣泡背景小微動態 */
+    .bg-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      bottom: -20px;
+      animation: rise 6s infinite ease-in;
+      pointer-events: none;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+      100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
+    }
+
+    /* 掉落中的甜點/字母物件 */
+    .falling-item {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      background: var(--cream-white);
+      border: 3px solid var(--melon-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-main);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: top 0.05s linear;
+      z-index: 5;
+    }
+    .falling-item::before {
+      content: "🍒";
+      position: absolute;
+      top: -14px;
+      font-size: 16px;
+    }
+
+    /* 消除時的爆破氣泡動畫 */
+    .pop-effect {
+      position: absolute;
+      pointer-events: none;
+      animation: pop 0.45s forwards ease-out;
+      font-size: 28px;
+      z-index: 6;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* 控制面板與滑桿 */
+    .controls {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border: 2px solid var(--glass-border);
+    }
+    .control-group { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+
+    /* 虛擬鍵盤 */
+    .keyboard {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 560px;
+    }
+    .key {
+      background: var(--key-default);
+      border: 2px solid var(--glass-border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text-main);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+      transition: all 0.1s;
+    }
+    .key.active {
+      background: var(--key-active);
+      color: #fff;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.1);
+    }
+
+    /* 按鈕樣式 */
+    .btn-main {
+      font-weight: 800;
+      font-size: 15px;
+      padding: 9px 20px;
+      border-radius: 20px;
+      border: none;
+      background: var(--cherry-color);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+      transition: transform 0.15s;
+    }
+    .btn-main:hover { transform: scale(1.05); }
+
+    .btn-sub {
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--melon-green);
+      background: white;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* 彈出視窗 Modal（暱稱詢問 / 結算 / 歷史紀錄） */
+    .modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    .nickname-input {
+      font: inherit;
+      font-size: 16px;
+      padding: 10px 14px;
+      border: 2px solid var(--melon-green);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 260px;
+      margin: 10px 0 14px;
+      text-align: center;
+      outline: none;
+    }
+    .nickname-input:focus { border-color: var(--cherry-color); }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 紀錄表格 */
+    .record-list {
+      width: 100%;
+      max-height: 190px;
+      overflow-y: auto;
+      background: #f4fcfb;
+      border: 1px solid #cceee8;
+      border-radius: 12px;
+      padding: 8px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+      text-align: left;
+    }
+    .record-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-bottom: 1px dashed #c8ebe5;
+    }
+    .record-item:last-child { border-bottom: none; }
+    .badge-pass {
+      color: #0f766e;
+      font-weight: 800;
+    }
+    .badge-retry {
+      color: #e11d48;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html" class="btn-back">🔙 回首頁</a>
+    <div class="score-board">🍨 得分: <span id="score">0</span> / 10</div>
+    <button type="button" class="btn-record" onclick="openRecordsModal()">🏆 通關紀錄</button>
+  </header>
+
+  <!-- 當前玩家資訊列 -->
+  <div class="player-bar">
+    <span>玩家：<strong id="current-player-label">未設定</strong></span>
+    <span class="player-stats" id="current-player-stats">輸入暱稱即可保存通關紀錄</span>
+  </div>
+
+  <div id="game-container">
+    <!-- 背景浮動氣泡 -->
+    <div class="bg-bubble" style="left: 10%; width: 15px; height: 15px; animation-duration: 5s;"></div>
+    <div class="bg-bubble" style="left: 30%; width: 22px; height: 22px; animation-duration: 7s; animation-delay: 1s;"></div>
+    <div class="bg-bubble" style="left: 65%; width: 12px; height: 12px; animation-duration: 4s; animation-delay: 2s;"></div>
+    <div class="bg-bubble" style="left: 85%; width: 18px; height: 18px; animation-duration: 6s; animation-delay: 0.5s;"></div>
+
+    <!-- 遊戲中產生的掉落物件 -->
+    <div id="item-layer"></div>
+
+    <!-- 1. 遊戲前：詢問是否輸入暱稱 Modal -->
+    <div id="nickname-modal" class="modal" hidden>
+      <h2 style="margin: 0 0 6px;">🍹 要輸入暱稱嗎？</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin: 0 0 8px;">
+        輸入相同的暱稱，下次重開網頁就能找回通關紀錄！
+      </p>
+      <input id="nickname-input" class="nickname-input" type="text" maxlength="16" placeholder="例如：小華、小明">
+      <div id="found-record-hint" style="font-size: 13px; color: #0f766e; font-weight: 700; min-height: 1.4em; margin-bottom: 10px;"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-main" onclick="confirmNicknameAndStart()">使用暱稱開始</button>
+        <button type="button" class="btn-sub" onclick="startAsGuest()">先略過（訪客遊玩）</button>
+      </div>
+    </div>
+
+    <!-- 2. 遊戲結束結算 Modal -->
+    <div id="end-modal" class="modal" hidden>
+      <h2 style="font-size: 28px; margin: 0 0 6px;" id="end-title">🍨 練習完成！</h2>
+      <p style="font-size: 17px; font-weight: 700; margin: 0 0 6px;">最終得分：<span id="final-score">0</span> / 10 分</p>
+      <p id="save-status" style="font-size: 13px; color: var(--text-muted); margin: 0 0 18px;"></p>
+      <div class="btn-row">
+        <button type="button" class="btn-main" onclick="startGameDirect()">再喝一杯汽水</button>
+        <button type="button" class="btn-sub" onclick="openNicknameModal()">切換暱稱</button>
+      </div>
+    </div>
+
+    <!-- 3. 查詢歷史通關紀錄 Modal -->
+    <div id="records-modal" class="modal" hidden>
+      <h2 style="margin: 0 0 6px;">🏆 歷史通關紀錄</h2>
+      <div style="display:flex; gap:8px; width:100%; max-width:340px; justify-content:center; margin-top:4px;">
+        <input id="search-nickname" class="nickname-input" style="margin:0; padding:6px 12px; font-size:14px;" type="text" placeholder="輸入暱稱查詢紀錄">
+        <button type="button" class="btn-sub" onclick="renderRecords()">查詢</button>
+      </div>
+      <div id="record-summary" style="font-size: 13px; color: var(--text-muted); margin-top: 8px; font-weight: 700;"></div>
+      <div id="record-list" class="record-list"></div>
+      <button type="button" class="btn-main" onclick="closeRecordsModal()">關閉</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="speed-range">掉落時間:</label>
+      <input type="range" id="speed-range" min="3" max="14" value="8">
+      <span id="speed-val">8</span> 秒
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-sub" onclick="openNicknameModal()">👤 暱稱</button>
+      <button id="start-btn" type="button" class="btn-main" onclick="handleStartClick()">開始遊戲 🍹</button>
+    </div>
+  </div>
+
+  <!-- 10鍵鍵盤區 -->
+  <div class="keyboard">
+    <div class="key" id="key-A">A</div>
+    <div class="key" id="key-S">S</div>
+    <div class="key" id="key-D">D</div>
+    <div class="key" id="key-F">F</div>
+    <div class="key" id="key-G">G</div>
+    <div class="key" id="key-H">H</div>
+    <div class="key" id="key-J">J</div>
+    <div class="key" id="key-K">K</div>
+    <div class="key" id="key-L">L</div>
+    <div class="key" id="key-;">;</div>
+  </div>
+
+  <script>
+    const KEYS = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';'];
+    const STORAGE_KEY = 'cream_soda_typing_records_v4';
+    const PASS_SCORE = 6; // 滿 6 分視為「通關」
+
+    let score = 0;
+    let totalRounds = 0;
+    let currentKey = '';
+    let gameInterval = null;
+    let itemTop = 0;
+    let isPlaying = false;
+    let currentNickname = ''; // 空字串代表未設定或訪客
+
+    const speedRange = document.getElementById('speed-range');
+    const speedVal = document.getElementById('speed-val');
+    const scoreEl = document.getElementById('score');
+    const itemLayer = document.getElementById('item-layer');
+    const nicknameModal = document.getElementById('nickname-modal');
+    const nicknameInput = document.getElementById('nickname-input');
+    const foundRecordHint = document.getElementById('found-record-hint');
+    const endModal = document.getElementById('end-modal');
+    const recordsModal = document.getElementById('records-modal');
+    const finalScoreEl = document.getElementById('final-score');
+    const endTitle = document.getElementById('end-title');
+    const saveStatus = document.getElementById('save-status');
+    const playerLabel = document.getElementById('current-player-label');
+    const playerStats = document.getElementById('current-player-stats');
+
+    // --- 讀取與儲存 localStorage 工具 ---
+    function loadAllRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllRecords(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function updatePlayerBar() {
+      if (!currentNickname) {
+        playerLabel.textContent = '訪客（不保存紀錄）';
+        playerStats.textContent = '點「暱稱」可載入舊紀錄';
+        return;
+      }
+      const all = loadAllRecords();
+      const list = all[currentNickname] || [];
+      playerLabel.textContent = currentNickname;
+
+      if (list.length === 0) {
+        playerStats.textContent = '新玩家！完成回合後將自動紀錄';
+      } else {
+        const best = Math.max(...list.map(r => r.score));
+        const passes = list.filter(r => r.passed).length;
+        playerStats.textContent = `最高分：${best} 分｜已通關 ${passes} 次（共 ${list.length} 場）`;
+      }
+    }
+
+    // 即時提示該暱稱是否有舊紀錄
+    nicknameInput.addEventListener('input', () => {
+      const name = nicknameInput.value.trim();
+      if (!name) {
+        foundRecordHint.textContent = '';
+        return;
+      }
+      const all = loadAllRecords();
+      const list = all[name] || [];
+      if (list.length > 0) {
+        const best = Math.max(...list.map(r => r.score));
+        foundRecordHint.textContent = `✨ 找到「${name}」的紀錄！共玩過 ${list.length} 次，最高 ${best} 分`;
+      } else {
+        foundRecordHint.textContent = `🍦 歡迎新朋友「${name}」！`;
+      }
+    });
+
+    // --- 視窗控制 ---
+    function hideAllModals() {
+      nicknameModal.hidden = true;
+      endModal.hidden = true;
+      recordsModal.hidden = true;
+    }
+
+    function handleStartClick() {
+      // 每次開始前若還沒輸入暱稱，先詢問是否要輸入
+      if (!currentNickname) {
+        openNicknameModal();
+      } else {
+        startGameDirect();
+      }
+    }
+
+    function openNicknameModal() {
+      isPlaying = false;
+      clearInterval(gameInterval);
+      hideAllModals();
+      nicknameInput.value = currentNickname;
+      nicknameInput.dispatchEvent(new Event('input'));
+      nicknameModal.hidden = false;
+      nicknameInput.focus();
+    }
+
+    function confirmNicknameAndStart() {
+      const name = nicknameInput.value.trim();
+      currentNickname = name;
+      updatePlayerBar();
+      startGameDirect();
+    }
+
+    function startAsGuest() {
+      currentNickname = '';
+      updatePlayerBar();
+      startGameDirect();
+    }
+
+    function openRecordsModal() {
+      isPlaying = false;
+      clearInterval(gameInterval);
+      hideAllModals();
+      document.getElementById('search-nickname').value = currentNickname;
+      renderRecords();
+      recordsModal.hidden = false;
+    }
+
+    function closeRecordsModal() {
+      recordsModal.hidden = true;
+    }
+
+    function renderRecords() {
+      const query = document.getElementById('search-nickname').value.trim();
+      const all = loadAllRecords();
+      const listEl = document.getElementById('record-list');
+      const summaryEl = document.getElementById('record-summary');
+
+      if (!query) {
+        const names = Object.keys(all);
+        if (names.length === 0) {
+          summaryEl.textContent = '目前還沒有任何遊玩紀錄';
+          listEl.innerHTML = '<div style="text-align:center;color:#6c8e88;padding:12px;">先輸入暱稱玩一場試試看吧！</div>';
+          return;
+        }
+        summaryEl.textContent = `這台電腦共有 ${names.length} 位玩家的紀錄`;
+        listEl.innerHTML = names.map(name => {
+          const games = all[name];
+          const best = Math.max(...games.map(g => g.score));
+          const passes = games.filter(g => g.passed).length;
+          return `<div class="record-item" style="cursor:pointer;" onclick="document.getElementById('search-nickname').value='${name.replace(/'/g, "\\'")}';renderRecords();">
+            <span><strong>${name}</strong>（共 ${games.length} 場）</span>
+            <span>最高 ${best} 分｜通關 ${passes} 次</span>
+          </div>`;
+        }).join('');
+        return;
+      }
+
+      const list = all[query] || [];
+      if (list.length === 0) {
+        summaryEl.textContent = `找不到「${query}」的紀錄`;
+        listEl.innerHTML = '<div style="text-align:center;color:#6c8e88;padding:12px;">尚未有通關紀錄</div>';
+        return;
+      }
+
+      const best = Math.max(...list.map(r => r.score));
+      const passes = list.filter(r => r.passed).length;
+      summaryEl.textContent = `「${query}」最高分：${best} 分｜通關 ${passes} 次（共 ${list.length} 場）`;
+
+      listEl.innerHTML = [...list].reverse().map(r => `
+        <div class="record-item">
+          <span>${r.time}（${r.speed}秒）</span>
+          <span>${r.score}/10 分 <span class="${r.passed ? 'badge-pass' : 'badge-retry'}">${r.passed ? '✅ 通關' : '再接再厲'}</span></span>
+        </div>
+      `).join('');
+    }
+
+    // --- 遊戲核心邏輯 ---
+    speedRange.addEventListener('input', (e) => {
+      speedVal.textContent = e.target.value;
+    });
+
+    function startGameDirect() {
+      hideAllModals();
+      score = 0;
+      totalRounds = 0;
+      scoreEl.textContent = score;
+      isPlaying = true;
+      nextTurn();
+    }
+
+    function nextTurn() {
+      if (totalRounds >= 10) {
+        endGame();
+        return;
+      }
+      
+      totalRounds++;
+      itemLayer.innerHTML = '';
+      currentKey = KEYS[Math.floor(Math.random() * KEYS.length)];
+      
+      document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+      const keyEl = document.getElementById(`key-${currentKey}`);
+      if (keyEl) keyEl.classList.add('active');
+
+      const item = document.createElement('div');
+      item.className = 'falling-item';
+      item.textContent = currentKey;
+      
+      const containerWidth = document.getElementById('game-container').clientWidth - 62;
+      const randomX = Math.floor(Math.random() * Math.max(containerWidth, 1));
+      item.style.left = `${randomX}px`;
+      item.style.top = '0px';
+      itemLayer.appendChild(item);
+
+      itemTop = 0;
+      const duration = parseInt(speedRange.value, 10) * 1000;
+      const stepTime = 50;
+      const maxTop = document.getElementById('game-container').clientHeight - 60;
+      const stepDist = maxTop / (duration / stepTime);
+
+      clearInterval(gameInterval);
+      gameInterval = setInterval(() => {
+        if (!isPlaying) return;
+        itemTop += stepDist;
+        item.style.top = `${itemTop}px`;
+
+        if (itemTop >= maxTop) {
+          clearInterval(gameInterval);
+          nextTurn();
+        }
+      }, stepTime);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      // 在輸入暱稱時不要觸發遊戲按鍵
+      if (!isPlaying || e.target.tagName === 'INPUT') return;
+      
+      let pressedKey = e.key.toUpperCase();
+      if (e.key === ';') pressedKey = ';';
+
+      if (pressedKey === currentKey) {
+        score++;
+        scoreEl.textContent = score;
+        
+        const item = document.querySelector('.falling-item');
+        if (item) {
+          const pop = document.createElement('div');
+          pop.className = 'pop-effect';
+          pop.textContent = '✨🫧';
+          pop.style.left = item.style.left;
+          pop.style.top = item.style.top;
+          itemLayer.appendChild(pop);
+        }
+
+        clearInterval(gameInterval);
+        setTimeout(nextTurn, 200);
+      }
+    });
+
+    function endGame() {
+      isPlaying = false;
+      clearInterval(gameInterval);
+      itemLayer.innerHTML = '';
+      document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+
+      const passed = score >= PASS_SCORE;
+      endTitle.textContent = passed ? '🎉 恭喜通關！' : '🍨 練習完成！';
+      finalScoreEl.textContent = score;
+
+      if (currentNickname) {
+        const all = loadAllRecords();
+        if (!all[currentNickname]) all[currentNickname] = [];
+        all[currentNickname].push({
+          score,
+          passed,
+          speed: Number(speedRange.value),
+          time: new Date().toLocaleString('zh-TW', {
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        });
+        saveAllRecords(all);
+        updatePlayerBar();
+        saveStatus.textContent = `已為「${currentNickname}」保存本次紀錄！`;
+      } else {
+        saveStatus.textContent = '（目前為訪客模式，紀錄未保存；點「切換暱稱」即可保存）';
+      }
+
+      endModal.hidden = false;
+    }
+
+    updatePlayerBar();
+  </script>
+</body>
+</html>
