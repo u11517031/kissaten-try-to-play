@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>英打喫茶店 | 昭和復古打字遊戲</title>
+    <title>英打喫茶店 </title>
     <style>
         :root {
             /* 保留原本的主要色調 */
@@ -12,9 +12,9 @@
             --accent-color: #d99b26;
             --text-color: #362212;
             --card-bg: #fff8f0;
-            --wood-dark: #5c3a21;
-            --wood-light: #a67b5b;
-            --tile-color: #efe2d1;
+            --wood-dark: #4a2618;
+            --wood-light: #7c3f24;
+            --olive-dark: #384431;
             --container-w: 720px;
         }
 
@@ -23,7 +23,6 @@
         body {
             font-family: 'Courier New', Courier, "Microsoft JhengHei", sans-serif;
             background-color: var(--bg-color);
-            /* 復古喫茶店壁紙微紋理 */
             background-image: 
                 radial-gradient(rgba(140, 45, 25, 0.08) 1px, transparent 1px),
                 radial-gradient(rgba(217, 155, 38, 0.06) 1px, transparent 1px);
@@ -126,7 +125,6 @@
             position: relative;
         }
 
-        /* 復古條紋遮雨棚 */
         .awning {
             height: 22px;
             width: 100%;
@@ -141,9 +139,7 @@
             box-shadow: 0 3px 6px rgba(54, 34, 18, 0.18);
         }
 
-        .game-body {
-            padding: 18px 20px 22px;
-        }
+        .game-body { padding: 18px 20px 22px; }
 
         .tab-buttons { display: flex; gap: 10px; margin-bottom: 16px; }
         .tab-btn {
@@ -160,7 +156,7 @@
         }
         .tab-btn:active { transform: translateY(2px); box-shadow: none; }
 
-        .game-panel { display: none; flex-direction: column; align-items: center; min-height: 470px; }
+        .game-panel { display: none; flex-direction: column; align-items: center; min-height: 490px; }
         .game-panel.active { display: flex; }
 
         /* 顧客對話氣泡 */
@@ -185,45 +181,60 @@
         }
         .order-speech { font-size: 1.25rem; color: var(--main-color); font-weight: bold; margin-top: 2px; }
 
-        /* 昭和喫茶店吧台舞台（磁磚牆 + 木紋櫃台） */
+        /* ★ 全新升級：昭和純喫茶情境舞台（純 SVG + CSS 背景） */
         .stage {
-            width: 100%; height: 185px;
-            background-color: var(--tile-color);
-            background-image:
-                linear-gradient(rgba(140, 45, 25, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(140, 45, 25, 0.08) 1px, transparent 1px);
-            background-size: 32px 20px;
-            border: 3px solid var(--main-color);
+            width: 100%; height: 225px;
+            background-color: var(--olive-dark);
+            border: 3.5px solid var(--main-color);
             border-radius: 12px;
             display: flex; align-items: flex-end; justify-content: center;
             position: relative; margin-bottom: 12px; overflow: hidden;
-            padding-bottom: 26px;
-            box-shadow: inset 0 6px 14px rgba(54, 34, 18, 0.12);
+            padding-bottom: 24px;
+            box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.35);
         }
-        /* 溫暖吊燈光暈 */
-        .stage::before {
-            content: '';
+
+        .cafe-bg-svg {
             position: absolute;
-            top: -30px; left: 50%; transform: translateX(-50%);
-            width: 240px; height: 140px;
-            background: radial-gradient(circle, rgba(217, 155, 38, 0.28) 0%, transparent 70%);
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
             pointer-events: none;
         }
-        /* 木質吧台桌面 */
-        .stage::after {
+
+        /* 吊燈暖光微弱呼吸動畫 */
+        @keyframes warmGlow {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 0.96; }
+        }
+        .lamp-glow {
+            animation: warmGlow 3.2s ease-in-out infinite;
+        }
+
+        /* 前景亮面木頭長吧台桌面（蓋在最下層承接餐點） */
+        .counter-top {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 34px;
+            background: linear-gradient(180deg, #8c4829 0%, #5e2c18 45%, #3d1c0f 100%);
+            border-top: 3px solid #2b130a;
+            z-index: 2;
+            box-shadow: inset 0 3px 6px rgba(255, 200, 130, 0.35);
+        }
+        /* 吧台桌面暖光反光條 */
+        .counter-top::before {
             content: '';
             position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 28px;
-            background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-dark) 100%);
-            border-top: 3px solid var(--main-color);
+            top: 4px; left: 10%; width: 80%; height: 5px;
+            background: linear-gradient(90deg, transparent, rgba(255, 210, 140, 0.38), transparent);
+            border-radius: 50%;
         }
+
         .item-wrapper {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            filter: drop-shadow(0 4px 4px rgba(54,34,18,0.22));
+            filter: drop-shadow(0 6px 8px rgba(20, 8, 4, 0.55));
         }
 
         /* 打字文字區 */
@@ -274,18 +285,17 @@
         }
 
         /* 精緻化 5 款餐點動畫 */
-        /* 1. 哈密瓜蘇打 */
         .glass-soda {
-            width: 68px; height: 118px; border: 4px solid var(--main-color); border-top: none;
+            width: 68px; height: 118px; border: 4px solid #362212; border-top: none;
             border-radius: 4px 4px 18px 18px; position: relative;
-            background: rgba(255,255,255,0.75); overflow: hidden;
+            background: rgba(255,255,255,0.82); overflow: hidden;
         }
         .glass-soda::after {
             content: ''; position: absolute; top: 8px; left: 8px; width: 6px; height: 85%;
-            background: rgba(255,255,255,0.5); border-radius: 4px; z-index: 4;
+            background: rgba(255,255,255,0.55); border-radius: 4px; z-index: 4;
         }
         .soda-syrup { position: absolute; bottom: 0; width: 100%; height: 0%; background: #2e7d32; transition: height 0.3s; }
-        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.85); transition: height 0.3s; }
+        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.88); transition: height 0.3s; }
         .soda-cherry {
             position: absolute; top: 6px; left: 22px; width: 20px; height: 20px;
             background: radial-gradient(circle at 6px 6px, #ff6b6b, #c62828);
@@ -297,16 +307,15 @@
             background: #5c3a21; transform: rotate(18deg);
         }
 
-        /* 2. 焦糖布丁 */
         .pudding-plate {
             width: 126px; height: 18px; background: #fff8f0; border-radius: 50%;
-            border: 3px solid var(--main-color); position: relative;
+            border: 3px solid #362212; position: relative;
             display: flex; justify-content: center; align-items: flex-end;
         }
         .pudding-body {
             position: absolute; bottom: 8px; width: 78px; height: 0px;
             background: linear-gradient(180deg, #ffd54f 0%, #fbc02d 100%);
-            border-radius: 16px 16px 4px 4px; border: 3px solid var(--main-color);
+            border-radius: 16px 16px 4px 4px; border: 3px solid #362212;
             transition: height 0.3s; overflow: hidden;
         }
         .pudding-caramel {
@@ -316,11 +325,10 @@
             transition: height 0.3s;
         }
 
-        /* 3. 特調冰咖啡 */
         .glass-coffee {
-            width: 62px; height: 120px; border: 4px solid var(--main-color); border-top: none;
+            width: 62px; height: 120px; border: 4px solid #362212; border-top: none;
             border-radius: 4px 4px 14px 14px; position: relative;
-            background: rgba(255,255,255,0.75); overflow: hidden;
+            background: rgba(255,255,255,0.82); overflow: hidden;
         }
         .glass-coffee::after {
             content: ''; position: absolute; top: 8px; left: 8px; width: 6px; height: 85%;
@@ -328,24 +336,22 @@
         }
         .coffee-liquid { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #4e342e, #2c1a16); transition: height 0.3s; }
 
-        /* 4. 手工鬆餅 */
         .pancake-stack { position: relative; width: 112px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
         .pancake {
             width: 92px; height: 18px;
             background: linear-gradient(180deg, #ffb74d 0%, #e65100 100%);
-            border: 2.5px solid var(--main-color); border-radius: 12px;
+            border: 2.5px solid #362212; border-radius: 12px;
             margin-top: -5px; opacity: 0; transition: opacity 0.3s;
         }
 
-        /* 5. 草莓聖代 */
         .sundae-glass {
-            width: 72px; height: 124px; border: 4px solid var(--main-color); border-top: none;
+            width: 72px; height: 124px; border: 4px solid #362212; border-top: none;
             border-radius: 6px 6px 28px 28px; position: relative;
-            background: rgba(255,255,255,0.8); overflow: hidden;
+            background: rgba(255,255,255,0.84); overflow: hidden;
         }
         .sundae-sauce { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #f48fb1, #c2185b); transition: height 0.3s; }
 
-        /* 黑膠唱片機（含溝槽反光與唱臂） */
+        /* 黑膠唱片機 */
         .turntable {
             background: var(--wood-dark);
             border: 3.5px solid var(--main-color);
@@ -449,7 +455,111 @@
                     <div style="font-size:0.9rem; color:#7d5a44;">👤 顧客點餐：</div>
                     <div class="order-speech" id="customer-order">Melon Soda (冰淇淋蘇打)</div>
                 </div>
-                <div class="stage" id="stage"></div>
+
+                <!-- 昭和喫茶店背景舞台 -->
+                <div class="stage" id="stage">
+                    <svg class="cafe-bg-svg" viewBox="0 0 680 225" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- 暖橘吊燈光暈 -->
+                            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffd27a" stop-opacity="0.95"/>
+                                <stop offset="45%" stop-color="#f08a30" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#f08a30" stop-opacity="0"/>
+                            </radialGradient>
+                            <!-- 窗外透進的柔和自然光 -->
+                            <linearGradient id="winLight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#e8f1ee"/>
+                                <stop offset="100%" stop-color="#c4d3cb"/>
+                            </linearGradient>
+                            <!-- 墨綠復古磁磚紋理 -->
+                            <pattern id="greenTile" width="24" height="12" patternUnits="userSpaceOnUse">
+                                <rect width="24" height="12" fill="#233329" stroke="#18241d" stroke-width="1"/>
+                                <line x1="12" y1="0" x2="12" y2="12" stroke="#18241d" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- 1. 天花板（深橄欖綠） -->
+                        <rect x="0" y="0" width="680" height="44" fill="#323d2c"/>
+                        <rect x="0" y="42" width="680" height="5" fill="#232b1e"/>
+
+                        <!-- 2. 左右暖黃牆面 -->
+                        <rect x="0" y="47" width="210" height="145" fill="#c98e49"/>
+                        <rect x="470" y="47" width="210" height="145" fill="#d49d56"/>
+                        <!-- 牆面木線框 -->
+                        <line x1="210" y1="47" x2="210" y2="192" stroke="#4a2618" stroke-width="6"/>
+                        <line x1="470" y1="47" x2="470" y2="192" stroke="#4a2618" stroke-width="6"/>
+                        <rect x="473" y="138" width="207" height="54" fill="#4a2618"/>
+
+                        <!-- 3. 中央遠景牆與木樑 -->
+                        <rect x="210" y="47" width="260" height="145" fill="#6b3e26"/>
+                        <rect x="210" y="47" width="260" height="14" fill="#3d2113"/>
+                        <!-- 天花板木格 -->
+                        <rect x="240" y="47" width="10" height="14" fill="#2b160c"/>
+                        <rect x="285" y="47" width="10" height="14" fill="#2b160c"/>
+                        <rect x="330" y="47" width="10" height="14" fill="#2b160c"/>
+                        <rect x="375" y="47" width="10" height="14" fill="#2b160c"/>
+                        <rect x="420" y="47" width="10" height="14" fill="#2b160c"/>
+
+                        <!-- 4. 中央窗戶與暗紅布簾 -->
+                        <rect x="255" y="88" width="170" height="95" fill="url(#winLight)" stroke="#3d2113" stroke-width="5"/>
+                        <line x1="340" y1="88" x2="340" y2="183" stroke="#3d2113" stroke-width="4"/>
+                        <!-- 左暗紅窗簾 -->
+                        <path d="M255,88 Q285,120 262,183 L255,183 Z" fill="#6e232e" opacity="0.88"/>
+                        <path d="M338,88 Q312,120 332,183 L338,183 Z" fill="#6e232e" opacity="0.85"/>
+                        <!-- 右暗紅窗簾 -->
+                        <path d="M342,88 Q372,120 348,183 L342,183 Z" fill="#6e232e" opacity="0.85"/>
+                        <path d="M425,88 Q398,120 418,183 L425,183 Z" fill="#6e232e" opacity="0.88"/>
+
+                        <!-- 5. 左側墨綠磁磚吧台牆 & 木頭吊櫃 -->
+                        <rect x="0" y="102" width="195" height="92" fill="url(#greenTile)"/>
+                        <rect x="0" y="54" width="185" height="48" fill="#4a2618" stroke="#2b130a" stroke-width="3"/>
+                        <!-- 吊櫃玻璃門格 -->
+                        <rect x="16" y="62" width="42" height="32" fill="#d8a866" opacity="0.35" stroke="#2b130a" stroke-width="2"/>
+                        <rect x="70" y="62" width="42" height="32" fill="#d8a866" opacity="0.35" stroke="#2b130a" stroke-width="2"/>
+                        <rect x="124" y="62" width="42" height="32" fill="#d8a866" opacity="0.35" stroke="#2b130a" stroke-width="2"/>
+
+                        <!-- 6. 右側牆面掛畫與小壁燈 -->
+                        <rect x="528" y="88" width="38" height="42" fill="#fff8f0" stroke="#5c3a21" stroke-width="3"/>
+                        <rect x="534" y="94" width="26" height="20" fill="#8c2d19" opacity="0.35"/>
+                        <rect x="534" y="118" width="26" height="4" fill="#d99b26" opacity="0.6"/>
+                        <!-- 右側綠色復古壁燈 -->
+                        <circle class="lamp-glow" cx="505" cy="96" r="24" fill="url(#lampGlow)"/>
+                        <path d="M495,94 Q505,82 515,94 Z" fill="#3c7a47" stroke="#204226" stroke-width="1.5"/>
+                        <circle cx="505" cy="96" r="4" fill="#fff3c4"/>
+                        <!-- 右側暖黃壁燈 -->
+                        <circle class="lamp-glow" cx="605" cy="86" r="30" fill="url(#lampGlow)"/>
+                        <path d="M593,86 Q605,72 617,86 Z" fill="#fff2cc" stroke="#8c5a2b" stroke-width="1.5"/>
+                        <circle cx="605" cy="88" r="5" fill="#fff9e6"/>
+
+                        <!-- 7. 一排經典「荷葉花瓣暖橘吊燈」 -->
+                        <!-- 吊燈 1 (大) -->
+                        <line x1="165" y1="0" x2="165" y2="54" stroke="#222" stroke-width="2"/>
+                        <circle class="lamp-glow" cx="165" cy="64" r="48" fill="url(#lampGlow)"/>
+                        <path d="M138,60 Q148,46 165,48 Q182,46 192,60 Q180,66 165,62 Q150,66 138,60 Z" fill="#d9572a" stroke="#7a2410" stroke-width="1.5"/>
+                        <circle cx="165" cy="62" r="6" fill="#fff5cc"/>
+
+                        <!-- 吊燈 2 (中) -->
+                        <line x1="230" y1="0" x2="230" y2="62" stroke="#222" stroke-width="1.8"/>
+                        <circle class="lamp-glow" cx="230" cy="70" r="38" fill="url(#lampGlow)"/>
+                        <path d="M208,68 Q218,56 230,58 Q242,56 252,68 Q240,73 230,70 Q220,73 208,68 Z" fill="#df6333" stroke="#7a2410" stroke-width="1.5"/>
+                        <circle cx="230" cy="70" r="5" fill="#fff5cc"/>
+
+                        <!-- 吊燈 3 (遠) -->
+                        <line x1="286" y1="0" x2="286" y2="68" stroke="#222" stroke-width="1.5"/>
+                        <circle class="lamp-glow" cx="286" cy="75" r="28" fill="url(#lampGlow)"/>
+                        <path d="M270,73 Q278,64 286,66 Q294,64 302,73 Q294,77 286,75 Q278,77 270,73 Z" fill="#e6733e" stroke="#7a2410" stroke-width="1.2"/>
+                        <circle cx="286" cy="75" r="4" fill="#fff5cc"/>
+
+                        <!-- 吊燈 4 (最遠) -->
+                        <line x1="398" y1="0" x2="398" y2="68" stroke="#222" stroke-width="1.5"/>
+                        <circle class="lamp-glow" cx="398" cy="75" r="26" fill="url(#lampGlow)"/>
+                        <path d="M383,73 Q391,64 398,66 Q405,64 413,73 Q405,77 398,75 Q391,77 383,73 Z" fill="#e6733e" stroke="#7a2410" stroke-width="1.2"/>
+                        <circle cx="398" cy="75" r="3.5" fill="#fff5cc"/>
+                    </svg>
+                    <div class="counter-top"></div>
+                    <div class="item-wrapper" id="stage-item"></div>
+                </div>
+
                 <div class="target-word" id="cafe-target"></div>
                 <input type="text" class="text-input" id="cafe-input" placeholder="直接打英文（全小寫即可）..." autocomplete="off">
                 <div class="feedback" id="cafe-feedback"></div>
@@ -672,21 +782,19 @@
         function loadCafeTarget() {
             const order = cafeOrders[currentCafeIndex];
             document.getElementById('customer-order').innerText = order.display;
-            renderStage(order.id);
+            renderStageItem(order.id);
             renderTarget('cafe-target', order.text, '');
             document.getElementById('cafe-input').value = '';
             updateKeyboardGuide(order.text[0]);
         }
 
-        function renderStage(id) {
-            const s = document.getElementById('stage');
-            let inner = '';
-            if (id === 'soda') inner = `<div class="glass-soda"><div class="soda-syrup" id="st-1"></div><div class="soda-water" id="st-2"></div><div class="soda-cherry" id="st-3"></div></div>`;
-            else if (id === 'pudding') inner = `<div class="pudding-plate"><div class="pudding-body" id="st-1"><div class="pudding-caramel" id="st-2"></div></div></div>`;
-            else if (id === 'coffee') inner = `<div class="glass-coffee"><div class="coffee-liquid" id="st-1"></div></div>`;
-            else if (id === 'pancake') inner = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div></div>`;
-            else if (id === 'sundae') inner = `<div class="sundae-glass"><div class="sundae-sauce" id="st-1"></div></div>`;
-            s.innerHTML = `<div class="item-wrapper">${inner}</div>`;
+        function renderStageItem(id) {
+            const item = document.getElementById('stage-item');
+            if (id === 'soda') item.innerHTML = `<div class="glass-soda"><div class="soda-syrup" id="st-1"></div><div class="soda-water" id="st-2"></div><div class="soda-cherry" id="st-3"></div></div>`;
+            else if (id === 'pudding') item.innerHTML = `<div class="pudding-plate"><div class="pudding-body" id="st-1"><div class="pudding-caramel" id="st-2"></div></div></div>`;
+            else if (id === 'coffee') item.innerHTML = `<div class="glass-coffee"><div class="coffee-liquid" id="st-1"></div></div>`;
+            else if (id === 'pancake') item.innerHTML = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div></div>`;
+            else if (id === 'sundae') item.innerHTML = `<div class="sundae-glass"><div class="sundae-sauce" id="st-1"></div></div>`;
         }
 
         function updateStageAnimation(id, p) {
