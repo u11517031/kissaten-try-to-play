@@ -634,8 +634,34 @@
             transition: width 0.15s linear;
         }
         .intro-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
-        .intro-dot { width: 10px; height: 10px; border-radius: 50%; background: #d6c3af; border: 1.5px solid var(--main-brick); }
+        .intro-dot { width: 10px; height: 10px; border-radius: 50%; background: #d6c3af; border: 1.5px solid var(--main-brick); cursor: pointer; transition: all 0.2s ease; }
         .intro-dot.active { background: var(--accent-gold); width: 22px; border-radius: 6px; }
+        .intro-kb-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: #6e4f3a;
+            background: #efe2d1;
+            border: 1.5px dashed var(--main-brick);
+            border-radius: 20px;
+            padding: 3px 12px;
+            margin-bottom: 10px;
+        }
+        .kbd-key {
+            display: inline-block;
+            padding: 1px 7px;
+            font-size: 0.8rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--main-brick);
+            background: #fff8f0;
+            border: 1.5px solid var(--main-brick);
+            border-radius: 4px;
+            box-shadow: 0 2px 0 var(--main-brick);
+            line-height: 1.3;
+        }
     </style>
 </head>
 <body>
@@ -818,8 +844,13 @@
             </div>
             <div class="intro-progress-bar"><div class="intro-progress-fill" id="intro-fill"></div></div>
             <div class="intro-text" id="intro-text"></div>
+            <div class="intro-kb-hint">
+                提示：可按鍵盤 <span class="kbd-key">←</span> / <span class="kbd-key">→</span> 切換前／下一幕
+            </div>
             <div class="modal-btns">
+                <button class="btn btn-secondary" id="intro-prev-btn">← 上一幕</button>
                 <button class="btn btn-secondary" id="skip-intro-btn">跳過動畫</button>
+                <button class="btn btn-secondary" id="intro-next-btn">下一幕 →</button>
             </div>
         </div>
     </div>
@@ -1345,7 +1376,7 @@
             }
         });
 
-        // --- 精美 SVG 前置小動畫（約 12 秒，4 幕淡入淡出） ---
+        // --- 精美 SVG 前置小動畫（約 12 秒，4 幕淡入淡出 + 鍵盤左右鍵與按鈕切換） ---
         const introTexts = [
             "黃昏時分，你收到了一封舊信與黃銅鑰匙——\n那是長輩留下的昭和老字號《英打喫茶店》。",
             "街道漸漸安靜，紅白條紋遮雨棚下的暖黃燈光依然亮著，\n只是店門已經許久沒有迎來新的客人。",
@@ -1353,41 +1384,76 @@
             "掛上 OPEN 木牌，擦亮玻璃杯——\n《英打喫茶店》今天正式重新開張！"
         ];
         let introTimer = null;
+        let introActive = false;
+        let introStep = 0;
+        let introStartTime = 0;
+        const INTRO_SLIDE_MS = 3000;
+        const INTRO_TOTAL_MS = INTRO_SLIDE_MS * introTexts.length;
+
+        function showIntroSlide(i) {
+            introStep = i;
+            for (let k = 0; k < introTexts.length; k++) {
+                document.getElementById(`slide-${k}`).classList.toggle('active', k === i);
+                document.getElementById(`dot-${k}`).classList.toggle('active', k === i);
+            }
+            document.getElementById('intro-text').innerText = introTexts[i];
+        }
+
+        function jumpIntroSlide(delta) {
+            if (!introActive) return;
+            const nextStep = (introStep + delta + introTexts.length) % introTexts.length;
+            setIntroSlide(nextStep);
+        }
+
+        function setIntroSlide(targetIdx) {
+            if (!introActive) return;
+            showIntroSlide(targetIdx);
+            // 手動切換後，將自動播放計時器重設到該幕的起點，讓後續持續自動播放
+            introStartTime = Date.now() - (targetIdx * INTRO_SLIDE_MS);
+            const fillEl = document.getElementById('intro-fill');
+            fillEl.style.width = `${Math.min(100, ((targetIdx * INTRO_SLIDE_MS) / INTRO_TOTAL_MS) * 100)}%`;
+        }
 
         function startIntroAnimation() {
             const modal = document.getElementById('intro-modal');
-            const textEl = document.getElementById('intro-text');
             const fillEl = document.getElementById('intro-fill');
             modal.classList.add('show');
-
-            let step = 0;
-            const totalMs = 12000;
-            const startTime = Date.now();
-
-            function showSlide(i) {
-                for (let k = 0; k < 4; k++) {
-                    document.getElementById(`slide-${k}`).classList.toggle('active', k === i);
-                    document.getElementById(`dot-${k}`).classList.toggle('active', k === i);
-                }
-                textEl.innerText = introTexts[i];
-            }
-            showSlide(0);
+            introActive = true;
+            introStartTime = Date.now();
+            showIntroSlide(0);
+            fillEl.style.width = '0%';
 
             clearInterval(introTimer);
             introTimer = setInterval(() => {
-                const elapsed = Date.now() - startTime;
-                fillEl.style.width = `${Math.min(100, (elapsed / totalMs) * 100)}%`;
-                const idx = Math.min(3, Math.floor(elapsed / 3000));
-                if (idx !== step) { step = idx; showSlide(step); }
-                if (elapsed >= totalMs) finishIntro();
+                const elapsed = Date.now() - introStartTime;
+                fillEl.style.width = `${Math.min(100, (elapsed / INTRO_TOTAL_MS) * 100)}%`;
+                const idx = Math.min(introTexts.length - 1, Math.floor(elapsed / INTRO_SLIDE_MS));
+                if (idx !== introStep) { showIntroSlide(idx); }
+                if (elapsed >= INTRO_TOTAL_MS) finishIntro();
             }, 100);
         }
         function finishIntro() {
+            introActive = false;
             clearInterval(introTimer);
             document.getElementById('intro-modal').classList.remove('show');
             document.getElementById('practice-choice-modal').classList.add('show');
         }
         document.getElementById('skip-intro-btn').addEventListener('click', finishIntro);
+        document.getElementById('intro-prev-btn').addEventListener('click', () => jumpIntroSlide(-1));
+        document.getElementById('intro-next-btn').addEventListener('click', () => jumpIntroSlide(1));
+        for (let k = 0; k < introTexts.length; k++) {
+            document.getElementById(`dot-${k}`).addEventListener('click', () => setIntroSlide(k));
+        }
+        window.addEventListener('keydown', (e) => {
+            if (!introActive) return;
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                jumpIntroSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                jumpIntroSlide(-1);
+            }
+        });
 
         // --- 練習模式選擇 ---
         document.getElementById('choose-practice-btn').addEventListener('click', () => {
