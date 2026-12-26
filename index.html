@@ -1376,7 +1376,7 @@
             }
         });
 
-        // --- 精美 SVG 前置小動畫（約 12 秒，4 幕淡入淡出 + 鍵盤左右鍵與按鈕切換） ---
+        // --- 精美 SVG 前置小動畫（約 12 秒，4 幕淡入淡出 + 鍵盤左右鍵與按鈕切換，第 4 幕往右直接離開） ---
         const introTexts = [
             "黃昏時分，你收到了一封舊信與黃銅鑰匙——\n那是長輩留下的昭和老字號《英打喫茶店》。",
             "街道漸漸安靜，紅白條紋遮雨棚下的暖黃燈光依然亮著，\n只是店門已經許久沒有迎來新的客人。",
@@ -1397,12 +1397,30 @@
                 document.getElementById(`dot-${k}`).classList.toggle('active', k === i);
             }
             document.getElementById('intro-text').innerText = introTexts[i];
+
+            // 最後一幕時，將按鈕文字改為「進入遊戲 →」
+            const nextBtn = document.getElementById('intro-next-btn');
+            if (nextBtn) {
+                nextBtn.innerText = (i === introTexts.length - 1) ? '進入遊戲 →' : '下一幕 →';
+            }
+            // 第一幕時停用「上一幕」按鈕（視覺更清楚）
+            const prevBtn = document.getElementById('intro-prev-btn');
+            if (prevBtn) {
+                prevBtn.disabled = (i === 0);
+            }
         }
 
         function jumpIntroSlide(delta) {
             if (!introActive) return;
-            const nextStep = (introStep + delta + introTexts.length) % introTexts.length;
-            setIntroSlide(nextStep);
+            const target = introStep + delta;
+            // 在最後一幕往右按，直接結束動畫
+            if (target >= introTexts.length) {
+                finishIntro();
+                return;
+            }
+            // 在第一幕往左按，停留在第一幕
+            if (target < 0) return;
+            setIntroSlide(target);
         }
 
         function setIntroSlide(targetIdx) {
