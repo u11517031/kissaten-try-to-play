@@ -102,6 +102,7 @@
             box-shadow: 0 2px 0 var(--main-brick);
         }
         .btn-mini:active { transform: translateY(2px); box-shadow: none; }
+        .btn-mini:disabled { opacity: 0.65; cursor: wait; }
 
         .game-container {
             width: 100%;
@@ -395,7 +396,7 @@
             border-radius: 50%;
         }
 
-        /* ★ 高細緻 SVG 由下往上組裝舞台 */
+        /* 高細緻 SVG 由下往上組裝舞台 */
         .item-wrapper {
             position: relative;
             z-index: 3;
@@ -750,7 +751,7 @@
             <h2>歡迎光臨 英打喫茶店</h2>
             <p style="font-size:0.95rem; line-height:1.6;">
                 是否要輸入<strong>暱稱</strong>來保存與讀取遊玩紀錄？<br>
-                <small style="color:#7d5a44;">支援本機自動存檔；換瀏覽器帳號或換電腦時，可使用「存檔碼」匯出／匯入紀錄。</small>
+                <small style="color:#7d5a44;">支援本機自動存檔；也能點擊上方按鈕同步至你的個人 Google Drive 專屬試算表！</small>
             </p>
             <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入暱稱 (例如: 小明)" maxlength="14">
             <div id="login-msg" style="font-size:0.86rem; color:#2e7d32; height:20px; font-weight:bold;"></div>
@@ -963,7 +964,7 @@
         <div class="modal-card">
             <h2>跨瀏覽器／換電腦存檔碼</h2>
             <p style="font-size:0.88rem; line-height:1.5;">
-                因為純網頁沒有後端伺服器，換瀏覽器帳號或換電腦時，只要<strong>複製存檔碼</strong>貼過來就能完整還原所有暱稱紀錄與通關天數！
+                除了使用 Google Drive 雲端試算表紀錄之外，換電腦時也能<strong>複製存檔碼</strong>貼過來完整還原所有暱稱進度！
             </p>
             <textarea id="sync-code-box" rows="4" style="width:100%; border:2px solid var(--main-brick); border-radius:8px; padding:8px; font-family:monospace; font-size:0.8rem;" placeholder="在此貼上存檔碼，或點擊下方「產生我的存檔碼」..."></textarea>
             <div id="sync-msg" style="font-size:0.85rem; color:#2e7d32; height:18px; margin-top:6px; font-weight:bold;"></div>
@@ -997,10 +998,11 @@
     <div class="dashboard">
         <div class="stat-pill">店長: <span id="player-name">訪客</span></div>
         <div class="stat-pill">狀態: <span id="status-text">準備中</span></div>
-        <div class="stat-pill">營業額: <span id="money">0</span> </div>
+        <div class="stat-pill">營業額: <span id="money">0</span> 元</div>
         <div class="stat-pill">正確率: <span id="accuracy">100</span>%</div>
         <button class="btn-mini" id="switch-user-btn">切換暱稱</button>
         <button class="btn-mini" style="background:#5c3a21;" id="header-sync-btn">存檔碼</button>
+        <button class="btn-mini" style="background:#2e7d32;" id="gdrive-sync-btn">☁ 建立/同步 Google 試算表</button>
     </div>
 
     <!-- 主遊戲框 -->
@@ -1153,7 +1155,7 @@
                             <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
                             <div>
                                 <div style="font-weight:bold; color:#ffd27a;" id="r-song-title">Neon Shibuya</div>
-                                <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop • 116 BPM • 01:15</div>
+                                <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop · 116 BPM · 01:15</div>
                             </div>
                         </div>
                         <div class="rhythm-stats">
@@ -1190,7 +1192,7 @@
             <!-- 面板三：通關紀錄表 -->
             <div id="records-panel" class="game-panel">
                 <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本機玩家通關排行榜</h3>
-                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">所有暱稱進度會自動保存在此瀏覽器；跨裝置請使用右上角「存檔碼」。</p>
+                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">所有暱稱進度會自動保存在此瀏覽器；也能點擊上方「☁ 建立/同步 Google 試算表」存入你的 Google Drive。</p>
                 <table class="record-list">
                     <thead>
                         <tr>
@@ -1209,10 +1211,12 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_english_kissaten_v7";
+        const STORAGE_KEY = "showa_english_kissaten_v8";
         const MAX_DAYS = 20;
+        // 已填入你部署完成的 Google Apps Script 網址
+        const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwUj98BbmbjlvzGjMhF0APjJocCU_OXyDPIRvaA-g-07Pm74pIKIxzW4Wt8nFpS67jxng/exec";
 
-        // 5 首 City Pop / 昭和風 Web Audio 合成編曲
+        // 5 首 City Pop / 昭和風 Web Audio 合成編曲（價格等比例升級）
         const SONGS = [
             {
                 id: 'neon_shibuya',
@@ -1249,7 +1253,7 @@
                 fallSpeed: 1.6,
                 durationSec: 80,
                 bpm: 104,
-                price: 100,
+                price: 10000,
                 bonusPct: 15,
                 reqScore: 800,
                 reqCombo: 8,
@@ -1273,7 +1277,7 @@
                 fallSpeed: 1.75,
                 durationSec: 90,
                 bpm: 94,
-                price: 180,
+                price: 18000,
                 bonusPct: 20,
                 reqScore: 1000,
                 reqCombo: 10,
@@ -1292,12 +1296,12 @@
                 style: '復古 Disco Pop',
                 difficulty: '★★★★☆',
                 keyPool: 'abcdefghijklmnopqrstuvwxyz',
-                keyLabel: '全字母 (a~z・慢速少次)',
+                keyLabel: '全字母 (a~z慢速少次)',
                 spawnMs: 1380,
                 fallSpeed: 1.38,
                 durationSec: 70,
                 bpm: 122,
-                price: 260,
+                price: 26000,
                 bonusPct: 25,
                 reqScore: 1100,
                 reqCombo: 10,
@@ -1316,12 +1320,12 @@
                 style: 'City Pop 經典',
                 difficulty: '★★★★★',
                 keyPool: 'abcdefghijklmnopqrstuvwxyz',
-                keyLabel: '全字母 (a~z・密集高速)',
+                keyLabel: '全字母 (a~z密集高速)',
                 spawnMs: 680,
                 fallSpeed: 2.1,
                 durationSec: 95,
                 bpm: 110,
-                price: 380,
+                price: 38000,
                 bonusPct: 35,
                 reqScore: 1500,
                 reqCombo: 15,
@@ -1374,7 +1378,7 @@
             4: { name: "Stage 4: 大師單字", req: 10, items: [] }
         };
 
-        // ★ 20 天關卡設定（10 個難度階級）
+        // 20 天關卡設定（10 個難度階級）
         const dayConfigs = [
             { day: 1,  tier: 1,  label: "階級 1 悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
             { day: 2,  tier: 1,  label: "階級 1 悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
@@ -1398,68 +1402,67 @@
             { day: 20, tier: 10, label: "階級 10 滿座祭典", customers: 10, timeLimit: 95, rewardMult: 3.5 }
         ];
 
-        // ★ 24 種不重複的昭和喫茶店單字（對應專屬精細 SVG 圖案）
+        // 24 種不重複的昭和喫茶店單字（全面提高報酬，每天輕鬆破萬元）
         const orderPools = {
             1: [
-                { id: 'tea', text: "tea", display: "Hot Tea (熱紅茶)", reward: 25 },
-                { id: 'coffee', text: "coffee", display: "Hot Coffee (手沖熱咖啡)", reward: 25 },
-                { id: 'soda', text: "soda", display: "Melon Soda (哈密瓜蘇打)", reward: 30 },
-                { id: 'toast', text: "toast", display: "Thick Toast (奶油厚片吐司)", reward: 30 }
+                { id: 'tea', text: "tea", display: "Hot Tea (熱紅茶)", reward: 2800 },
+                { id: 'coffee', text: "coffee", display: "Hot Coffee (手沖熱咖啡)", reward: 2800 },
+                { id: 'soda', text: "soda", display: "Melon Soda (哈密瓜蘇打)", reward: 3200 },
+                { id: 'toast', text: "toast", display: "Thick Toast (奶油厚片吐司)", reward: 3200 }
             ],
             2: [
-                { id: 'latte', text: "latte", display: "Cafe Latte (香濃熱拿鐵)", reward: 35 },
-                { id: 'pudding', text: "pudding", display: "Custard Pudding (手作布丁)", reward: 35 },
-                { id: 'cocoa', text: "cocoa", display: "Hot Cocoa (熱可可歐蕾)", reward: 35 },
-                { id: 'donut', text: "donut", display: "Sugar Donut (糖霜甜甜圈)", reward: 35 }
+                { id: 'latte', text: "latte", display: "Cafe Latte (香濃熱拿鐵)", reward: 3500 },
+                { id: 'pudding', text: "pudding", display: "Custard Pudding (手作布丁)", reward: 3500 },
+                { id: 'cocoa', text: "cocoa", display: "Hot Cocoa (熱可可歐蕾)", reward: 3500 },
+                { id: 'donut', text: "donut", display: "Sugar Donut (糖霜甜甜圈)", reward: 3500 }
             ],
             3: [
-                { id: 'pancake', text: "pancake", display: "Hot Pancake (經典熱鬆餅)", reward: 40 },
-                { id: 'sundae', text: "sundae", display: "Berry Sundae (草莓聖代)", reward: 45 },
-                { id: 'sandwich', text: "sandwich", display: "Egg Sandwich (雞蛋三明治)", reward: 45 },
-                { id: 'waffle', text: "waffle", display: "Maple Waffle (楓糖格子鬆餅)", reward: 40 }
+                { id: 'pancake', text: "pancake", display: "Hot Pancake (經典熱鬆餅)", reward: 4000 },
+                { id: 'sundae', text: "sundae", display: "Berry Sundae (草莓聖代)", reward: 4500 },
+                { id: 'sandwich', text: "sandwich", display: "Egg Sandwich (雞蛋三明治)", reward: 4500 },
+                { id: 'waffle', text: "waffle", display: "Maple Waffle (楓糖格子鬆餅)", reward: 4000 }
             ],
             4: [
-                { id: 'matcha', text: "matcha latte", display: "Matcha Latte (宇治抹茶拿鐵)", reward: 50 },
-                { id: 'icecoffee', text: "iced coffee", display: "Iced Coffee (特調冰咖啡)", reward: 45 },
-                { id: 'grape_soda', text: "grape soda", display: "Grape Soda (昭和葡萄汽水)", reward: 45 },
-                { id: 'jelly', text: "coffee jelly", display: "Coffee Jelly (鮮奶油咖啡凍)", reward: 50 }
+                { id: 'matcha', text: "matcha latte", display: "Matcha Latte (宇治抹茶拿鐵)", reward: 5000 },
+                { id: 'icecoffee', text: "iced coffee", display: "Iced Coffee (特調冰咖啡)", reward: 4500 },
+                { id: 'grape_soda', text: "grape soda", display: "Grape Soda (昭和葡萄汽水)", reward: 4500 },
+                { id: 'jelly', text: "coffee jelly", display: "Coffee Jelly (鮮奶油咖啡凍)", reward: 5000 }
             ],
             5: [
-                { id: 'french_toast', text: "french toast", display: "French Toast (楓糖法式吐司)", reward: 55 },
-                { id: 'shortcake', text: "shortcake", display: "Strawberry Shortcake (草莓鮮奶油蛋糕)", reward: 55 },
-                { id: 'tiramisu', text: "tiramisu", display: "Tiramisu (經典提拉米蘇)", reward: 55 },
-                { id: 'lemon_tea', text: "lemon tea", display: "Iced Lemon Tea (檸檬紅茶)", reward: 50 }
+                { id: 'french_toast', text: "french toast", display: "French Toast (楓糖法式吐司)", reward: 5500 },
+                { id: 'shortcake', text: "shortcake", display: "Strawberry Shortcake (草莓鮮奶油蛋糕)", reward: 5500 },
+                { id: 'tiramisu', text: "tiramisu", display: "Tiramisu (經典提拉米蘇)", reward: 5500 },
+                { id: 'lemon_tea', text: "lemon tea", display: "Iced Lemon Tea (檸檬紅茶)", reward: 5000 }
             ],
             6: [
-                { id: 'napolitan', text: "napolitan", display: "Napolitan Pasta (拿坡里義大利麵)", reward: 65 },
-                { id: 'omurice', text: "omurice", display: "Omurice (昭和滑蛋包飯)", reward: 65 },
-                { id: 'curry', text: "curry rice", display: "Curry Rice (喫茶店牛肉咖哩)", reward: 65 },
-                { id: 'katsu', text: "katsu sando", display: "Katsu Sando (厚切炸豬排三明治)", reward: 70 }
+                { id: 'napolitan', text: "napolitan", display: "Napolitan Pasta (拿坡里義大利麵)", reward: 6500 },
+                { id: 'omurice', text: "omurice", display: "Omurice (昭和滑蛋包飯)", reward: 6500 },
+                { id: 'curry', text: "curry rice", display: "Curry Rice (喫茶店牛肉咖哩)", reward: 6500 },
+                { id: 'katsu', text: "katsu sando", display: "Katsu Sando (厚切炸豬排三明治)", reward: 7000 }
             ],
-            // 第 7~10 階級：加長原本單字，挑戰打字速度與準確度
             7: [
-                { id: 'soda', text: "melon cream soda", display: "Melon Cream Soda (冰淇淋哈密瓜蘇打)", reward: 75 },
-                { id: 'pudding', text: "classic caramel pudding", display: "Classic Caramel Pudding (經典焦糖布丁)", reward: 75 },
-                { id: 'icecoffee', text: "hand drip iced coffee", display: "Hand Drip Iced Coffee (手沖特調冰咖啡)", reward: 75 },
-                { id: 'pancake', text: "warm butter pancake", display: "Warm Butter Pancake (現烤奶油熱鬆餅)", reward: 75 }
+                { id: 'soda', text: "melon cream soda", display: "Melon Cream Soda (冰淇淋哈密瓜蘇打)", reward: 7500 },
+                { id: 'pudding', text: "classic caramel pudding", display: "Classic Caramel Pudding (經典焦糖布丁)", reward: 7500 },
+                { id: 'icecoffee', text: "hand drip iced coffee", display: "Hand Drip Iced Coffee (手沖特調冰咖啡)", reward: 7500 },
+                { id: 'pancake', text: "warm butter pancake", display: "Warm Butter Pancake (現烤奶油熱鬆餅)", reward: 7500 }
             ],
             8: [
-                { id: 'sundae', text: "special strawberry sundae", display: "Special Strawberry Sundae (招牌草莓聖代)", reward: 85 },
-                { id: 'napolitan', text: "showa napolitan pasta", display: "Showa Napolitan Pasta (昭和拿坡里義大利麵)", reward: 85 },
-                { id: 'omurice', text: "fluffy ketchup omurice", display: "Fluffy Ketchup Omurice (滑嫩番茄蛋包飯)", reward: 85 },
-                { id: 'matcha', text: "kyoto uji matcha latte", display: "Kyoto Uji Matcha Latte (京都宇治抹茶拿鐵)", reward: 85 }
+                { id: 'sundae', text: "special strawberry sundae", display: "Special Strawberry Sundae (招牌草莓聖代)", reward: 8500 },
+                { id: 'napolitan', text: "showa napolitan pasta", display: "Showa Napolitan Pasta (昭和拿坡里義大利麵)", reward: 8500 },
+                { id: 'omurice', text: "fluffy ketchup omurice", display: "Fluffy Ketchup Omurice (滑嫩番茄蛋包飯)", reward: 8500 },
+                { id: 'matcha', text: "kyoto uji matcha latte", display: "Kyoto Uji Matcha Latte (京都宇治抹茶拿鐵)", reward: 8500 }
             ],
             9: [
-                { id: 'curry', text: "rich beef curry rice", display: "Rich Beef Curry Rice (濃厚牛肉咖哩飯)", reward: 95 },
-                { id: 'shortcake', text: "fresh strawberry shortcake", display: "Fresh Strawberry Shortcake (現做草莓蛋糕)", reward: 95 },
-                { id: 'french_toast', text: "maple syrup french toast", display: "Maple Syrup French Toast (楓糖法式吐司)", reward: 95 },
-                { id: 'jelly', text: "espresso coffee jelly", display: "Espresso Coffee Jelly (濃縮鮮奶油咖啡凍)", reward: 95 }
+                { id: 'curry', text: "rich beef curry rice", display: "Rich Beef Curry Rice (濃厚牛肉咖哩飯)", reward: 9500 },
+                { id: 'shortcake', text: "fresh strawberry shortcake", display: "Fresh Strawberry Shortcake (現做草莓蛋糕)", reward: 9500 },
+                { id: 'french_toast', text: "maple syrup french toast", display: "Maple Syrup French Toast (楓糖法式吐司)", reward: 9500 },
+                { id: 'jelly', text: "espresso coffee jelly", display: "Espresso Coffee Jelly (濃縮鮮奶油咖啡凍)", reward: 9500 }
             ],
             10: [
-                { id: 'soda', text: "one melon cream soda please", display: "One Melon Cream Soda Please (來一杯冰淇淋汽水)", reward: 110 },
-                { id: 'pudding', text: "grand caramel pudding set", display: "Grand Caramel Pudding Set (皇家焦糖布丁套餐)", reward: 115 },
-                { id: 'katsu', text: "crispy katsu sando lunch", display: "Crispy Katsu Sando Lunch (酥脆炸豬排三明治)", reward: 115 },
-                { id: 'tiramisu', text: "signature cafe tiramisu", display: "Signature Cafe Tiramisu (招牌咖啡提拉米蘇)", reward: 110 }
+                { id: 'soda', text: "one melon cream soda please", display: "One Melon Cream Soda Please (來一杯冰淇淋汽水)", reward: 11000 },
+                { id: 'pudding', text: "grand caramel pudding set", display: "Grand Caramel Pudding Set (皇家焦糖布丁套餐)", reward: 11500 },
+                { id: 'katsu', text: "crispy katsu sando lunch", display: "Crispy Katsu Sando Lunch (酥脆炸豬排三明治)", reward: 11500 },
+                { id: 'tiramisu', text: "signature cafe tiramisu", display: "Signature Cafe Tiramisu (招牌咖啡提拉米蘇)", reward: 11000 }
             ]
         };
 
@@ -1470,7 +1473,7 @@
             "shortcake", "sugar donut", "maple waffle", "hot cocoa", "thick toast"
         ];
 
-// ★ 全面升級版：全餐點對齊 Pancake 細緻度之「由下往上組裝」SVG 繪製器
+        // 全面升級版：全餐點對齊 Pancake 細緻度之「由下往上組裝」SVG 繪製器
         function buildDishSvg(id) {
             const dish = (inner) => `<svg class="dish-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 
@@ -2022,16 +2025,25 @@
         let currentTargetText = "";
         let activeTab = 'cafe';
 
-        // --- 音訊與合成器 ---
+        // --- 強化版音訊與合成器（自動解鎖 AudioContext + 明顯打字與錯誤音效） ---
         let audioCtx = null;
         let songSynthTimer = null;
         let songStep = 0;
 
         function initAudio() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
         }
-        function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.12) {
+        ['click', 'keydown', 'touchstart'].forEach(evt => {
+            window.addEventListener(evt, () => initAudio(), { passive: true });
+        });
+
+        function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.22) {
             initAudio();
             if (!audioCtx || !freq) return;
             try {
@@ -2042,9 +2054,14 @@
                 osc.frequency.setValueAtTime(freq, now);
                 gain.gain.setValueAtTime(vol, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(now); osc.stop(now + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur);
             } catch (e) {}
+        }
+        function playTypeSound() {
+            playTone(520, 0.04, 'triangle', 0.18);
         }
         function playDrumKick() {
             initAudio();
@@ -2070,13 +2087,13 @@
             playTone(5800, 0.025, 'square', 0.012);
         }
         function playErrorSound() {
-            playTone(155, 0.1, 'sawtooth', 0.11);
-            setTimeout(() => playTone(115, 0.14, 'sawtooth', 0.1), 55);
+            playTone(180, 0.11, 'sawtooth', 0.24);
+            setTimeout(() => playTone(125, 0.16, 'sawtooth', 0.22), 65);
         }
         function playWinSound() {
-            playTone(523.25, 0.12, 'sine', 0.15);
-            setTimeout(() => playTone(659.25, 0.12, 'sine', 0.15), 80);
-            setTimeout(() => playTone(783.99, 0.22, 'sine', 0.16), 160);
+            playTone(523.25, 0.12, 'sine', 0.18);
+            setTimeout(() => playTone(659.25, 0.12, 'sine', 0.18), 80);
+            setTimeout(() => playTone(783.99, 0.22, 'sine', 0.20), 160);
         }
 
         function startSongSynth(song, volScale = 1.0) {
@@ -2228,7 +2245,7 @@
             const val = e.target.value.trim();
             const saves = getAllSaves();
             document.getElementById('login-msg').innerText =
-                (val && saves[val]) ? `找到「${val}」的存檔！(營業額 ${saves[val].money} 最高 Day ${saves[val].maxUnlockedDay || 1})` : '';
+                (val && saves[val]) ? `找到「${val}」的存檔！(營業額 ${(saves[val].money || 0).toLocaleString()} 元 / 最高 Day ${saves[val].maxUnlockedDay || 1})` : '';
         });
         document.getElementById('confirm-login-btn').addEventListener('click', () => {
             const val = document.getElementById('nickname-input').value.trim();
@@ -2468,7 +2485,7 @@
             stopDayTimer();
             const cfg = dayConfigs[currentDay - 1];
             const bonusPct = getCurrentBonusPct();
-            const baseBonus = Math.round(cfg.day * 20 + dayTimeLeft * 2);
+            const baseBonus = Math.round(cfg.day * 2000 + dayTimeLeft * 100);
             const bonus = Math.round(baseBonus * (1 + bonusPct / 100));
             money += bonus;
             if (currentDay >= maxUnlockedDay && maxUnlockedDay < MAX_DAYS) maxUnlockedDay = currentDay + 1;
@@ -2483,7 +2500,7 @@
 
             if (currentDay === MAX_DAYS) {
                 titleEl.innerText = "恭喜通關！百年傳奇喫茶店達成";
-                bodyEl.innerHTML = `你成功撐過了 <strong>Day ${MAX_DAYS} 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>現在店裡每天都高朋滿座！`;
+                bodyEl.innerHTML = `你成功撐過了 <strong>Day ${MAX_DAYS} 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus.toLocaleString()} 元</strong>${bgmNote}<br>現在店裡每天都高朋滿座！`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(1)">重新挑戰 Day 1</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndOpenMusic()">去玩黑膠音遊</button>
@@ -2491,7 +2508,7 @@
             } else {
                 const nextCfg = dayConfigs[currentDay];
                 titleEl.innerText = `Day ${currentDay} 營業達標！`;
-                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}／${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
+                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus.toLocaleString()} 元</strong>${bgmNote}<br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}／${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(${currentDay + 1})">開始 Day ${currentDay + 1}</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndStart(${currentDay})">重玩本日</button>
@@ -2595,7 +2612,7 @@
             totalTyped++;
 
             if (currentTargetText.startsWith(val)) {
-                playTone(340, 0.04, 'triangle', 0.09);
+                playTypeSound();
                 correctTyped++;
                 renderTarget('cafe-target', currentTargetText, val);
                 document.getElementById('cafe-feedback').innerText = '';
@@ -2615,7 +2632,7 @@
                         dayCustDone++;
                         document.getElementById('day-cust-progress').innerText = `${dayCustDone}/${cfg.customers}`;
                         document.getElementById('cafe-feedback').innerText =
-                            bonusPct > 0 ? `製作完成！獲得 ${reward} (含音樂加成 +${bonusPct}%)` : `製作完成！獲得 ${reward}`;
+                            bonusPct > 0 ? `製作完成！獲得 ${reward.toLocaleString()} 元 (含音樂加成 +${bonusPct}%)` : `製作完成！獲得 ${reward.toLocaleString()} 元`;
 
                         if (dayCustDone >= cfg.customers) {
                             saveCurrentProgress();
@@ -2625,8 +2642,8 @@
                         }
                     } else {
                         progress++;
-                        money += 25;
-                        document.getElementById('cafe-feedback').innerText = `練習完成 (+25)`;
+                        money += 500;
+                        document.getElementById('cafe-feedback').innerText = `練習完成 (+500 元)`;
                         if (progress >= 10) {
                             if (currentStage === 4) {
                                 document.getElementById('victory-modal').classList.add('show');
@@ -2670,7 +2687,7 @@
 
                 let actionsHtml = '';
                 if (!owned) {
-                    actionsHtml = `<button class="btn" onclick="buySong('${s.id}')">購買 (${s.price})</button>`;
+                    actionsHtml = `<button class="btn" onclick="buySong('${s.id}')">購買 (${s.price.toLocaleString()} 元)</button>`;
                 } else {
                     actionsHtml += `<button class="btn" onclick="openSongInRhythm('${s.id}')">挑戰音遊</button>`;
                     if (bgmUnlocked) {
@@ -2687,8 +2704,8 @@
                             ${bgmUnlocked ? '<span class="song-badge ok">常駐已解鎖</span>' : ''}
                         </div>
                         <div class="song-meta">
-                            指法範圍：<strong>${s.keyLabel}</strong> • 長度: ${formatDur(s.durationSec)} • ${s.bpm} BPM<br>
-                            常駐門檻: 得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo} • 紀錄: 最高 ${st.bestScore} 分 / ${st.bestCombo} 連擊
+                            指法範圍：<strong>${s.keyLabel}</strong> · 長度: ${formatDur(s.durationSec)} · ${s.bpm} BPM<br>
+                            常駐門檻: 得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo} · 紀錄: 最高 ${st.bestScore} 分 / ${st.bestCombo} 連擊
                         </div>
                     </div>
                     <div class="song-card-actions">${actionsHtml}</div>
@@ -2702,7 +2719,7 @@
             if (!s) return;
             if (ownedSongs.includes(id)) return;
             if (money < s.price) {
-                alert(`營業額不足！購買「${s.title}」需要 ${s.price}。`);
+                alert(`營業額不足！購買「${s.title}」需要 ${s.price.toLocaleString()} 元。`);
                 return;
             }
             money -= s.price;
@@ -2736,8 +2753,8 @@
             stopCafeBgm();
             document.getElementById('shop-view').style.display = 'none';
             document.getElementById('music-view').style.display = 'block';
-            document.getElementById('r-song-title').innerText = `${s.title}  ${s.difficulty}`;
-            document.getElementById('r-song-meta').innerText = `${s.style} • ${s.bpm} BPM • ${formatDur(s.durationSec)}`;
+            document.getElementById('r-song-title').innerText = `${s.title} · ${s.difficulty}`;
+            document.getElementById('r-song-meta').innerText = `${s.style} · ${s.bpm} BPM · ${formatDur(s.durationSec)}`;
             document.getElementById('r-time').innerText = `${s.durationSec}s`;
             document.getElementById('r-score').innerText = '0';
             document.getElementById('r-combo').innerText = '0';
@@ -2830,7 +2847,7 @@
             rNotes = [];
 
             if (settle && wasRunning && activeSong) {
-                const earned = Math.max(0, Math.round(rScore / 4));
+                const earned = Math.max(0, Math.round(rScore * 10));
                 money += earned;
                 if (rScore > rhythmBest) rhythmBest = rScore;
 
@@ -2859,7 +2876,7 @@
 
                 document.getElementById('rhythm-result-title').innerText = `${activeSong.title} 結算`;
                 document.getElementById('rhythm-result-body').innerHTML =
-                    `本次得分：<strong>${rScore}</strong> ／ 最高連擊：<strong>${rMaxCombo}</strong><br>獲得營業額：<strong>+${earned}</strong>${unlockMsg}`;
+                    `本次得分：<strong>${rScore}</strong> ／ 最高連擊：<strong>${rMaxCombo}</strong><br>獲得營業額：<strong>+${earned.toLocaleString()} 元</strong>${unlockMsg}`;
                 document.getElementById('rhythm-result-modal').classList.add('show');
             }
         }
@@ -2901,9 +2918,9 @@
                 rCombo++;
                 if (rCombo > rMaxCombo) rMaxCombo = rCombo;
                 if (bestDist <= 34) {
-                    rScore += 100; playTone(784, 0.12, 'triangle', 0.14); showJudge('PERFECT!', '#ffe082');
+                    rScore += 100; playTone(784, 0.12, 'triangle', 0.18); showJudge('PERFECT!', '#ffe082');
                 } else {
-                    rScore += 60; playTone(587, 0.1, 'triangle', 0.12); showJudge('GOOD!', '#81c784');
+                    rScore += 60; playTone(587, 0.1, 'triangle', 0.16); showJudge('GOOD!', '#81c784');
                 }
                 document.getElementById('r-score').innerText = rScore;
                 document.getElementById('r-combo').innerText = rCombo;
@@ -2926,7 +2943,7 @@
                 tbody.innerHTML += `<tr>
                     <td><strong>${name}</strong></td>
                     <td>Day ${d.maxUnlockedDay || 1}</td>
-                    <td>${d.money || 0}</td>
+                    <td>${(d.money || 0).toLocaleString()} 元</td>
                     <td>${d.clearedCount || 0}</td>
                     <td>${d.rhythmBest || 0}</td>
                     <td>${acc}%</td>
@@ -2935,7 +2952,7 @@
         }
 
         function updateUI() {
-            document.getElementById('money').innerText = money;
+            document.getElementById('money').innerText = money.toLocaleString();
             document.getElementById('accuracy').innerText = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
             if (currentStage === 5) {
                 document.getElementById('status-text').innerText = `Day ${currentDay} 營業中`;
@@ -2955,6 +2972,46 @@
             }
             document.getElementById(`btn-s${currentStage}`).classList.add('active');
         }
+
+        // --- Google Drive 自動建立/同步試算表 ---
+        document.getElementById('gdrive-sync-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('gdrive-sync-btn');
+            const oldText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "⏳ 連線 Google Drive 中...";
+
+            const acc = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+            const payload = {
+                action: "sync",
+                nickname: currentUser || "訪客",
+                maxUnlockedDay,
+                money,
+                clearedCount,
+                rhythmBest,
+                accuracy: acc,
+                unlockedSongsCount: unlockedBgmSongs.length
+            };
+
+            try {
+                const res = await fetch(GAS_WEBAPP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.status === "ok") {
+                    const openIt = confirm("已成功同步至你的 Google Drive 試算表！\n要現在開啟試算表查看紀錄嗎？");
+                    if (openIt && data.sheetUrl) window.open(data.sheetUrl, "_blank");
+                } else {
+                    alert("同步失敗：" + (data.message || "未知錯誤"));
+                }
+            } catch (err) {
+                alert("連線失敗，請確認你已登入 Google 帳號，且 Apps Script 部署權限已設為「所有擁有 Google 帳戶的人」。");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = oldText;
+            }
+        });
 
         // 初始化
         initKeyboardUI();
