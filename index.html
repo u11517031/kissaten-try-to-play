@@ -194,7 +194,7 @@
         }
         .game-panel.active { display: flex; }
 
-        /* ★ 店內常駐背景音樂控制列 */
+        /* 店內常駐背景音樂控制列 */
         .bgm-bar {
             width: 100%;
             display: flex;
@@ -230,7 +230,7 @@
             font-size: 0.8rem;
         }
 
-        /* ★ 正式營業：10 天關卡資訊列與倒數條 */
+        /* 正式營業：20 天關卡資訊列與倒數條 */
         .day-hud {
             width: 100%;
             background: #efe2d1;
@@ -285,17 +285,20 @@
         .day-selector-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
+            gap: 7px;
             width: 100%;
             margin-top: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
         }
         .day-pill-btn {
-            padding: 8px 4px;
+            padding: 7px 4px;
             border: 2px solid var(--main-brick);
             border-radius: 8px;
             background: #fff;
             font-weight: bold;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
             color: var(--text-dark);
         }
@@ -360,7 +363,7 @@
             position: relative;
             margin-bottom: 10px;
             overflow: hidden;
-            padding-bottom: 24px;
+            padding-bottom: 20px;
             box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.35);
         }
         .cafe-bg-svg {
@@ -391,50 +394,54 @@
             background: linear-gradient(90deg, transparent, rgba(255, 210, 140, 0.38), transparent);
             border-radius: 50%;
         }
+
+        /* ★ 高細緻 SVG 由下往上組裝舞台 */
         .item-wrapper {
             position: relative;
             z-index: 3;
+            width: 180px;
+            height: 170px;
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            filter: drop-shadow(0 6px 8px rgba(20, 8, 4, 0.55));
+            filter: drop-shadow(0 8px 10px rgba(15, 6, 2, 0.6));
         }
-
-        /* 5 種餐點 CSS */
-        .glass-soda {
-            width: 66px; height: 114px; border: 4px solid #362212; border-top: none;
-            border-radius: 4px 4px 18px 18px; position: relative;
-            background: rgba(255,255,255,0.82); overflow: hidden;
+        .dish-svg {
+            width: 180px;
+            height: 170px;
+            overflow: visible;
         }
-        .soda-syrup { position: absolute; bottom: 0; width: 100%; height: 0%; background: #2e7d32; transition: height 0.25s; }
-        .soda-water { position: absolute; bottom: 0; width: 100%; height: 0%; background: rgba(129,199,132,0.86); transition: height 0.25s; }
-        .soda-ice { position: absolute; top: 22px; left: 12px; width: 34px; height: 18px; background: rgba(255,255,255,0.9); border-radius: 4px; border: 1.5px solid #999; opacity: 0; transition: opacity 0.25s; z-index: 3; }
-        .soda-cherry { position: absolute; top: 4px; left: 22px; width: 20px; height: 20px; background: radial-gradient(circle at 6px 6px, #ff6b6b, #c62828); border-radius: 50%; border: 1.5px solid #5c1818; opacity: 0; transform: scale(0); transition: all 0.25s; z-index: 5; }
-        .soda-cherry::before { content: ''; position: absolute; top: -10px; left: 9px; width: 2px; height: 11px; background: #5c3a21; transform: rotate(18deg); }
-
-        .pudding-plate { width: 124px; height: 18px; background: #fff8f0; border-radius: 50%; border: 3px solid #362212; position: relative; display: flex; justify-content: center; align-items: flex-end; }
-        .pudding-body { position: absolute; bottom: 8px; width: 78px; height: 0px; background: linear-gradient(180deg, #ffd54f 0%, #fbc02d 100%); border-radius: 16px 16px 4px 4px; border: 3px solid #362212; transition: height 0.25s; overflow: hidden; }
-        .pudding-caramel { position: absolute; top: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #4e342e 0%, #6d4c41 100%); transition: height 0.25s; }
-        .pudding-cream { position: absolute; top: -16px; left: 48px; width: 24px; height: 15px; background: #fff; border-radius: 50% 50% 0 0; border: 1.5px solid #999; opacity: 0; transition: opacity 0.25s; }
-
-        .glass-coffee { width: 60px; height: 116px; border: 4px solid #362212; border-top: none; border-radius: 4px 4px 14px 14px; position: relative; background: rgba(255,255,255,0.82); overflow: hidden; }
-        .coffee-liquid { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #4e342e, #2c1a16); transition: height 0.25s; }
-        .coffee-cubes { position: absolute; top: 24px; left: 10px; width: 32px; height: 28px; border: 2px dashed rgba(255,255,255,0.85); opacity: 0; transition: opacity 0.25s; }
-        .coffee-straw { position: absolute; top: -14px; right: 12px; width: 6px; height: 110px; background: #d32f2f; transform: rotate(10deg); opacity: 0; transition: opacity 0.25s; }
-
-        .pancake-stack { position: relative; width: 112px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-        .pancake { width: 90px; height: 18px; background: linear-gradient(180deg, #ffb74d 0%, #e65100 100%); border: 2.5px solid #362212; border-radius: 12px; margin-top: -5px; opacity: 0; transition: opacity 0.25s; }
-        .pancake-butter { position: absolute; top: 10px; width: 18px; height: 10px; background: #fff176; border: 1.5px solid #f57f17; border-radius: 2px; opacity: 0; transition: opacity 0.25s; }
-        .pancake-syrup { position: absolute; top: 18px; width: 76px; height: 16px; background: rgba(121,85,72,0.75); border-radius: 8px; opacity: 0; transition: opacity 0.25s; }
-
-        .sundae-glass { width: 70px; height: 122px; border: 4px solid #362212; border-top: none; border-radius: 6px 6px 28px 28px; position: relative; background: rgba(255,255,255,0.84); overflow: hidden; }
-        .sundae-sauce { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #f48fb1, #c2185b); transition: height 0.25s; }
-        .sundae-icecream { position: absolute; top: 30px; left: 9px; width: 44px; height: 44px; background: #fff; border-radius: 50%; border: 1.5px solid #ccc; opacity: 0; transition: opacity 0.25s; }
-        .sundae-fruit { position: absolute; top: 10px; left: 18px; width: 28px; height: 18px; background: #ff1744; border-radius: 50% 50% 0 0; opacity: 0; transition: opacity 0.25s; }
+        .build-layer {
+            opacity: 0;
+            transform: translateY(10px) scale(0.96);
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            transition: opacity 0.28s ease-out, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .build-layer.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        @keyframes dishPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .dish-done {
+            animation: dishPop 0.35s ease;
+        }
+        @keyframes steamRise {
+            0% { transform: translateY(6px); opacity: 0; }
+            40% { opacity: 0.85; }
+            100% { transform: translateY(-18px); opacity: 0; }
+        }
+        .steam-1 { animation: steamRise 2.2s ease-out infinite; }
+        .steam-2 { animation: steamRise 2.2s ease-out 0.7s infinite; }
+        .steam-3 { animation: steamRise 2.2s ease-out 1.4s infinite; }
 
         /* 打字文字區 */
         .target-word {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             letter-spacing: 2px;
             margin: 4px 0 8px 0;
             font-weight: bold;
@@ -525,21 +532,9 @@
             background: #eef7ee;
             border-color: #2e7d32;
         }
-        .song-card-info {
-            flex: 1;
-            min-width: 220px;
-        }
-        .song-title {
-            font-size: 1.02rem;
-            font-weight: bold;
-            color: var(--main-brick);
-        }
-        .song-meta {
-            font-size: 0.8rem;
-            color: #5c402d;
-            margin-top: 3px;
-            line-height: 1.5;
-        }
+        .song-card-info { flex: 1; min-width: 220px; }
+        .song-title { font-size: 1.02rem; font-weight: bold; color: var(--main-brick); }
+        .song-meta { font-size: 0.8rem; color: #5c402d; margin-top: 3px; line-height: 1.5; }
         .song-badge {
             display: inline-block;
             padding: 1px 7px;
@@ -551,26 +546,10 @@
             background: #fff8f0;
             color: var(--main-brick);
         }
-        .song-badge.diff {
-            background: #5c3a21;
-            color: #ffd27a;
-            border-color: #362212;
-        }
-        .song-badge.bonus {
-            background: var(--accent-gold);
-            color: #fff;
-        }
-        .song-badge.ok {
-            background: #2e7d32;
-            color: #fff;
-            border-color: #1b5e20;
-        }
-        .song-card-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
-        }
+        .song-badge.diff { background: #5c3a21; color: #ffd27a; border-color: #362212; }
+        .song-badge.bonus { background: var(--accent-gold); color: #fff; }
+        .song-badge.ok { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+        .song-card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
         .rhythm-header {
             width: 100%;
@@ -692,7 +671,7 @@
         }
         .modal-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
 
-        /* ★ 精美 SVG 前置小動畫樣式 */
+        /* 前置小動畫樣式 */
         .intro-scene {
             width: 100%; height: 220px;
             background: #2b1d14;
@@ -715,14 +694,6 @@
             50% { transform: translateY(-7px) rotate(3deg); }
         }
         .anim-key { transform-origin: 240px 115px; animation: keyFloat 2.8s ease-in-out infinite; }
-        @keyframes steamRise {
-            0% { transform: translateY(6px); opacity: 0; }
-            40% { opacity: 0.85; }
-            100% { transform: translateY(-18px); opacity: 0; }
-        }
-        .steam-1 { animation: steamRise 2.2s ease-out infinite; }
-        .steam-2 { animation: steamRise 2.2s ease-out 0.7s infinite; }
-        .steam-3 { animation: steamRise 2.2s ease-out 1.4s infinite; }
         .anim-vinyl { transform-origin: 350px 132px; animation: spin 3s linear infinite; }
         .intro-text {
             min-height: 54px;
@@ -948,7 +919,7 @@
             </p>
             <div class="modal-btns">
                 <button class="btn" id="choose-practice-btn">先去練習 (Stage 1~4)</button>
-                <button class="btn btn-danger" id="choose-shop-btn">直接開始正式營業 (Day 1~10)</button>
+                <button class="btn btn-danger" id="choose-shop-btn">直接開始正式營業 (Day 1~20)</button>
             </div>
         </div>
     </div>
@@ -962,10 +933,10 @@
         </div>
     </div>
 
-    <!-- 5. 跨天關卡選擇視窗 -->
+    <!-- 5. 跨天關卡選擇視窗 (20關) -->
     <div class="modal-overlay" id="day-select-modal">
         <div class="modal-card">
-            <h2>選擇營業天數 (Day 1 ~ Day 10)</h2>
+            <h2>選擇營業天數 (Day 1 ~ Day 20)</h2>
             <p style="font-size:0.88rem; color:#6e503c; margin-top:0;">
                 每兩天提升一次難度（增加客數、拉長單字句子、調整倒數時間）
             </p>
@@ -981,7 +952,7 @@
         <div class="modal-card">
             <h2>考核通過！實習結束</h2>
             <p style="font-size:1rem; line-height:1.6;">
-                恭喜您精通了基準鍵與英文單字打字！現在就正式掌舵《英打喫茶店》，挑戰 10 天營業關卡吧！
+                恭喜您精通了基準鍵與英文單字打字！現在就正式掌舵《英打喫茶店》，挑戰 20 天營業關卡吧！
             </p>
             <button class="btn" onclick="startFullGame()">進入 Day 1 正式營業！</button>
         </div>
@@ -1042,7 +1013,7 @@
                 <button class="stage-btn" id="btn-s2" onclick="selectStage(2)">Stage 2<br>右手基準</button>
                 <button class="stage-btn" id="btn-s3" onclick="selectStage(3)">Stage 3<br>左右混合</button>
                 <button class="stage-btn" id="btn-s4" onclick="selectStage(4)">Stage 4<br>大師單字</button>
-                <button class="stage-btn final-shop" id="btn-s5" onclick="selectStage(5)">正式營業<br>Day 1~10</button>
+                <button class="stage-btn final-shop" id="btn-s5" onclick="selectStage(5)">正式營業<br>Day 1~20</button>
             </div>
 
             <!-- 正式營業分頁 -->
@@ -1052,7 +1023,7 @@
                 <button class="tab-btn" id="btn-records">通關紀錄表</button>
             </div>
 
-            <!-- 面板一：練習 / 正式營業 10 天 -->
+            <!-- 面板一：練習 / 正式營業 20 天 -->
             <div id="cafe-panel" class="game-panel active">
                 <!-- 店內背景音樂常駐播放列 -->
                 <div class="bgm-bar" id="bgm-bar" style="display:none;">
@@ -1070,16 +1041,16 @@
                     （進度：<span id="stage-progress">0/10</span>）
                 </div>
 
-                <!-- ★ 正式營業：天數 / 難度 / 倒數條 -->
+                <!-- 正式營業：天數 / 難度 / 倒數條 -->
                 <div class="day-hud" id="day-hud" style="display:none;">
                     <div class="day-hud-top">
                         <div style="display:flex; align-items:center; gap:8px;">
-                            <span class="day-badge" id="day-badge">DAY 1 / 10</span>
+                            <span class="day-badge" id="day-badge">DAY 1 / 20</span>
                             <span class="tier-badge" id="tier-badge">初階悠閒開店</span>
                         </div>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <span>客人: <strong id="day-cust-progress">0/3</strong></span>
-                            <span>剩餘時間: <strong id="day-timer-text">60s</strong></span>
+                            <span>剩餘時間: <strong id="day-timer-text">55s</strong></span>
                             <button class="btn-mini" style="background:#7d5a44;" id="open-day-select-btn">選天數</button>
                         </div>
                     </div>
@@ -1238,9 +1209,10 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_english_kissaten_v6";
+        const STORAGE_KEY = "showa_english_kissaten_v7";
+        const MAX_DAYS = 20;
 
-        // ★ 5 首 City Pop / 昭和風 Web Audio 合成編曲（各含專屬難度、鍵位範圍、出現間隔與掉落速度）
+        // 5 首 City Pop / 昭和風 Web Audio 合成編曲
         const SONGS = [
             {
                 id: 'neon_shibuya',
@@ -1258,10 +1230,10 @@
                 reqScore: 600,
                 reqCombo: 6,
                 chords: [
-                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                    [220.00, 261.63, 329.63, 392.00], // Am7
-                    [293.66, 349.23, 440.00, 523.25], // Dm7
-                    [196.00, 246.94, 293.66, 349.23]  // G7
+                    [261.63, 329.63, 392.00, 493.88],
+                    [220.00, 261.63, 329.63, 392.00],
+                    [293.66, 349.23, 440.00, 523.25],
+                    [196.00, 246.94, 293.66, 349.23]
                 ],
                 bass: [130.81, 130.81, 164.81, 146.83, 110.00, 110.00, 130.81, 123.47, 146.83, 146.83, 174.61, 164.81, 98.00, 123.47, 146.83, 123.47],
                 melody: [523.25, 0, 587.33, 659.25, 587.33, 0, 493.88, 392.00, 440.00, 0, 523.25, 659.25, 587.33, 523.25, 493.88, 0]
@@ -1282,10 +1254,10 @@
                 reqScore: 800,
                 reqCombo: 8,
                 chords: [
-                    [293.66, 369.99, 440.00, 554.37], // Dmaj7
-                    [246.94, 293.66, 369.99, 440.00], // Bm7
-                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                    [220.00, 277.18, 329.63, 392.00]  // A7
+                    [293.66, 369.99, 440.00, 554.37],
+                    [246.94, 293.66, 369.99, 440.00],
+                    [261.63, 329.63, 392.00, 493.88],
+                    [220.00, 277.18, 329.63, 392.00]
                 ],
                 bass: [146.83, 0, 146.83, 185.00, 123.47, 0, 123.47, 146.83, 130.81, 0, 164.81, 146.83, 110.00, 138.59, 164.81, 138.59],
                 melody: [587.33, 659.25, 739.99, 0, 659.25, 587.33, 493.88, 0, 523.25, 659.25, 587.33, 493.88, 440.00, 0, 554.37, 0]
@@ -1306,10 +1278,10 @@
                 reqScore: 1000,
                 reqCombo: 10,
                 chords: [
-                    [349.23, 440.00, 523.25, 659.25], // Fmaj7
-                    [329.63, 392.00, 493.88, 587.33], // Em7
-                    [293.66, 349.23, 440.00, 523.25], // Dm7
-                    [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+                    [349.23, 440.00, 523.25, 659.25],
+                    [329.63, 392.00, 493.88, 587.33],
+                    [293.66, 349.23, 440.00, 523.25],
+                    [261.63, 329.63, 392.00, 493.88]
                 ],
                 bass: [87.31, 0, 110.00, 130.81, 82.41, 0, 98.00, 123.47, 146.83, 0, 130.81, 110.00, 130.81, 0, 146.83, 123.47],
                 melody: [659.25, 0, 587.33, 523.25, 493.88, 523.25, 0, 392.00, 440.00, 523.25, 659.25, 0, 523.25, 493.88, 440.00, 0]
@@ -1330,10 +1302,10 @@
                 reqScore: 1100,
                 reqCombo: 10,
                 chords: [
-                    [220.00, 261.63, 329.63, 392.00], // Am7
-                    [293.66, 349.23, 440.00, 523.25], // Dm7
-                    [196.00, 246.94, 293.66, 349.23], // G7
-                    [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+                    [220.00, 261.63, 329.63, 392.00],
+                    [293.66, 349.23, 440.00, 523.25],
+                    [196.00, 246.94, 293.66, 349.23],
+                    [261.63, 329.63, 392.00, 493.88]
                 ],
                 bass: [110.00, 220.00, 110.00, 196.00, 146.83, 293.66, 146.83, 130.81, 98.00, 196.00, 98.00, 123.47, 130.81, 261.63, 196.00, 164.81],
                 melody: [523.25, 659.25, 587.33, 523.25, 659.25, 0, 783.99, 659.25, 587.33, 493.88, 523.25, 0, 659.25, 587.33, 523.25, 0]
@@ -1354,10 +1326,10 @@
                 reqScore: 1500,
                 reqCombo: 15,
                 chords: [
-                    [311.13, 392.00, 466.16, 587.33], // Ebmaj7
-                    [261.63, 311.13, 392.00, 466.16], // Cm7
-                    [349.23, 415.30, 523.25, 622.25], // Fm7
-                    [233.08, 293.66, 349.23, 415.30]  // Bb7
+                    [311.13, 392.00, 466.16, 587.33],
+                    [261.63, 311.13, 392.00, 466.16],
+                    [349.23, 415.30, 523.25, 622.25],
+                    [233.08, 293.66, 349.23, 415.30]
                 ],
                 bass: [155.56, 155.56, 196.00, 174.61, 130.81, 130.81, 155.56, 146.83, 174.61, 174.61, 207.65, 196.00, 116.54, 146.83, 174.61, 155.56],
                 melody: [622.25, 0, 698.46, 783.99, 698.46, 622.25, 523.25, 0, 587.33, 698.46, 783.99, 698.46, 622.25, 523.25, 466.16, 0]
@@ -1395,12 +1367,6 @@
             'p': { name: '右手小指', class: 'fp-r-pinky' }
         };
 
-        const stage4Pool = [
-            "melon soda", "caramel pudding", "iced coffee", "hot pancake", "strawberry sundae",
-            "cream soda", "egg sandwich", "french toast", "black tea", "matcha latte",
-            "ice cream", "vinyl record", "showa kissaten", "city pop music", "retro jukebox"
-        ];
-
         const stages = {
             1: { name: "Stage 1: 左手基準鍵", req: 10, items: ["a f s d", "f a d s", "s d a f", "a s d f", "d f a s", "f s a d", "s a d f", "d a f s", "a d s f", "f d s a"] },
             2: { name: "Stage 2: 右手基準鍵", req: 10, items: ["j k l ;", "; l k j", "k j ; l", "j l k ;", "l k j ;", "; k j l", "k ; l j", "l j k ;", "j ; k l", "; j l k"] },
@@ -1408,51 +1374,570 @@
             4: { name: "Stage 4: 大師單字", req: 10, items: [] }
         };
 
+        // ★ 20 天關卡設定（10 個難度階級）
         const dayConfigs = [
-            { day: 1, tier: 1, label: "階級 1悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
-            { day: 2, tier: 1, label: "階級 1悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
-            { day: 3, tier: 2, label: "階級 2漸入佳境", customers: 4, timeLimit: 60, rewardMult: 1.2 },
-            { day: 4, tier: 2, label: "階級 2漸入佳境", customers: 4, timeLimit: 55, rewardMult: 1.2 },
-            { day: 5, tier: 3, label: "階級 3午茶熱潮", customers: 5, timeLimit: 68, rewardMult: 1.4 },
-            { day: 6, tier: 3, label: "階級 3午茶熱潮", customers: 5, timeLimit: 62, rewardMult: 1.4 },
-            { day: 7, tier: 4, label: "階級 4口碑爆棚", customers: 6, timeLimit: 78, rewardMult: 1.6 },
-            { day: 8, tier: 4, label: "階級 4口碑爆棚", customers: 6, timeLimit: 72, rewardMult: 1.6 },
-            { day: 9, tier: 5, label: "階級 5傳奇老店", customers: 7, timeLimit: 90, rewardMult: 2.0 },
-            { day: 10, tier: 5, label: "階級 5滿座祭典", customers: 8, timeLimit: 95, rewardMult: 2.5 }
+            { day: 1,  tier: 1,  label: "階級 1 悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
+            { day: 2,  tier: 1,  label: "階級 1 悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
+            { day: 3,  tier: 2,  label: "階級 2 漸入佳境", customers: 4, timeLimit: 60, rewardMult: 1.15 },
+            { day: 4,  tier: 2,  label: "階級 2 漸入佳境", customers: 4, timeLimit: 55, rewardMult: 1.15 },
+            { day: 5,  tier: 3,  label: "階級 3 午茶熱潮", customers: 5, timeLimit: 68, rewardMult: 1.3 },
+            { day: 6,  tier: 3,  label: "階級 3 午茶熱潮", customers: 5, timeLimit: 62, rewardMult: 1.3 },
+            { day: 7,  tier: 4,  label: "階級 4 口碑爆棚", customers: 6, timeLimit: 76, rewardMult: 1.5 },
+            { day: 8,  tier: 4,  label: "階級 4 口碑爆棚", customers: 6, timeLimit: 70, rewardMult: 1.5 },
+            { day: 9,  tier: 5,  label: "階級 5 排隊名店", customers: 6, timeLimit: 75, rewardMult: 1.7 },
+            { day: 10, tier: 5,  label: "階級 5 排隊名店", customers: 7, timeLimit: 80, rewardMult: 1.7 },
+            { day: 11, tier: 6,  label: "階級 6 昭和盛世", customers: 7, timeLimit: 82, rewardMult: 1.9 },
+            { day: 12, tier: 6,  label: "階級 6 昭和盛世", customers: 7, timeLimit: 78, rewardMult: 1.9 },
+            { day: 13, tier: 7,  label: "階級 7 霓虹夜茶", customers: 8, timeLimit: 88, rewardMult: 2.1 },
+            { day: 14, tier: 7,  label: "階級 7 霓虹夜茶", customers: 8, timeLimit: 82, rewardMult: 2.1 },
+            { day: 15, tier: 8,  label: "階級 8 老店傳奇", customers: 8, timeLimit: 86, rewardMult: 2.3 },
+            { day: 16, tier: 8,  label: "階級 8 老店傳奇", customers: 9, timeLimit: 92, rewardMult: 2.3 },
+            { day: 17, tier: 9,  label: "階級 9 銀座名所", customers: 9, timeLimit: 90, rewardMult: 2.6 },
+            { day: 18, tier: 9,  label: "階級 9 銀座名所", customers: 9, timeLimit: 86, rewardMult: 2.6 },
+            { day: 19, tier: 10, label: "階級 10 百年老店", customers: 10, timeLimit: 98, rewardMult: 3.0 },
+            { day: 20, tier: 10, label: "階級 10 滿座祭典", customers: 10, timeLimit: 95, rewardMult: 3.5 }
         ];
 
+        // ★ 24 種不重複的昭和喫茶店單字（對應專屬精細 SVG 圖案）
         const orderPools = {
             1: [
-                { id: 'coffee', text: "tea", display: "Hot Tea (熱紅茶)", reward: 25 },
-                { id: 'coffee', text: "latte", display: "Latte (溫熱拿鐵)", reward: 30 },
+                { id: 'tea', text: "tea", display: "Hot Tea (熱紅茶)", reward: 25 },
+                { id: 'coffee', text: "coffee", display: "Hot Coffee (手沖熱咖啡)", reward: 25 },
                 { id: 'soda', text: "soda", display: "Melon Soda (哈密瓜蘇打)", reward: 30 },
-                { id: 'pudding', text: "pudding", display: "Pudding (手作布丁)", reward: 35 }
+                { id: 'toast', text: "toast", display: "Thick Toast (奶油厚片吐司)", reward: 30 }
             ],
             2: [
-                { id: 'coffee', text: "iced coffee", display: "Iced Coffee (特調冰咖啡)", reward: 40 },
-                { id: 'soda', text: "melon soda", display: "Melon Soda (哈密瓜蘇打)", reward: 40 },
-                { id: 'pancake', text: "hot pancake", display: "Hot Pancake (經典熱鬆餅)", reward: 45 },
-                { id: 'pudding', text: "egg toast", display: "Egg Toast (厚片蛋吐司)", reward: 40 }
+                { id: 'latte', text: "latte", display: "Cafe Latte (香濃熱拿鐵)", reward: 35 },
+                { id: 'pudding', text: "pudding", display: "Custard Pudding (手作布丁)", reward: 35 },
+                { id: 'cocoa', text: "cocoa", display: "Hot Cocoa (熱可可歐蕾)", reward: 35 },
+                { id: 'donut', text: "donut", display: "Sugar Donut (糖霜甜甜圈)", reward: 35 }
             ],
             3: [
-                { id: 'pudding', text: "caramel pudding", display: "Caramel Pudding (昭和焦糖布丁)", reward: 55 },
-                { id: 'sundae', text: "strawberry sundae", display: "Strawberry Sundae (草莓聖代)", reward: 60 },
-                { id: 'pancake', text: "sweet pancake", display: "Sweet Pancake (蜂蜜奶油鬆餅)", reward: 55 },
-                { id: 'coffee', text: "matcha latte", display: "Matcha Latte (宇治抹茶拿鐵)", reward: 50 }
+                { id: 'pancake', text: "pancake", display: "Hot Pancake (經典熱鬆餅)", reward: 40 },
+                { id: 'sundae', text: "sundae", display: "Berry Sundae (草莓聖代)", reward: 45 },
+                { id: 'sandwich', text: "sandwich", display: "Egg Sandwich (雞蛋三明治)", reward: 45 },
+                { id: 'waffle', text: "waffle", display: "Maple Waffle (楓糖格子鬆餅)", reward: 40 }
             ],
             4: [
-                { id: 'soda', text: "melon cream soda", display: "Melon Cream Soda (冰淇淋哈密瓜蘇打)", reward: 70 },
-                { id: 'pudding', text: "classic custard pudding", display: "Classic Custard Pudding (經典卡士達布丁)", reward: 75 },
-                { id: 'coffee', text: "hand drip iced coffee", display: "Hand Drip Iced Coffee (手沖特調冰咖啡)", reward: 75 },
-                { id: 'pancake', text: "warm butter pancake", display: "Warm Butter Pancake (現烤奶油熱鬆餅)", reward: 70 }
+                { id: 'matcha', text: "matcha latte", display: "Matcha Latte (宇治抹茶拿鐵)", reward: 50 },
+                { id: 'icecoffee', text: "iced coffee", display: "Iced Coffee (特調冰咖啡)", reward: 45 },
+                { id: 'grape_soda', text: "grape soda", display: "Grape Soda (昭和葡萄汽水)", reward: 45 },
+                { id: 'jelly', text: "coffee jelly", display: "Coffee Jelly (鮮奶油咖啡凍)", reward: 50 }
             ],
             5: [
-                { id: 'sundae', text: "special strawberry sundae", display: "Special Strawberry Sundae (招牌草莓聖代)", reward: 90 },
-                { id: 'soda', text: "one melon soda please", display: "One Melon Soda Please (請給我一杯哈密瓜蘇打)", reward: 85 },
-                { id: 'pudding', text: "sweet caramel pudding set", display: "Sweet Caramel Pudding Set (焦糖布丁下午茶組)", reward: 95 },
-                { id: 'coffee', text: "iced coffee and hot toast", display: "Iced Coffee And Hot Toast (冰咖啡配烤厚片)", reward: 95 }
+                { id: 'french_toast', text: "french toast", display: "French Toast (楓糖法式吐司)", reward: 55 },
+                { id: 'shortcake', text: "shortcake", display: "Strawberry Shortcake (草莓鮮奶油蛋糕)", reward: 55 },
+                { id: 'tiramisu', text: "tiramisu", display: "Tiramisu (經典提拉米蘇)", reward: 55 },
+                { id: 'lemon_tea', text: "lemon tea", display: "Iced Lemon Tea (檸檬紅茶)", reward: 50 }
+            ],
+            6: [
+                { id: 'napolitan', text: "napolitan", display: "Napolitan Pasta (拿坡里義大利麵)", reward: 65 },
+                { id: 'omurice', text: "omurice", display: "Omurice (昭和滑蛋包飯)", reward: 65 },
+                { id: 'curry', text: "curry rice", display: "Curry Rice (喫茶店牛肉咖哩)", reward: 65 },
+                { id: 'katsu', text: "katsu sando", display: "Katsu Sando (厚切炸豬排三明治)", reward: 70 }
+            ],
+            // 第 7~10 階級：加長原本單字，挑戰打字速度與準確度
+            7: [
+                { id: 'soda', text: "melon cream soda", display: "Melon Cream Soda (冰淇淋哈密瓜蘇打)", reward: 75 },
+                { id: 'pudding', text: "classic caramel pudding", display: "Classic Caramel Pudding (經典焦糖布丁)", reward: 75 },
+                { id: 'icecoffee', text: "hand drip iced coffee", display: "Hand Drip Iced Coffee (手沖特調冰咖啡)", reward: 75 },
+                { id: 'pancake', text: "warm butter pancake", display: "Warm Butter Pancake (現烤奶油熱鬆餅)", reward: 75 }
+            ],
+            8: [
+                { id: 'sundae', text: "special strawberry sundae", display: "Special Strawberry Sundae (招牌草莓聖代)", reward: 85 },
+                { id: 'napolitan', text: "showa napolitan pasta", display: "Showa Napolitan Pasta (昭和拿坡里義大利麵)", reward: 85 },
+                { id: 'omurice', text: "fluffy ketchup omurice", display: "Fluffy Ketchup Omurice (滑嫩番茄蛋包飯)", reward: 85 },
+                { id: 'matcha', text: "kyoto uji matcha latte", display: "Kyoto Uji Matcha Latte (京都宇治抹茶拿鐵)", reward: 85 }
+            ],
+            9: [
+                { id: 'curry', text: "rich beef curry rice", display: "Rich Beef Curry Rice (濃厚牛肉咖哩飯)", reward: 95 },
+                { id: 'shortcake', text: "fresh strawberry shortcake", display: "Fresh Strawberry Shortcake (現做草莓蛋糕)", reward: 95 },
+                { id: 'french_toast', text: "maple syrup french toast", display: "Maple Syrup French Toast (楓糖法式吐司)", reward: 95 },
+                { id: 'jelly', text: "espresso coffee jelly", display: "Espresso Coffee Jelly (濃縮鮮奶油咖啡凍)", reward: 95 }
+            ],
+            10: [
+                { id: 'soda', text: "one melon cream soda please", display: "One Melon Cream Soda Please (來一杯冰淇淋汽水)", reward: 110 },
+                { id: 'pudding', text: "grand caramel pudding set", display: "Grand Caramel Pudding Set (皇家焦糖布丁套餐)", reward: 115 },
+                { id: 'katsu', text: "crispy katsu sando lunch", display: "Crispy Katsu Sando Lunch (酥脆炸豬排三明治)", reward: 115 },
+                { id: 'tiramisu', text: "signature cafe tiramisu", display: "Signature Cafe Tiramisu (招牌咖啡提拉米蘇)", reward: 110 }
             ]
         };
+
+        const stage4Pool = [
+            "melon soda", "caramel pudding", "iced coffee", "hot pancake", "strawberry sundae",
+            "matcha latte", "egg sandwich", "french toast", "lemon tea", "napolitan",
+            "omurice", "curry rice", "katsu sando", "coffee jelly", "tiramisu",
+            "shortcake", "sugar donut", "maple waffle", "hot cocoa", "thick toast"
+        ];
+
+        // ★ 高細緻「由下往上組裝」SVG 餐點繪製器
+        function buildDishSvg(id) {
+            const cupPlate = (inner) => `<svg class="dish-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+
+            switch (id) {
+                case 'soda': // 哈密瓜冰淇淋蘇打
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="156" rx="46" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M68,144 L112,144 L106,156 L74,156 Z" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M56,56 L124,56 L114,144 L66,144 Z" fill="rgba(255,255,255,0.65)" stroke="#362212" stroke-width="3"/>
+                            <path d="M66,118 L114,118 L112,142 L68,142 Z" fill="#1b5e20"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M60,72 L120,72 L114,120 L66,120 Z" fill="#43a047" opacity="0.9"/>
+                            <circle cx="76" cy="108" r="3" fill="#fff" opacity="0.65"/>
+                            <circle cx="102" cy="96" r="2.5" fill="#fff" opacity="0.7"/>
+                            <circle cx="88" cy="122" r="2" fill="#fff" opacity="0.6"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="66" y="76" width="18" height="16" rx="3" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="1.5" transform="rotate(-12 75 84)"/>
+                            <rect x="92" y="78" width="18" height="16" rx="3" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="1.5" transform="rotate(10 101 86)"/>
+                            <path d="M61,58 L119,58" stroke="#fff" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <circle cx="90" cy="52" r="22" fill="#fff8e1" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M72,56 Q90,66 108,56" fill="none" stroke="#e6d2a2" stroke-width="2"/>
+                            <rect x="104" y="14" width="7" height="72" rx="2" fill="#d32f2f" stroke="#362212" stroke-width="2" transform="rotate(12 107 50)"/>
+                            <circle cx="86" cy="30" r="8" fill="#e53935" stroke="#362212" stroke-width="2"/>
+                            <circle cx="84" cy="28" r="2.2" fill="#fff"/>
+                            <path d="M88,23 Q94,10 104,12" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'grape_soda': // 葡萄汽水
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="156" rx="46" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M68,144 L112,144 L106,156 L74,156 Z" fill="#f3e5f5" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M56,56 L124,56 L114,144 L66,144 Z" fill="rgba(255,255,255,0.65)" stroke="#362212" stroke-width="3"/>
+                            <path d="M66,118 L114,118 L112,142 L68,142 Z" fill="#4a148c"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M60,72 L120,72 L114,120 L66,120 Z" fill="#8e24aa" opacity="0.88"/>
+                            <circle cx="78" cy="106" r="3" fill="#fff" opacity="0.65"/>
+                            <circle cx="100" cy="94" r="2.5" fill="#fff" opacity="0.7"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="66" y="76" width="18" height="16" rx="3" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="1.5" transform="rotate(-10 75 84)"/>
+                            <rect x="92" y="78" width="18" height="16" rx="3" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="1.5" transform="rotate(12 101 86)"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <circle cx="90" cy="52" r="21" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/>
+                            <rect x="104" y="14" width="7" height="72" rx="2" fill="#d99b26" stroke="#362212" stroke-width="2" transform="rotate(12 107 50)"/>
+                            <circle cx="85" cy="30" r="7.5" fill="#6a1b9a" stroke="#362212" stroke-width="2"/>
+                            <circle cx="94" cy="32" r="6" fill="#8e24aa" stroke="#362212" stroke-width="1.8"/>
+                        </g>
+                    `);
+
+                case 'pudding': // 昭和焦糖布丁
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="64" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                            <ellipse cx="90" cy="150" rx="50" ry="7" fill="none" stroke="#d99b26" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <ellipse cx="90" cy="142" rx="44" ry="8" fill="#4e2618" opacity="0.9"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M52,140 L64,84 Q90,78 116,84 L128,140 Q90,148 52,140 Z" fill="#fbc02d" stroke="#362212" stroke-width="3"/>
+                            <path d="M68,94 L62,134" stroke="#fff3c4" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M63,84 Q90,76 117,84 L119,98 Q112,106 105,97 Q97,108 90,96 Q82,108 75,97 Q68,104 61,96 Z" fill="#5d321c" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path d="M74,80 Q76,62 90,62 Q104,62 106,80 Z" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                            <circle cx="90" cy="54" r="8" fill="#e53935" stroke="#362212" stroke-width="2"/>
+                            <circle cx="88" cy="52" r="2" fill="#fff"/>
+                            <path d="M92,47 Q98,35 106,38" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'tea':
+                case 'lemon_tea': // 熱紅茶 / 檸檬紅茶
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="58" ry="11" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                            <ellipse cx="90" cy="150" rx="44" ry="6" fill="none" stroke="#8c2d19" stroke-width="1.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M124,102 Q146,100 144,122 Q142,138 118,136" fill="none" stroke="#fff8f0" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M124,102 Q146,100 144,122 Q142,138 118,136" fill="none" stroke="#362212" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M52,92 L128,92 L118,144 Q90,152 62,144 Z" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <ellipse cx="90" cy="96" rx="34" ry="8" fill="${id === 'lemon_tea' ? '#d98a16' : '#a83c1b'}" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            ${id === 'lemon_tea'
+                                ? `<circle cx="102" cy="94" r="12" fill="#ffe082" stroke="#f57f17" stroke-width="2"/><circle cx="102" cy="94" r="8" fill="#fff59d"/>`
+                                : `<path d="M62,114 Q90,122 118,114" fill="none" stroke="#d99b26" stroke-width="2.5"/>`}
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path class="steam-1" d="M74,80 Q68,66 76,52" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                            <path class="steam-2" d="M90,78 Q98,64 88,48" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                            <path class="steam-3" d="M106,80 Q100,66 108,52" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'coffee':
+                case 'latte':
+                case 'cocoa':
+                case 'matcha': // 熱咖啡 / 拿鐵 / 可可 / 抹茶拿鐵
+                    const liquidColor = id === 'coffee' ? '#3e2318' : id === 'latte' ? '#a47148' : id === 'cocoa' ? '#5d3420' : '#558b2f';
+                    const foamTop = id === 'coffee' ? null : (id === 'matcha' ? '#c5e1a5' : '#fff3e0');
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="56" ry="11" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M122,98 Q144,96 142,118 Q140,134 116,132" fill="none" stroke="#fff8f0" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M122,98 Q144,96 142,118 Q140,134 116,132" fill="none" stroke="#362212" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M54,84 L126,84 L118,144 Q90,152 62,144 Z" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <ellipse cx="90" cy="88" rx="33" ry="8" fill="${liquidColor}" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            ${foamTop
+                                ? `<ellipse cx="90" cy="88" rx="22" ry="5" fill="${foamTop}" opacity="0.9"/><path d="M84,88 Q90,82 96,88 Q90,94 84,88 Z" fill="${liquidColor}"/>`
+                                : `<path d="M62,110 Q90,118 118,110" fill="none" stroke="#8c2d19" stroke-width="2.5"/>`}
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path class="steam-1" d="M74,72 Q68,58 76,44" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                            <path class="steam-2" d="M90,70 Q98,56 88,40" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                            <path class="steam-3" d="M106,72 Q100,58 108,44" fill="none" stroke="#fff8f0" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'icecoffee': // 冰咖啡
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="156" rx="44" ry="8" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M60,54 L120,54 L112,150 L68,150 Z" fill="rgba(255,255,255,0.65)" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M62,74 L118,74 L111,148 L69,148 Z" fill="#3e2318"/>
+                            <path d="M62,74 Q90,82 118,74 L117,90 Q90,98 63,90 Z" fill="#c79b6d" opacity="0.55"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="70" y="66" width="18" height="16" rx="3" fill="rgba(255,255,255,0.78)" stroke="#362212" stroke-width="1.5" transform="rotate(-14 79 74)"/>
+                            <rect x="92" y="70" width="18" height="16" rx="3" fill="rgba(255,255,255,0.78)" stroke="#362212" stroke-width="1.5" transform="rotate(10 101 78)"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="102" y="18" width="6.5" height="90" rx="2" fill="#d32f2f" stroke="#362212" stroke-width="2" transform="rotate(10 105 63)"/>
+                        </g>
+                    `);
+
+                case 'pancake': // 經典熱鬆餅
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <rect x="38" y="128" width="104" height="22" rx="11" fill="#e69535" stroke="#362212" stroke-width="2.5"/>
+                            <rect x="42" y="131" width="96" height="6" rx="3" fill="#ffca7a" opacity="0.7"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="40" y="109" width="100" height="22" rx="11" fill="#f0a23a" stroke="#362212" stroke-width="2.5"/>
+                            <rect x="44" y="112" width="92" height="6" rx="3" fill="#ffca7a" opacity="0.7"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="42" y="90" width="96" height="22" rx="11" fill="#f7b249" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M58,92 L122,92 L118,104 Q112,114 106,102 Q96,118 86,102 Q76,116 66,102 Z" fill="#8d4e1f" opacity="0.88"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="76" y="78" width="28" height="14" rx="3" fill="#fff176" stroke="#c79a00" stroke-width="2"/>
+                            <path class="steam-1" d="M76,68 Q70,56 78,44" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="steam-2" d="M104,68 Q110,56 102,44" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'waffle': // 楓糖格子鬆餅
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <rect x="40" y="106" width="100" height="44" rx="10" fill="#d48a29" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <line x1="60" y1="106" x2="60" y2="150" stroke="#8d4e1f" stroke-width="3"/>
+                            <line x1="80" y1="106" x2="80" y2="150" stroke="#8d4e1f" stroke-width="3"/>
+                            <line x1="100" y1="106" x2="100" y2="150" stroke="#8d4e1f" stroke-width="3"/>
+                            <line x1="120" y1="106" x2="120" y2="150" stroke="#8d4e1f" stroke-width="3"/>
+                            <line x1="40" y1="121" x2="140" y2="121" stroke="#8d4e1f" stroke-width="3"/>
+                            <line x1="40" y1="136" x2="140" y2="136" stroke="#8d4e1f" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M56,106 L124,106 Q114,124 98,116 Q82,126 66,114 Z" fill="#6d3812" opacity="0.72"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="78" y="92" width="24" height="14" rx="3" fill="#fff176" stroke="#c79a00" stroke-width="2"/>
+                            <circle cx="110" cy="96" r="8" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                        </g>
+                    `);
+
+                case 'sundae': // 草莓聖代
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="156" rx="42" ry="8" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
+                            <rect x="83" y="136" width="14" height="20" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M50,64 L130,64 L108,136 L72,136 Z" fill="rgba(255,255,255,0.75)" stroke="#362212" stroke-width="3"/>
+                            <path d="M68,112 L112,112 L106,134 L74,134 Z" fill="#d81b60"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M58,86 L122,86 L112,112 L68,112 Z" fill="#f8bbd0"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <circle cx="76" cy="68" r="20" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/>
+                            <circle cx="104" cy="68" r="20" fill="#f48fb1" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <circle cx="90" cy="50" r="18" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M84,36 L90,22 L96,36 Z" fill="#e53935" stroke="#362212" stroke-width="2"/>
+                            <rect x="108" y="24" width="6" height="44" rx="2" fill="#d99b26" stroke="#362212" stroke-width="1.8" transform="rotate(18 111 46)"/>
+                        </g>
+                    `);
+
+                case 'toast':
+                case 'french_toast': // 厚片吐司 / 法式吐司
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <rect x="44" y="102" width="92" height="46" rx="8" fill="#8d4e1f" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="50" y="92" width="80" height="46" rx="6" fill="${id === 'french_toast' ? '#f5b041' : '#ffe0a3'}" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            ${id === 'french_toast'
+                                ? `<path d="M56,98 L124,130 M56,118 L104,134 M76,94 L126,114" stroke="#fff8f0" stroke-width="2.5" opacity="0.7" stroke-linecap="round"/>`
+                                : `<line x1="68" y1="92" x2="68" y2="138" stroke="#d99b26" stroke-width="1.5" opacity="0.5"/><line x1="90" y1="92" x2="90" y2="138" stroke="#d99b26" stroke-width="1.5" opacity="0.5"/><line x1="112" y1="92" x2="112" y2="138" stroke="#d99b26" stroke-width="1.5" opacity="0.5"/>`}
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="78" y="104" width="24" height="16" rx="3" fill="#fff176" stroke="#c79a00" stroke-width="2"/>
+                            <path class="steam-1" d="M76,82 Q70,70 78,58" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="steam-2" d="M104,82 Q110,70 102,58" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'sandwich':
+                case 'katsu': // 雞蛋三明治 / 炸豬排三明治
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <polygon points="36,144 144,144 134,126 46,126" fill="#fff3e0" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="46" y="108" width="88" height="20" rx="5" fill="${id === 'katsu' ? '#8d4e1f' : '#ffd54f'}" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M44,108 Q60,100 76,108 Q92,100 108,108 Q124,100 136,108" fill="none" stroke="#43a047" stroke-width="6" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <polygon points="46,102 134,102 122,82 58,82" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/>
+                            <line x1="90" y1="68" x2="90" y2="96" stroke="#d99b26" stroke-width="2.5"/>
+                            <circle cx="90" cy="66" r="4" fill="#d32f2f"/>
+                        </g>
+                    `);
+
+                case 'donut': // 糖霜甜甜圈
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="64" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <circle cx="90" cy="108" r="42" fill="#d48a29" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <circle cx="90" cy="108" r="15" fill="#2f3b2a" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M50,104 A40,40 0 0,1 130,104 Q120,118 110,106 Q98,120 90,108 Q78,122 68,108 Q58,118 50,104 Z" fill="#f48fb1" stroke="#362212" stroke-width="2.5"/>
+                            <circle cx="90" cy="108" r="14" fill="#2f3b2a" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="70" y="80" width="8" height="3.5" rx="1.5" fill="#fff176" transform="rotate(20 74 82)"/>
+                            <rect x="104" y="82" width="8" height="3.5" rx="1.5" fill="#81d4fa" transform="rotate(-25 108 84)"/>
+                            <rect x="88" y="72" width="8" height="3.5" rx="1.5" fill="#fff" transform="rotate(10 92 74)"/>
+                        </g>
+                    `);
+
+                case 'jelly': // 咖啡凍
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="154" rx="44" ry="8" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <path d="M50,94 L130,94 L118,148 Q90,156 62,148 Z" fill="rgba(255,255,255,0.7)" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="64" y="114" width="22" height="22" rx="4" fill="#2b1710" stroke="#110906" stroke-width="1.5"/>
+                            <rect x="90" y="112" width="22" height="22" rx="4" fill="#3e2318" stroke="#110906" stroke-width="1.5"/>
+                            <rect x="76" y="96" width="22" height="22" rx="4" fill="#2b1710" stroke="#110906" stroke-width="1.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M62,96 Q90,82 118,96 Q110,110 90,104 Q70,110 62,96 Z" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path d="M74,88 Q76,68 90,68 Q104,68 106,88 Z" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                            <circle cx="90" cy="60" r="7" fill="#e53935" stroke="#362212" stroke-width="2"/>
+                        </g>
+                    `);
+
+                case 'shortcake': // 草莓鮮奶油蛋糕
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <polygon points="44,142 136,142 136,122 44,122" fill="#f7d58b" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="44" y="112" width="92" height="12" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                            <circle cx="64" cy="118" r="4" fill="#e53935"/>
+                            <circle cx="90" cy="118" r="4" fill="#e53935"/>
+                            <circle cx="116" cy="118" r="4" fill="#e53935"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <polygon points="44,112 136,112 136,92 44,92" fill="#f7d58b" stroke="#362212" stroke-width="2.5"/>
+                            <rect x="42" y="84" width="96" height="10" rx="4" fill="#fff8f0" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path d="M78,84 L90,58 L102,84 Z" fill="#e53935" stroke="#362212" stroke-width="2.5"/>
+                            <path d="M84,60 L90,64 L96,60" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'tiramisu': // 提拉米蘇
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="152" rx="64" ry="11" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <rect x="48" y="128" width="84" height="18" rx="3" fill="#4e2b1d" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <rect x="48" y="108" width="84" height="20" fill="#fff8e1" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="48" y="92" width="84" height="16" fill="#5d3420" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <rect x="46" y="80" width="88" height="14" rx="4" fill="#3e2318" stroke="#362212" stroke-width="2.5"/>
+                            <circle cx="62" cy="84" r="1.5" fill="#d9c6ad"/>
+                            <circle cx="90" cy="86" r="1.5" fill="#d9c6ad"/>
+                            <circle cx="118" cy="84" r="1.5" fill="#d9c6ad"/>
+                        </g>
+                    `);
+
+                case 'napolitan': // 拿坡里義大利麵
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <ellipse cx="90" cy="138" rx="52" ry="14" fill="#d84315" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M48,136 Q90,104 132,136" fill="none" stroke="#ff7043" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M56,130 Q90,94 124,130" fill="none" stroke="#e64a19" stroke-width="8" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <circle cx="72" cy="120" r="6" fill="#8d241c" stroke="#362212" stroke-width="1.5"/>
+                            <circle cx="108" cy="122" r="6" fill="#8d241c" stroke="#362212" stroke-width="1.5"/>
+                            <path d="M84,114 Q90,106 96,114" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path class="steam-1" d="M74,98 Q68,84 76,72" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="steam-2" d="M104,98 Q110,84 102,72" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'omurice': // 滑蛋包飯
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <ellipse cx="90" cy="138" rx="54" ry="16" fill="#e65100" stroke="#362212" stroke-width="2"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <ellipse cx="90" cy="128" rx="52" ry="22" fill="#ffd54f" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <path d="M62,126 Q74,116 86,126 Q98,136 110,126 Q118,120 122,126" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path class="steam-1" d="M74,96 Q68,82 76,70" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="steam-2" d="M104,96 Q110,82 102,70" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                case 'curry': // 牛肉咖哩飯
+                    return cupPlate(`
+                        <g class="build-layer" data-step="0">
+                            <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
+                        </g>
+                        <g class="build-layer" data-step="1">
+                            <ellipse cx="90" cy="138" rx="58" ry="14" fill="#6d3a10" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="2">
+                            <path d="M38,134 Q64,104 92,134 Z" fill="#fff8f0" stroke="#362212" stroke-width="2.5"/>
+                        </g>
+                        <g class="build-layer" data-step="3">
+                            <rect x="98" y="128" width="12" height="10" rx="2" fill="#e65100" stroke="#362212" stroke-width="1.5"/>
+                            <rect x="114" y="132" width="10" height="8" rx="2" fill="#ffe082" stroke="#362212" stroke-width="1.5"/>
+                        </g>
+                        <g class="build-layer" data-step="4">
+                            <path class="steam-1" d="M84,104 Q78,90 86,78" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path class="steam-2" d="M112,104 Q118,90 110,78" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    `);
+
+                default:
+                    return buildDishSvg('soda');
+            }
+        }
+
+        function renderStageItem(id) {
+            const box = document.getElementById('stage-item');
+            box.innerHTML = buildDishSvg(id);
+            updateStageAnimation(id, 0);
+        }
+
+        function updateStageAnimation(id, r) {
+            const layers = document.querySelectorAll('#stage-item .build-layer');
+            if (!layers.length) return;
+            const totalSteps = layers.length;
+            layers.forEach((layer, idx) => {
+                const threshold = idx === 0 ? 0.0 : (idx / totalSteps);
+                if (r >= threshold || (r === 1)) {
+                    layer.classList.add('show');
+                } else {
+                    layer.classList.remove('show');
+                }
+            });
+            const svg = document.querySelector('#stage-item .dish-svg');
+            if (svg && r >= 1) {
+                svg.classList.remove('dish-done');
+                void svg.offsetWidth;
+                svg.classList.add('dish-done');
+            }
+        }
 
         // 遊戲狀態
         let currentUser = null;
@@ -1474,7 +1959,7 @@
         let currentDay = 1;
         let maxUnlockedDay = 1;
         let dayCustDone = 0;
-        let dayTimeLeft = 60;
+        let dayTimeLeft = 55;
         let dayTimerInterval = null;
         let dayActive = false;
 
@@ -1568,9 +2053,7 @@
             songSynthTimer = null;
         }
 
-        function getSongById(id) {
-            return SONGS.find(s => s.id === id) || null;
-        }
+        function getSongById(id) { return SONGS.find(s => s.id === id) || null; }
         function getCurrentBonusPct() {
             if (!selectedCafeBgm || !unlockedBgmSongs.includes(selectedCafeBgm)) return 0;
             const s = getSongById(selectedCafeBgm);
@@ -1613,7 +2096,7 @@
                 correctTyped = d.correctTyped || 0;
                 rhythmBest = d.rhythmBest || 0;
                 maxUnlockedDay = d.maxUnlockedDay || 1;
-                currentDay = Math.min(maxUnlockedDay, 10);
+                currentDay = Math.min(maxUnlockedDay, MAX_DAYS);
                 ownedSongs = Array.isArray(d.ownedSongs) && d.ownedSongs.length ? d.ownedSongs : ['neon_shibuya'];
                 unlockedBgmSongs = Array.isArray(d.unlockedBgmSongs) ? d.unlockedBgmSongs : [];
                 songStats = d.songStats || {};
@@ -1891,7 +2374,7 @@
             if (tab === 'records') renderRecordsTable();
         }
 
-        // --- 正式營業 10 天控制 ---
+        // --- 正式營業 20 天控制 ---
         function stopDayTimer() {
             clearInterval(dayTimerInterval);
             dayTimerInterval = null;
@@ -1905,7 +2388,7 @@
             dayTimeLeft = cfg.timeLimit;
             dayActive = true;
 
-            document.getElementById('day-badge').innerText = `DAY ${cfg.day} / 10`;
+            document.getElementById('day-badge').innerText = `DAY ${cfg.day} / ${MAX_DAYS}`;
             document.getElementById('tier-badge').innerText = cfg.label;
             document.getElementById('day-cust-progress').innerText = `0/${cfg.customers}`;
             updateDayTimerUI();
@@ -1933,7 +2416,7 @@
             const baseBonus = Math.round(cfg.day * 20 + dayTimeLeft * 2);
             const bonus = Math.round(baseBonus * (1 + bonusPct / 100));
             money += bonus;
-            if (currentDay >= maxUnlockedDay && maxUnlockedDay < 10) maxUnlockedDay = currentDay + 1;
+            if (currentDay >= maxUnlockedDay && maxUnlockedDay < MAX_DAYS) maxUnlockedDay = currentDay + 1;
             saveCurrentProgress();
             updateUI();
             playWinSound();
@@ -1943,9 +2426,9 @@
             const btnsEl = document.getElementById('day-result-btns');
             const bgmNote = bonusPct > 0 ? `<br><small style="color:#2e7d32;">（含店內音樂加成 +${bonusPct}%）</small>` : '';
 
-            if (currentDay === 10) {
-                titleEl.innerText = "恭喜通關！傳奇喫茶店達成";
-                bodyEl.innerHTML = `你成功撐過了 <strong>Day 10 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>現在店裡每天都高朋滿座！`;
+            if (currentDay === MAX_DAYS) {
+                titleEl.innerText = "恭喜通關！百年傳奇喫茶店達成";
+                bodyEl.innerHTML = `你成功撐過了 <strong>Day ${MAX_DAYS} 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>現在店裡每天都高朋滿座！`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(1)">重新挑戰 Day 1</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndOpenMusic()">去玩黑膠音遊</button>
@@ -1953,7 +2436,7 @@
             } else {
                 const nextCfg = dayConfigs[currentDay];
                 titleEl.innerText = `Day ${currentDay} 營業達標！`;
-                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
+                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}／${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(${currentDay + 1})">開始 Day ${currentDay + 1}</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndStart(${currentDay})">重玩本日</button>
@@ -2030,47 +2513,6 @@
             selectStage(5);
         }
 
-        function renderStageItem(id) {
-            const box = document.getElementById('stage-item');
-            if (id === 'soda') {
-                box.innerHTML = `<div class="glass-soda"><div class="soda-syrup" id="st-syrup"></div><div class="soda-water" id="st-water"></div><div class="soda-ice" id="st-ice"></div><div class="soda-cherry" id="st-cherry"></div></div>`;
-            } else if (id === 'pudding') {
-                box.innerHTML = `<div class="pudding-plate"><div class="pudding-body" id="st-body"><div class="pudding-caramel" id="st-caramel"></div></div><div class="pudding-cream" id="st-cream"></div></div>`;
-            } else if (id === 'coffee') {
-                box.innerHTML = `<div class="glass-coffee"><div class="coffee-liquid" id="st-liquid"></div><div class="coffee-cubes" id="st-cubes"></div><div class="coffee-straw" id="st-straw"></div></div>`;
-            } else if (id === 'pancake') {
-                box.innerHTML = `<div class="pancake-stack"><div class="pancake" id="p1"></div><div class="pancake" id="p2"></div><div class="pancake" id="p3"></div><div class="pancake-butter" id="st-butter"></div><div class="pancake-syrup" id="st-syrup2"></div></div>`;
-            } else if (id === 'sundae') {
-                box.innerHTML = `<div class="sundae-glass"><div class="sundae-sauce" id="st-sauce"></div><div class="sundae-icecream" id="st-icecream"></div><div class="sundae-fruit" id="st-fruit"></div></div>`;
-            }
-        }
-        function updateStageAnimation(id, r) {
-            const el = (x) => document.getElementById(x);
-            if (id === 'soda') {
-                if (el('st-syrup')) el('st-syrup').style.height = `${Math.min(r*100, 32)}%`;
-                if (el('st-water')) el('st-water').style.height = `${Math.min(r*100, 86)}%`;
-                if (el('st-ice')) el('st-ice').style.opacity = r > 0.55 ? '1' : '0';
-                if (el('st-cherry')) { el('st-cherry').style.opacity = r >= 1 ? '1' : '0'; el('st-cherry').style.transform = r >= 1 ? 'scale(1)' : 'scale(0)'; }
-            } else if (id === 'pudding') {
-                if (el('st-body')) el('st-body').style.height = `${Math.min(r*72, 60)}px`;
-                if (el('st-caramel')) el('st-caramel').style.height = `${Math.min(r*100, 38)}%`;
-                if (el('st-cream')) el('st-cream').style.opacity = r >= 1 ? '1' : '0';
-            } else if (id === 'coffee') {
-                if (el('st-liquid')) el('st-liquid').style.height = `${Math.min(r*100, 86)}%`;
-                if (el('st-cubes')) el('st-cubes').style.opacity = r > 0.5 ? '1' : '0';
-                if (el('st-straw')) el('st-straw').style.opacity = r >= 1 ? '1' : '0';
-            } else if (id === 'pancake') {
-                if (el('p1')) el('p1').style.opacity = r > 0.2 ? '1' : '0';
-                if (el('p2')) el('p2').style.opacity = r > 0.5 ? '1' : '0';
-                if (el('p3')) el('p3').style.opacity = r > 0.72 ? '1' : '0';
-                if (el('st-butter')) el('st-butter').style.opacity = r > 0.88 ? '1' : '0';
-                if (el('st-syrup2')) el('st-syrup2').style.opacity = r >= 1 ? '1' : '0';
-            } else if (id === 'sundae') {
-                if (el('st-sauce')) el('st-sauce').style.height = `${Math.min(r*100, 48)}%`;
-                if (el('st-icecream')) el('st-icecream').style.opacity = r > 0.5 ? '1' : '0';
-                if (el('st-fruit')) el('st-fruit').style.opacity = r >= 1 ? '1' : '0';
-            }
-        }
         function loadCafeTarget() {
             if (currentStage === 5) {
                 const cfg = dayConfigs[currentDay - 1];
@@ -2123,7 +2565,7 @@
                         if (dayCustDone >= cfg.customers) {
                             saveCurrentProgress();
                             updateUI();
-                            setTimeout(handleDayClear, 350);
+                            setTimeout(handleDayClear, 480);
                             return;
                         }
                     } else {
@@ -2144,7 +2586,7 @@
                     }
                     saveCurrentProgress();
                     updateUI();
-                    setTimeout(loadCafeTarget, 420);
+                    setTimeout(loadCafeTarget, 480);
                 }
             } else {
                 playErrorSound();
