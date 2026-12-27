@@ -538,7 +538,7 @@
             font-size: 0.8rem;
             color: #5c402d;
             margin-top: 3px;
-            line-height: 1.45;
+            line-height: 1.5;
         }
         .song-badge {
             display: inline-block;
@@ -550,6 +550,11 @@
             border: 1px solid var(--main-brick);
             background: #fff8f0;
             color: var(--main-brick);
+        }
+        .song-badge.diff {
+            background: #5c3a21;
+            color: #ffd27a;
+            border-color: #362212;
         }
         .song-badge.bonus {
             background: var(--accent-gold);
@@ -608,6 +613,7 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
+            gap: 6px;
             font-size: 0.84rem;
             font-weight: bold;
         }
@@ -1187,7 +1193,8 @@
                     </div>
 
                     <div class="rhythm-goal-bar">
-                        <span id="r-goal-text">常駐解鎖條件：得分 ≥ 600 或 Combo ≥ 6</span>
+                        <span id="r-key-hint" style="color:#5c3a21;">指法範圍：a s d f g h j k l</span>
+                        <span id="r-goal-text">常駐條件：得分 ≥ 600 或 Combo ≥ 6</span>
                         <span id="r-bonus-text" style="color:#2e7d32;">解鎖加成：+10% 營業額</span>
                     </div>
 
@@ -1231,14 +1238,19 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_english_kissaten_v5";
+        const STORAGE_KEY = "showa_english_kissaten_v6";
 
-        // ★ 5 首 City Pop / 昭和風 Web Audio 合成編曲曲目（65~95秒）
+        // ★ 5 首 City Pop / 昭和風 Web Audio 合成編曲（各含專屬難度、鍵位範圍、出現間隔與掉落速度）
         const SONGS = [
             {
                 id: 'neon_shibuya',
                 title: 'Neon Shibuya (霓虹澀谷夜)',
                 style: 'City Pop',
+                difficulty: '★☆☆☆☆',
+                keyPool: 'asdfghjkl',
+                keyLabel: '中排 9 鍵 (a~l)',
+                spawnMs: 1150,
+                fallSpeed: 1.45,
                 durationSec: 75,
                 bpm: 116,
                 price: 0,
@@ -1258,6 +1270,11 @@
                 id: 'harbor_breeze',
                 title: 'Harbor Breeze (橫濱海風)',
                 style: '昭和 City Pop',
+                difficulty: '★★☆☆☆',
+                keyPool: 'qwertyuiop',
+                keyLabel: '上排 10 鍵 (q~p)',
+                spawnMs: 1020,
+                fallSpeed: 1.6,
                 durationSec: 80,
                 bpm: 104,
                 price: 100,
@@ -1277,6 +1294,11 @@
                 id: 'ginza_velvet',
                 title: 'Ginza Velvet (銀座絲絨咖啡)',
                 style: '昭和 Jazz Pop',
+                difficulty: '★★★☆☆',
+                keyPool: 'zxcvbnm',
+                keyLabel: '下排 7 鍵 (z~m)',
+                spawnMs: 920,
+                fallSpeed: 1.75,
                 durationSec: 90,
                 bpm: 94,
                 price: 180,
@@ -1296,12 +1318,17 @@
                 id: 'showa_sunset',
                 title: 'Showa Sunset (昭和夕陽電車)',
                 style: '復古 Disco Pop',
+                difficulty: '★★★★☆',
+                keyPool: 'abcdefghijklmnopqrstuvwxyz',
+                keyLabel: '全字母 (a~z・慢速少次)',
+                spawnMs: 1380,
+                fallSpeed: 1.38,
                 durationSec: 70,
                 bpm: 122,
                 price: 260,
                 bonusPct: 25,
-                reqScore: 1200,
-                reqCombo: 12,
+                reqScore: 1100,
+                reqCombo: 10,
                 chords: [
                     [220.00, 261.63, 329.63, 392.00], // Am7
                     [293.66, 349.23, 440.00, 523.25], // Dm7
@@ -1315,6 +1342,11 @@
                 id: 'midnight_kissaten',
                 title: 'Midnight Kissaten (午夜純喫茶)',
                 style: 'City Pop 經典',
+                difficulty: '★★★★★',
+                keyPool: 'abcdefghijklmnopqrstuvwxyz',
+                keyLabel: '全字母 (a~z・密集高速)',
+                spawnMs: 680,
+                fallSpeed: 2.1,
                 durationSec: 95,
                 bpm: 110,
                 price: 380,
@@ -1432,10 +1464,9 @@
         let correctTyped = 0;
         let rhythmBest = 0;
 
-        // ★ 歌曲系統狀態
         let ownedSongs = ['neon_shibuya'];
         let unlockedBgmSongs = [];
-        let songStats = {}; // { songId: { bestScore: 0, bestCombo: 0 } }
+        let songStats = {};
         let selectedCafeBgm = '';
         let cafeBgmPlaying = false;
         let activeSong = SONGS[0];
@@ -1513,24 +1544,20 @@
             if (!song) return;
             initAudio();
             songStep = 0;
-            const stepMs = Math.round((60000 / song.bpm) / 2); // 8th note grid
+            const stepMs = Math.round((60000 / song.bpm) / 2);
             songSynthTimer = setInterval(() => {
                 const s = songStep % 16;
                 const chordIdx = Math.floor(s / 4);
-                // 鼓點
                 if (s % 4 === 0) playDrumKick();
                 if (s % 8 === 4) playSnare();
                 if (s % 2 === 1) playHiHat();
-                // Bass
                 const bFreq = song.bass[s];
                 if (bFreq) playTone(bFreq, stepMs / 1000 * 0.9, 'triangle', 0.08 * volScale);
-                // 電鋼琴和弦
                 if (s % 4 === 0) {
                     song.chords[chordIdx].forEach(cf => {
                         playTone(cf, (stepMs * 3.8) / 1000, 'sine', 0.032 * volScale);
                     });
                 }
-                // 主旋律
                 const mFreq = song.melody[s];
                 if (mFreq) playTone(mFreq, (stepMs * 1.1) / 1000, 'triangle', 0.055 * volScale);
                 songStep++;
@@ -1624,14 +1651,11 @@
                 sel.appendChild(opt);
             });
 
-            if (selectedCafeBgm && !unlockedBgmSongs.includes(selectedCafeBgm)) {
-                selectedCafeBgm = '';
-            }
+            if (selectedCafeBgm && !unlockedBgmSongs.includes(selectedCafeBgm)) selectedCafeBgm = '';
             sel.value = selectedCafeBgm;
             pill.innerText = `營業額加成: +${getCurrentBonusPct()}%`;
             toggleBtn.innerText = cafeBgmPlaying ? '靜音' : '播放';
         }
-
         function stopCafeBgm() {
             cafeBgmPlaying = false;
             if (!rRunning) stopSongSynth();
@@ -1639,10 +1663,7 @@
             if (btn) btn.innerText = '播放';
         }
         function toggleCafeBgm() {
-            if (cafeBgmPlaying) {
-                stopCafeBgm();
-                return;
-            }
+            if (cafeBgmPlaying) { stopCafeBgm(); return; }
             if (!selectedCafeBgm) {
                 alert('尚未選擇已解鎖的常駐歌曲！請先前往「黑膠唱片與音遊」解鎖歌曲。');
                 return;
@@ -1658,8 +1679,8 @@
             saveCurrentProgress();
             document.getElementById('bgm-bonus-pill').innerText = `營業額加成: +${getCurrentBonusPct()}%`;
             if (cafeBgmPlaying) {
-                if (!selectedCafeBgm) { stopCafeBgm(); }
-                else { startSongSynth(getSongById(selectedCafeBgm), 0.72); }
+                if (!selectedCafeBgm) stopCafeBgm();
+                else startSongSynth(getSongById(selectedCafeBgm), 0.72);
             }
         });
         document.getElementById('bgm-toggle-btn').addEventListener('click', toggleCafeBgm);
@@ -2164,13 +2185,13 @@
                     <div class="song-card-info">
                         <div class="song-title">
                             ${s.title}
-                            <span class="song-badge">${s.style}</span>
+                            <span class="song-badge diff">${s.difficulty}</span>
                             <span class="song-badge bonus">+${s.bonusPct}% 營業額</span>
                             ${bgmUnlocked ? '<span class="song-badge ok">常駐已解鎖</span>' : ''}
                         </div>
                         <div class="song-meta">
-                            長度: ${formatDur(s.durationSec)} • 節奏: ${s.bpm} BPM • 常駐門檻: 得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}<br>
-                            個人紀錄: 最高分 ${st.bestScore} / 最高連擊 ${st.bestCombo}
+                            指法範圍：<strong>${s.keyLabel}</strong> • 長度: ${formatDur(s.durationSec)} • ${s.bpm} BPM<br>
+                            常駐門檻: 得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo} • 紀錄: 最高 ${st.bestScore} 分 / ${st.bestCombo} 連擊
                         </div>
                     </div>
                     <div class="song-card-actions">${actionsHtml}</div>
@@ -2218,17 +2239,17 @@
             stopCafeBgm();
             document.getElementById('shop-view').style.display = 'none';
             document.getElementById('music-view').style.display = 'block';
-            document.getElementById('r-song-title').innerText = s.title;
+            document.getElementById('r-song-title').innerText = `${s.title}  ${s.difficulty}`;
             document.getElementById('r-song-meta').innerText = `${s.style} • ${s.bpm} BPM • ${formatDur(s.durationSec)}`;
             document.getElementById('r-time').innerText = `${s.durationSec}s`;
             document.getElementById('r-score').innerText = '0';
             document.getElementById('r-combo').innerText = '0';
-            document.getElementById('r-goal-text').innerText = `常駐解鎖條件：得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}`;
+            document.getElementById('r-key-hint').innerText = `指法範圍：${s.keyLabel}`;
+            document.getElementById('r-goal-text').innerText = `常駐條件：得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}`;
             document.getElementById('r-bonus-text').innerText = `解鎖加成：+${s.bonusPct}% 營業額`;
             document.getElementById('music-feedback').innerText = '點擊「開始播放音遊」即可隨著節奏敲擊字母！';
         }
 
-        const RHYTHM_KEYS = "asdfjkl;qweruiop";
         let rRunning = false;
         let rNotes = [];
         let rScore = 0;
@@ -2249,21 +2270,21 @@
             document.getElementById('r-score').innerText = '0';
             document.getElementById('r-combo').innerText = '0';
             document.getElementById('r-time').innerText = `${rTimeLeft}s`;
-            document.getElementById('music-feedback').innerText = '直接按鍵盤上對應的字母即可擊打！';
+            document.getElementById('music-feedback').innerText = `本曲指法：${activeSong.keyLabel}`;
             document.getElementById('vinyl').classList.add('playing');
             document.getElementById('r-start-btn').disabled = true;
             document.getElementById('r-stop-btn').disabled = false;
 
             startSongSynth(activeSong, 1.0);
 
-            const beatMs = Math.round(60000 / activeSong.bpm);
-            const spawnInterval = Math.max(520, Math.round(beatMs * 1.4));
-            const fallSpeed = 1.65 + (activeSong.bpm - 90) * 0.018;
+            const keyPool = activeSong.keyPool || 'asdfghjkl';
+            const spawnInterval = activeSong.spawnMs || 950;
+            const fallSpeed = activeSong.fallSpeed || 1.75;
 
             rSpawnTimer = setInterval(() => {
                 if (!rRunning) return;
                 const lane = Math.floor(Math.random() * 4);
-                const char = RHYTHM_KEYS[Math.floor(Math.random() * RHYTHM_KEYS.length)];
+                const char = keyPool[Math.floor(Math.random() * keyPool.length)];
                 const el = document.createElement('div');
                 el.className = 'r-note';
                 el.innerText = char;
