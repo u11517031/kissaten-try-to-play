@@ -1213,8 +1213,8 @@
     <script>
         const STORAGE_KEY = "showa_english_kissaten_v8";
         const MAX_DAYS = 20;
-        // 已填入你部署完成的 Google Apps Script 網址
-        const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwUj98BbmbjlvzGjMhF0APjJocCU_OXyDPIRvaA-g-07Pm74pIKIxzW4Wt8nFpS67jxng/exec";
+        // 已更新為你重新部署的新 Google Apps Script 網址
+        const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwRSfR8EKxjoxhwKmHlQ9VM4QBPjbarWBx3a5sjve6dTHilb9De5FqjMLNNoTuvunSrOg/exec";
 
         // 5 首 City Pop / 昭和風 Web Audio 合成編曲（價格等比例升級）
         const SONGS = [
@@ -1478,7 +1478,7 @@
             const dish = (inner) => `<svg class="dish-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 
             switch (id) {
-                case 'soda': // 哈密瓜冰淇淋蘇打
+                case 'soda':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="156" rx="48" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
@@ -1514,7 +1514,7 @@
                         </g>
                     `);
 
-                case 'grape_soda': // 昭和葡萄汽水
+                case 'grape_soda':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="156" rx="48" ry="9" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
@@ -1547,7 +1547,7 @@
                         </g>
                     `);
 
-                case 'pudding': // 昭和焦糖布丁
+                case 'pudding':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1576,7 +1576,7 @@
                     `);
 
                 case 'tea':
-                case 'lemon_tea': // 熱紅茶 / 檸檬紅茶
+                case 'lemon_tea':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="64" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1607,7 +1607,7 @@
                 case 'coffee':
                 case 'latte':
                 case 'cocoa':
-                case 'matcha': // 熱咖啡 / 拿鐵 / 可可 / 抹茶拿鐵
+                case 'matcha':
                     const liquidColor = id === 'coffee' ? '#3e2318' : id === 'latte' ? '#a47148' : id === 'cocoa' ? '#5d3420' : '#558b2f';
                     const foamTop = id === 'coffee' ? null : (id === 'matcha' ? '#dcedc8' : '#fff3e0');
                     const stripeColor = id === 'matcha' ? '#558b2f' : '#8c2d19';
@@ -1638,7 +1638,7 @@
                         </g>
                     `);
 
-                case 'icecoffee': // 冰咖啡
+                case 'icecoffee':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="156" rx="46" ry="8.5" fill="#d99b26" stroke="#362212" stroke-width="2.5"/>
@@ -1662,7 +1662,7 @@
                         </g>
                     `);
 
-                case 'pancake': // 經典熱鬆餅（標竿質感）
+                case 'pancake':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1687,7 +1687,7 @@
                         </g>
                     `);
 
-                case 'waffle': // 楓糖格子鬆餅
+                case 'waffle':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1715,7 +1715,7 @@
                         </g>
                     `);
 
-                case 'sundae': // 草莓聖代
+                case 'sundae':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="156" rx="44" ry="8.5" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
@@ -1743,7 +1743,7 @@
                     `);
 
                 case 'toast':
-                case 'french_toast': // 厚片吐司 / 法式吐司
+                case 'french_toast':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1769,7 +1769,7 @@
                     `);
 
                 case 'sandwich':
-                case 'katsu': // 雞蛋三明治 / 炸豬排三明治
+                case 'katsu':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1792,7 +1792,7 @@
                         </g>
                     `);
 
-                case 'donut': // 糖霜甜甜圈
+                case 'donut':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1817,7 +1817,7 @@
                         </g>
                     `);
 
-                case 'jelly': // 鮮奶油咖啡凍
+                case 'jelly':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="154" rx="46" ry="8.5" fill="#eaf5f2" stroke="#362212" stroke-width="2.5"/>
@@ -1842,7 +1842,7 @@
                         </g>
                     `);
 
-                case 'shortcake': // 草莓鮮奶油蛋糕
+                case 'shortcake':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1869,7 +1869,7 @@
                         </g>
                     `);
 
-                case 'tiramisu': // 經典提拉米蘇
+                case 'tiramisu':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="152" rx="68" ry="12" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1894,7 +1894,7 @@
                         </g>
                     `);
 
-                case 'napolitan': // 拿坡里義大利麵
+                case 'napolitan':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1919,7 +1919,7 @@
                         </g>
                     `);
 
-                case 'omurice': // 昭和滑蛋包飯
+                case 'omurice':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
@@ -1941,7 +1941,7 @@
                         </g>
                     `);
 
-                case 'curry': // 牛肉咖哩飯
+                case 'curry':
                     return dish(`
                         <g class="build-layer" data-step="0">
                             <ellipse cx="90" cy="148" rx="70" ry="16" fill="#fff8f0" stroke="#362212" stroke-width="3"/>
