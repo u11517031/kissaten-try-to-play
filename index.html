@@ -750,10 +750,10 @@
         <div class="modal-card">
             <h2>歡迎光臨 英打喫茶店</h2>
             <p style="font-size:0.95rem; line-height:1.6;">
-                請輸入你的<strong>店長暱稱</strong>來開始遊戲！<br>
-                <small style="color:#7d5a44;">遊戲不會在瀏覽器自動存檔，結束時可點擊上方按鈕同步至你的個人 Google Drive 專屬試算表。</small>
+                請輸入你的<strong>店長暱稱</strong>來開始或繼續遊戲！<br>
+                <small style="color:#7d5a44;">系統會自動從 Google 試算表讀取該暱稱的最新雲端進度（本機不存檔）。</small>
             </p>
-            <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入暱稱 (例如: 小明)" maxlength="14">
+            <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入暱稱 (例如: 香菇)" maxlength="14">
             <div class="modal-btns">
                 <button class="btn" id="confirm-login-btn">確認並開始</button>
                 <button class="btn btn-secondary" id="guest-login-btn">訪客模式</button>
@@ -1170,7 +1170,7 @@
             <!-- 面板三：本次遊玩紀錄表（無本機存檔） -->
             <div id="records-panel" class="game-panel">
                 <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本次遊玩紀錄</h3>
-                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；如需保留紀錄，請點擊上方「☁ 建立/同步 Google 試算表」存入你的 Google Drive。</p>
+                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；結束前請點擊上方「☁ 建立/同步 Google 試算表」存檔，下次輸入相同暱稱即可自動讀取接續遊玩。</p>
                 <table class="record-list">
                     <thead>
                         <tr>
@@ -2001,7 +2001,7 @@
         let currentTargetText = "";
         let activeTab = 'cafe';
 
-        // --- 強化版音訊與合成器（自動解鎖 AudioContext + 明顯打字與錯誤音效） ---
+        // --- 強化版音訊與合成器 ---
         let audioCtx = null;
         let songSynthTimer = null;
         let songStep = 0;
@@ -2113,7 +2113,7 @@
             return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
 
-        // 重置本次遊戲狀態（僅修改記憶體，不寫入 localStorage）
+        // 重置本次遊戲狀態
         function resetSessionData(name) {
             stopCafeBgm();
             currentUser = name || null;
@@ -2180,13 +2180,48 @@
         });
         document.getElementById('bgm-toggle-btn').addEventListener('click', toggleCafeBgm);
 
-        // 登入事件
-        document.getElementById('confirm-login-btn').addEventListener('click', () => {
+        // 登入事件：自動從 Google 試算表讀取該暱稱的舊紀錄
+        document.getElementById('confirm-login-btn').addEventListener('click', async () => {
             const val = document.getElementById('nickname-input').value.trim();
             if (!val) { alert("請輸入暱稱，或選擇「訪客模式」喔！"); return; }
+
+            const btn = document.getElementById('confirm-login-btn');
+            const oldText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "⏳ 讀取雲端存檔中...";
+
             resetSessionData(val);
-            document.getElementById('login-modal').classList.remove('show');
-            startIntroAnimation();
+
+            try {
+                const res = await fetch(GAS_WEBAPP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "load", nickname: val })
+                });
+                const result = await res.json();
+                if (result.status === "ok" && result.found && result.data) {
+                    const d = result.data;
+                    money = d.money || 0;
+                    maxUnlockedDay = d.maxUnlockedDay || 1;
+                    currentDay = maxUnlockedDay;
+                    clearedCount = d.clearedCount || 0;
+                    rhythmBest = d.rhythmBest || 0;
+                    ownedSongs = Array.isArray(d.ownedSongs) ? d.ownedSongs : ['neon_shibuya'];
+                    unlockedBgmSongs = Array.isArray(d.unlockedBgmSongs) ? d.unlockedBgmSongs : [];
+                    if (unlockedBgmSongs.length > 0) selectedCafeBgm = unlockedBgmSongs[0];
+                    refreshBgmBar();
+                    renderSongList();
+                    updateUI();
+                    alert(`歡迎回來，${val} 店長！\n已成功載入雲端進度：Day ${maxUnlockedDay}／營業額 ${money.toLocaleString()} 元`);
+                }
+            } catch (err) {
+                console.warn("雲端讀取失敗，將以新進度開始：", err);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = oldText;
+                document.getElementById('login-modal').classList.remove('show');
+                startIntroAnimation();
+            }
         });
         document.getElementById('guest-login-btn').addEventListener('click', () => {
             resetSessionData(null);
@@ -2854,7 +2889,7 @@
             document.getElementById(`btn-s${currentStage}`).classList.add('active');
         }
 
-        // --- Google Drive 自動建立/同步試算表 ---
+        // --- Google Drive 自動建立/同步試算表（含已購買與已解鎖歌曲清單） ---
         document.getElementById('gdrive-sync-btn').addEventListener('click', async () => {
             const btn = document.getElementById('gdrive-sync-btn');
             const oldText = btn.innerText;
@@ -2870,7 +2905,9 @@
                 clearedCount,
                 rhythmBest,
                 accuracy: acc,
-                unlockedSongsCount: unlockedBgmSongs.length
+                unlockedSongsCount: unlockedBgmSongs.length,
+                ownedSongs: ownedSongs,
+                unlockedBgmSongs: unlockedBgmSongs
             };
 
             try {
@@ -2887,7 +2924,7 @@
                     alert("同步失敗：" + (data.message || "未知錯誤"));
                 }
             } catch (err) {
-                alert("連線失敗，請確認你已登入 Google 帳號，且 Apps Script 部署權限已設為「所有擁有 Google 帳戶的人」。");
+                alert("連線失敗，請確認 Apps Script 部署權限已設為「我」與「任何人」。");
             } finally {
                 btn.disabled = false;
                 btn.innerText = oldText;
