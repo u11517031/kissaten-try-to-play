@@ -750,17 +750,13 @@
         <div class="modal-card">
             <h2>歡迎光臨 英打喫茶店</h2>
             <p style="font-size:0.95rem; line-height:1.6;">
-                是否要輸入<strong>暱稱</strong>來保存與讀取遊玩紀錄？<br>
-                <small style="color:#7d5a44;">支援本機自動存檔；也能點擊上方按鈕同步至你的個人 Google Drive 專屬試算表！</small>
+                請輸入你的<strong>店長暱稱</strong>來開始遊戲！<br>
+                <small style="color:#7d5a44;">遊戲不會在瀏覽器自動存檔，結束時可點擊上方按鈕同步至你的個人 Google Drive 專屬試算表。</small>
             </p>
             <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入暱稱 (例如: 小明)" maxlength="14">
-            <div id="login-msg" style="font-size:0.86rem; color:#2e7d32; height:20px; font-weight:bold;"></div>
             <div class="modal-btns">
-                <button class="btn" id="confirm-login-btn">開始 / 讀取紀錄</button>
-                <button class="btn btn-secondary" id="guest-login-btn">訪客模式（不存檔）</button>
-            </div>
-            <div style="margin-top:14px; border-top:1.5px dashed #d2b48c; padding-top:10px;">
-                <button class="btn-mini" style="background:#7d5a44;" id="open-sync-btn">有跨瀏覽器存檔碼？點此匯入</button>
+                <button class="btn" id="confirm-login-btn">確認並開始</button>
+                <button class="btn btn-secondary" id="guest-login-btn">訪客模式</button>
             </div>
         </div>
     </div>
@@ -959,24 +955,7 @@
         </div>
     </div>
 
-    <!-- 7. 跨瀏覽器存檔碼 Sync Modal -->
-    <div class="modal-overlay" id="sync-modal">
-        <div class="modal-card">
-            <h2>跨瀏覽器／換電腦存檔碼</h2>
-            <p style="font-size:0.88rem; line-height:1.5;">
-                除了使用 Google Drive 雲端試算表紀錄之外，換電腦時也能<strong>複製存檔碼</strong>貼過來完整還原所有暱稱進度！
-            </p>
-            <textarea id="sync-code-box" rows="4" style="width:100%; border:2px solid var(--main-brick); border-radius:8px; padding:8px; font-family:monospace; font-size:0.8rem;" placeholder="在此貼上存檔碼，或點擊下方「產生我的存檔碼」..."></textarea>
-            <div id="sync-msg" style="font-size:0.85rem; color:#2e7d32; height:18px; margin-top:6px; font-weight:bold;"></div>
-            <div class="modal-btns">
-                <button class="btn" id="export-sync-btn">產生並複製存檔碼</button>
-                <button class="btn btn-danger" id="import-sync-btn">匯入此存檔碼</button>
-                <button class="btn btn-secondary" id="close-sync-btn">關閉</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 8. 音遊單曲結算視窗 -->
+    <!-- 7. 音遊單曲結算視窗 -->
     <div class="modal-overlay" id="rhythm-result-modal">
         <div class="modal-card">
             <h2 id="rhythm-result-title">演奏結算</h2>
@@ -1001,7 +980,6 @@
         <div class="stat-pill">營業額: <span id="money">0</span> 元</div>
         <div class="stat-pill">正確率: <span id="accuracy">100</span>%</div>
         <button class="btn-mini" id="switch-user-btn">切換暱稱</button>
-        <button class="btn-mini" style="background:#5c3a21;" id="header-sync-btn">存檔碼</button>
         <button class="btn-mini" style="background:#2e7d32;" id="gdrive-sync-btn">☁ 建立/同步 Google 試算表</button>
     </div>
 
@@ -1022,7 +1000,7 @@
             <div class="tab-buttons" id="tab-buttons" style="display: none;">
                 <button class="tab-btn active" id="btn-cafe">喫茶店經營</button>
                 <button class="tab-btn" id="btn-music">黑膠唱片與音遊</button>
-                <button class="tab-btn" id="btn-records">通關紀錄表</button>
+                <button class="tab-btn" id="btn-records">本次遊玩紀錄</button>
             </div>
 
             <!-- 面板一：練習 / 正式營業 20 天 -->
@@ -1189,10 +1167,10 @@
                 </div>
             </div>
 
-            <!-- 面板三：通關紀錄表 -->
+            <!-- 面板三：本次遊玩紀錄表（無本機存檔） -->
             <div id="records-panel" class="game-panel">
-                <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本機玩家通關排行榜</h3>
-                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">所有暱稱進度會自動保存在此瀏覽器；也能點擊上方「☁ 建立/同步 Google 試算表」存入你的 Google Drive。</p>
+                <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本次遊玩紀錄</h3>
+                <p style="font-size:0.85rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；如需保留紀錄，請點擊上方「☁ 建立/同步 Google 試算表」存入你的 Google Drive。</p>
                 <table class="record-list">
                     <thead>
                         <tr>
@@ -1211,12 +1189,11 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_english_kissaten_v8";
         const MAX_DAYS = 20;
-        // 已更新為你重新部署的新 Google Apps Script 網址
+        // 已更新為你最新部署的 Google Apps Script 網址
         const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwRSfR8EKxjoxhwKmHlQ9VM4QBPjbarWBx3a5sjve6dTHilb9De5FqjMLNNoTuvunSrOg/exec";
 
-        // 5 首 City Pop / 昭和風 Web Audio 合成編曲（價格等比例升級）
+        // 5 首 City Pop / 昭和風 Web Audio 合成編曲
         const SONGS = [
             {
                 id: 'neon_shibuya',
@@ -1402,7 +1379,6 @@
             { day: 20, tier: 10, label: "階級 10 滿座祭典", customers: 10, timeLimit: 95, rewardMult: 3.5 }
         ];
 
-        // 24 種不重複的昭和喫茶店單字（全面提高報酬，每天輕鬆破萬元）
         const orderPools = {
             1: [
                 { id: 'tea', text: "tea", display: "Hot Tea (熱紅茶)", reward: 2800 },
@@ -1473,7 +1449,7 @@
             "shortcake", "sugar donut", "maple waffle", "hot cocoa", "thick toast"
         ];
 
-        // 全面升級版：全餐點對齊 Pancake 細緻度之「由下往上組裝」SVG 繪製器
+        // 全面升級版：全餐點 SVG 繪製器
         function buildDishSvg(id) {
             const dish = (inner) => `<svg class="dish-svg" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 
@@ -1997,7 +1973,7 @@
             }
         }
 
-        // 遊戲狀態
+        // 遊戲狀態（純記憶體，無本機自動存檔）
         let currentUser = null;
         let currentStage = 5;
         let progress = 0;
@@ -2137,48 +2113,13 @@
             return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
 
-        // --- 存檔與跨瀏覽器存檔碼 ---
-        function getAllSaves() {
-            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-            catch (e) { return {}; }
-        }
-        function saveAllSaves(obj) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
-        }
-        function saveCurrentProgress() {
-            if (!currentUser) return;
-            const saves = getAllSaves();
-            saves[currentUser] = {
-                money, clearedCount, totalTyped, correctTyped, rhythmBest,
-                maxUnlockedDay,
-                ownedSongs, unlockedBgmSongs, songStats, selectedCafeBgm,
-                lastPlayed: new Date().toLocaleString('zh-TW')
-            };
-            saveAllSaves(saves);
-        }
-        function loadPlayerData(name) {
+        // 重置本次遊戲狀態（僅修改記憶體，不寫入 localStorage）
+        function resetSessionData(name) {
             stopCafeBgm();
-            currentUser = name;
-            const saves = getAllSaves();
-            if (name && saves[name]) {
-                const d = saves[name];
-                money = d.money || 0;
-                clearedCount = d.clearedCount || 0;
-                totalTyped = d.totalTyped || 0;
-                correctTyped = d.correctTyped || 0;
-                rhythmBest = d.rhythmBest || 0;
-                maxUnlockedDay = d.maxUnlockedDay || 1;
-                currentDay = Math.min(maxUnlockedDay, MAX_DAYS);
-                ownedSongs = Array.isArray(d.ownedSongs) && d.ownedSongs.length ? d.ownedSongs : ['neon_shibuya'];
-                unlockedBgmSongs = Array.isArray(d.unlockedBgmSongs) ? d.unlockedBgmSongs : [];
-                songStats = d.songStats || {};
-                selectedCafeBgm = d.selectedCafeBgm || (unlockedBgmSongs[0] || '');
-            } else {
-                money = 0; clearedCount = 0; totalTyped = 0; correctTyped = 0;
-                rhythmBest = 0; maxUnlockedDay = 1; currentDay = 1;
-                ownedSongs = ['neon_shibuya']; unlockedBgmSongs = []; songStats = {}; selectedCafeBgm = '';
-                if (name) saveCurrentProgress();
-            }
+            currentUser = name || null;
+            money = 0; clearedCount = 0; totalTyped = 0; correctTyped = 0;
+            rhythmBest = 0; maxUnlockedDay = 1; currentDay = 1;
+            ownedSongs = ['neon_shibuya']; unlockedBgmSongs = []; songStats = {}; selectedCafeBgm = '';
             document.getElementById('player-name').innerText = name ? name : "訪客";
             refreshBgmBar();
             renderSongList();
@@ -2231,7 +2172,6 @@
         }
         document.getElementById('bgm-select').addEventListener('change', (e) => {
             selectedCafeBgm = e.target.value;
-            saveCurrentProgress();
             document.getElementById('bgm-bonus-pill').innerText = `營業額加成: +${getCurrentBonusPct()}%`;
             if (cafeBgmPlaying) {
                 if (!selectedCafeBgm) stopCafeBgm();
@@ -2241,21 +2181,15 @@
         document.getElementById('bgm-toggle-btn').addEventListener('click', toggleCafeBgm);
 
         // 登入事件
-        document.getElementById('nickname-input').addEventListener('input', (e) => {
-            const val = e.target.value.trim();
-            const saves = getAllSaves();
-            document.getElementById('login-msg').innerText =
-                (val && saves[val]) ? `找到「${val}」的存檔！(營業額 ${(saves[val].money || 0).toLocaleString()} 元 / 最高 Day ${saves[val].maxUnlockedDay || 1})` : '';
-        });
         document.getElementById('confirm-login-btn').addEventListener('click', () => {
             const val = document.getElementById('nickname-input').value.trim();
             if (!val) { alert("請輸入暱稱，或選擇「訪客模式」喔！"); return; }
-            loadPlayerData(val);
+            resetSessionData(val);
             document.getElementById('login-modal').classList.remove('show');
             startIntroAnimation();
         });
         document.getElementById('guest-login-btn').addEventListener('click', () => {
-            loadPlayerData(null);
+            resetSessionData(null);
             document.getElementById('login-modal').classList.remove('show');
             startIntroAnimation();
         });
@@ -2264,43 +2198,7 @@
             stopRhythmGame(false);
             stopCafeBgm();
             document.getElementById('nickname-input').value = currentUser || '';
-            document.getElementById('login-msg').innerText = '';
             document.getElementById('login-modal').classList.add('show');
-        });
-
-        // 存檔碼
-        function openSyncModal() {
-            document.getElementById('sync-msg').innerText = '';
-            document.getElementById('sync-modal').classList.add('show');
-        }
-        document.getElementById('open-sync-btn').addEventListener('click', openSyncModal);
-        document.getElementById('header-sync-btn').addEventListener('click', openSyncModal);
-        document.getElementById('close-sync-btn').addEventListener('click', () => {
-            document.getElementById('sync-modal').classList.remove('show');
-        });
-        document.getElementById('export-sync-btn').addEventListener('click', () => {
-            saveCurrentProgress();
-            const raw = JSON.stringify(getAllSaves());
-            const encoded = btoa(unescape(encodeURIComponent(raw)));
-            const box = document.getElementById('sync-code-box');
-            box.value = encoded; box.select();
-            try { navigator.clipboard.writeText(encoded); } catch (e) {}
-            document.getElementById('sync-msg').innerText = "已產生並複製存檔碼！貼到其他瀏覽器即可還原。";
-        });
-        document.getElementById('import-sync-btn').addEventListener('click', () => {
-            const code = document.getElementById('sync-code-box').value.trim();
-            if (!code) { document.getElementById('sync-msg').innerText = "請先貼上存檔碼！"; return; }
-            try {
-                const decoded = decodeURIComponent(escape(atob(code)));
-                const parsed = JSON.parse(decoded);
-                const merged = Object.assign({}, getAllSaves(), parsed);
-                saveAllSaves(merged);
-                if (currentUser && merged[currentUser]) loadPlayerData(currentUser);
-                renderRecordsTable();
-                document.getElementById('sync-msg').innerText = `成功匯入 ${Object.keys(parsed).length} 筆玩家紀錄！`;
-            } catch (e) {
-                document.getElementById('sync-msg').innerText = "存檔碼格式不正確，請重新確認。";
-            }
         });
 
         // --- 前置小動畫 ---
@@ -2489,7 +2387,6 @@
             const bonus = Math.round(baseBonus * (1 + bonusPct / 100));
             money += bonus;
             if (currentDay >= maxUnlockedDay && maxUnlockedDay < MAX_DAYS) maxUnlockedDay = currentDay + 1;
-            saveCurrentProgress();
             updateUI();
             playWinSound();
 
@@ -2635,7 +2532,6 @@
                             bonusPct > 0 ? `製作完成！獲得 ${reward.toLocaleString()} 元 (含音樂加成 +${bonusPct}%)` : `製作完成！獲得 ${reward.toLocaleString()} 元`;
 
                         if (dayCustDone >= cfg.customers) {
-                            saveCurrentProgress();
                             updateUI();
                             setTimeout(handleDayClear, 480);
                             return;
@@ -2650,13 +2546,11 @@
                             } else {
                                 alert(`完成 10 題！準備進入 ${stages[currentStage + 1].name}！`);
                                 selectStage(currentStage + 1);
-                                saveCurrentProgress();
                                 updateUI();
                                 return;
                             }
                         }
                     }
-                    saveCurrentProgress();
                     updateUI();
                     setTimeout(loadCafeTarget, 480);
                 }
@@ -2725,7 +2619,6 @@
             money -= s.price;
             ownedSongs.push(id);
             playWinSound();
-            saveCurrentProgress();
             renderSongList();
             updateUI();
         }
@@ -2733,7 +2626,6 @@
         function equipCafeBgm(id) {
             if (!unlockedBgmSongs.includes(id)) return;
             selectedCafeBgm = id;
-            saveCurrentProgress();
             refreshBgmBar();
             renderSongList();
             alert(`已將「${getSongById(id).title}」設為店內常駐背景音樂！（營業額加成 +${getSongById(id).bonusPct}%）`);
@@ -2870,7 +2762,6 @@
                     unlockMsg = `<br><small style="color:#8c2d19;">尚未達成常駐條件（需得分 ≥ ${activeSong.reqScore} 或 Combo ≥ ${activeSong.reqCombo}）</small>`;
                 }
 
-                saveCurrentProgress();
                 refreshBgmBar();
                 updateUI();
 
@@ -2927,28 +2818,18 @@
             }
         });
 
-        // --- 排行榜渲染 ---
+        // --- 本次遊玩紀錄渲染 ---
         function renderRecordsTable() {
-            const saves = getAllSaves();
             const tbody = document.getElementById('records-tbody');
-            tbody.innerHTML = '';
-            const names = Object.keys(saves);
-            if (names.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6">目前尚無存檔紀錄</td></tr>`;
-                return;
-            }
-            names.forEach(name => {
-                const d = saves[name];
-                const acc = d.totalTyped === 0 ? 100 : Math.round((d.correctTyped / d.totalTyped) * 100);
-                tbody.innerHTML += `<tr>
-                    <td><strong>${name}</strong></td>
-                    <td>Day ${d.maxUnlockedDay || 1}</td>
-                    <td>${(d.money || 0).toLocaleString()} 元</td>
-                    <td>${d.clearedCount || 0}</td>
-                    <td>${d.rhythmBest || 0}</td>
-                    <td>${acc}%</td>
-                </tr>`;
-            });
+            const acc = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
+            tbody.innerHTML = `<tr>
+                <td><strong>${currentUser || "訪客"}</strong></td>
+                <td>Day ${maxUnlockedDay}</td>
+                <td>${money.toLocaleString()} 元</td>
+                <td>${clearedCount}</td>
+                <td>${rhythmBest}</td>
+                <td>${acc}%</td>
+            </tr>`;
         }
 
         function updateUI() {
