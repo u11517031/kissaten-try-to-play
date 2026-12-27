@@ -194,6 +194,42 @@
         }
         .game-panel.active { display: flex; }
 
+        /* ★ 店內常駐背景音樂控制列 */
+        .bgm-bar {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #362212;
+            color: #fff8f0;
+            border: 2.5px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 7px 12px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .bgm-bar select {
+            background: #fff8f0;
+            color: var(--text-dark);
+            border: 2px solid var(--accent-gold);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-weight: bold;
+            font-size: 0.84rem;
+            max-width: 260px;
+        }
+        .bgm-bonus-pill {
+            background: #2e7d32;
+            color: #fff;
+            border: 1.5px solid #ffd27a;
+            border-radius: 14px;
+            padding: 2px 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
         /* ★ 正式營業：10 天關卡資訊列與倒數條 */
         .day-hud {
             width: 100%;
@@ -470,19 +506,74 @@
             z-index: 5;
         }
 
-        /* 黑膠唱片機 4 軌音遊 */
-        .shop-item {
-            display: flex; justify-content: space-between; align-items: center;
-            width: 100%; padding: 14px 18px; background: #efe2d1;
-            border-radius: 12px; border: 2.5px solid var(--main-brick);
+        /* 黑膠唱片機 選歌單與 4 軌音遊 */
+        .song-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 16px;
+            background: #efe2d1;
+            border-radius: 12px;
+            border: 2.5px solid var(--main-brick);
             margin-bottom: 10px;
             box-shadow: 3px 3px 0 rgba(140,45,25,0.18);
         }
+        .song-card.unlocked {
+            background: #eef7ee;
+            border-color: #2e7d32;
+        }
+        .song-card-info {
+            flex: 1;
+            min-width: 220px;
+        }
+        .song-title {
+            font-size: 1.02rem;
+            font-weight: bold;
+            color: var(--main-brick);
+        }
+        .song-meta {
+            font-size: 0.8rem;
+            color: #5c402d;
+            margin-top: 3px;
+            line-height: 1.45;
+        }
+        .song-badge {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: bold;
+            margin-left: 4px;
+            border: 1px solid var(--main-brick);
+            background: #fff8f0;
+            color: var(--main-brick);
+        }
+        .song-badge.bonus {
+            background: var(--accent-gold);
+            color: #fff;
+        }
+        .song-badge.ok {
+            background: #2e7d32;
+            color: #fff;
+            border-color: #1b5e20;
+        }
+        .song-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
         .rhythm-header {
             width: 100%;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             background: #362212;
             color: #fff8f0;
             padding: 10px 16px;
@@ -506,7 +597,20 @@
         }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .rhythm-stats { display: flex; gap: 14px; font-weight: bold; font-size: 0.95rem; }
+        .rhythm-stats { display: flex; flex-wrap: wrap; gap: 12px; font-weight: bold; font-size: 0.9rem; }
+        .rhythm-goal-bar {
+            width: 100%;
+            background: #efe2d1;
+            border: 2px solid var(--main-brick);
+            border-radius: 8px;
+            padding: 5px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: bold;
+        }
         .rhythm-track {
             width: 100%; height: 270px;
             background: linear-gradient(180deg, #1a120d 0%, #2d1e15 100%);
@@ -539,18 +643,19 @@
             text-shadow: 2px 2px 0 #000; opacity: 0; transition: opacity 0.25s, transform 0.25s;
         }
         .judge-pop.show { opacity: 1; transform: translate(-50%, -65%) scale(1.1); }
-        .rhythm-controls { display: flex; gap: 10px; margin-top: 10px; align-items: center; justify-content: center; }
+        .rhythm-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; justify-content: center; }
 
         .btn {
             background: var(--accent-gold);
             border: 2.5px solid var(--main-brick);
-            padding: 9px 18px; color: #fff; font-weight: bold;
-            border-radius: 8px; cursor: pointer; font-size: 0.95rem;
+            padding: 8px 16px; color: #fff; font-weight: bold;
+            border-radius: 8px; cursor: pointer; font-size: 0.9rem;
             box-shadow: 0 3px 0 var(--main-brick);
         }
         .btn:active { transform: translateY(2px); box-shadow: none; }
         .btn-secondary { background: #e8d8c8; color: var(--text-dark); }
         .btn-danger { background: var(--main-brick); color: #fff; }
+        .btn-success { background: #2e7d32; border-color: #1b5e20; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
         .btn:disabled { background: #ccc; border-color: #999; color: #666; cursor: not-allowed; box-shadow: none; }
 
         .record-list { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; background: #fff; }
@@ -612,10 +717,6 @@
         .steam-1 { animation: steamRise 2.2s ease-out infinite; }
         .steam-2 { animation: steamRise 2.2s ease-out 0.7s infinite; }
         .steam-3 { animation: steamRise 2.2s ease-out 1.4s infinite; }
-        @keyframes doorOpen {
-            0% { transform: scaleX(1); }
-            100% { transform: scaleX(0.35); }
-        }
         .anim-vinyl { transform-origin: 350px 132px; animation: spin 3s linear infinite; }
         .intro-text {
             min-height: 54px;
@@ -686,12 +787,11 @@
         </div>
     </div>
 
-    <!-- 2. 精美 SVG 分鏡前置小動畫（12 秒，4 幕全向量插畫） -->
+    <!-- 2. 精美 SVG 分鏡前置小動畫 -->
     <div class="modal-overlay" id="intro-modal">
         <div class="modal-card">
-            <h2 style="margin-bottom:8px;">英打喫茶店・繼承物語</h2>
+            <h2 style="margin-bottom:8px;">英打喫茶店繼承物語</h2>
             <div class="intro-scene">
-                <!-- 第一幕：黃昏信封與黃銅老鑰匙 -->
                 <div class="intro-slide-layer active" id="slide-0">
                     <svg viewBox="0 0 480 220" width="100%" height="100%">
                         <defs>
@@ -706,18 +806,15 @@
                             </radialGradient>
                         </defs>
                         <rect width="480" height="220" fill="url(#duskSky)"/>
-                        <!-- 遠景夕陽與屋簷剪影 -->
                         <circle cx="385" cy="70" r="36" fill="#ffd88f" opacity="0.65"/>
                         <rect x="0" y="155" width="480" height="65" fill="#4a2618"/>
                         <rect x="0" y="152" width="480" height="6" fill="#7d442a"/>
-                        <!-- 老信封 -->
                         <g transform="translate(155, 82) rotate(-6)">
                             <rect width="170" height="104" rx="6" fill="#f7ecd8" stroke="#6e3a23" stroke-width="3"/>
                             <path d="M0,4 L85,62 L170,4" fill="#efe0c2" stroke="#6e3a23" stroke-width="2.5"/>
                             <circle cx="85" cy="60" r="13" fill="#8c2d19" stroke="#5c1a0c" stroke-width="2"/>
                             <text x="85" y="64" text-anchor="middle" fill="#ffd88f" font-size="11" font-weight="bold">茶</text>
                         </g>
-                        <!-- 發光黃銅鑰匙 -->
                         <circle cx="240" cy="115" r="56" fill="url(#keyGlow)"/>
                         <g class="anim-key">
                             <circle cx="195" cy="115" r="18" fill="none" stroke="#e5b340" stroke-width="7"/>
@@ -728,8 +825,6 @@
                         </g>
                     </svg>
                 </div>
-
-                <!-- 第二幕：昭和喫茶店外觀與微光木門 -->
                 <div class="intro-slide-layer" id="slide-1">
                     <svg viewBox="0 0 480 220" width="100%" height="100%">
                         <defs>
@@ -743,32 +838,24 @@
                             </radialGradient>
                         </defs>
                         <rect width="480" height="220" fill="url(#nightSky)"/>
-                        <!-- 星星 -->
                         <circle cx="60" cy="36" r="1.6" fill="#fff5cc"/>
                         <circle cx="115" cy="22" r="1.2" fill="#fff5cc"/>
                         <circle cx="380" cy="30" r="1.8" fill="#fff5cc"/>
                         <circle cx="425" cy="52" r="1.3" fill="#fff5cc"/>
-                        <!-- 店面建築 -->
                         <rect x="90" y="54" width="300" height="146" fill="#d9c6ad" stroke="#4a2618" stroke-width="4"/>
-                        <!-- 紅白條紋遮雨棚 -->
                         <rect x="78" y="48" width="324" height="26" rx="4" fill="#8c2d19" stroke="#3d1c0f" stroke-width="3"/>
                         <path d="M108,48 L128,48 L128,74 L108,74 Z M158,48 L178,48 L178,74 L158,74 Z M208,48 L228,48 L228,74 L208,74 Z M258,48 L278,48 L278,74 L258,74 Z M308,48 L328,48 L328,74 L308,74 Z M358,48 L378,48 L378,74 L358,74 Z" fill="#fff8f0"/>
-                        <!-- 暖光木門與玻璃窗 -->
                         <rect x="120" y="96" width="130" height="72" fill="#4a2618" stroke="#2b130a" stroke-width="3"/>
                         <rect x="128" y="104" width="114" height="56" fill="url(#winWarm)"/>
                         <line x1="185" y1="104" x2="185" y2="160" stroke="#4a2618" stroke-width="3"/>
                         <rect x="282" y="96" width="76" height="104" fill="#5e2c18" stroke="#2b130a" stroke-width="3"/>
                         <rect x="294" y="108" width="52" height="44" fill="url(#winWarm)"/>
                         <circle cx="348" cy="162" r="4" fill="#d99b26"/>
-                        <!-- 復古招牌 -->
                         <rect x="195" y="16" width="90" height="26" rx="4" fill="#fff8f0" stroke="#8c2d19" stroke-width="2.5"/>
                         <text x="240" y="34" text-anchor="middle" fill="#8c2d19" font-size="13" font-weight="bold">英打喫茶店</text>
-                        <!-- 地面石磚 -->
                         <rect x="0" y="198" width="480" height="22" fill="#3b2c22"/>
                     </svg>
                 </div>
-
-                <!-- 第三幕：吧台內的熱咖啡、荷葉吊燈與黑膠唱片機 -->
                 <div class="intro-slide-layer" id="slide-2">
                     <svg viewBox="0 0 480 220" width="100%" height="100%">
                         <defs>
@@ -779,19 +866,15 @@
                         </defs>
                         <rect width="480" height="220" fill="#2f3b2a"/>
                         <rect x="0" y="40" width="480" height="122" fill="#c98e49"/>
-                        <!-- 窗景與暗紅簾 -->
                         <rect x="150" y="54" width="180" height="82" fill="#dce7e2" stroke="#3d2113" stroke-width="4"/>
                         <path d="M150,54 Q175,86 158,136 L150,136 Z" fill="#6e232e"/>
                         <path d="M330,54 Q305,86 322,136 L330,136 Z" fill="#6e232e"/>
-                        <!-- 荷葉花瓣吊燈 -->
                         <line x1="240" y1="0" x2="240" y2="48" stroke="#222" stroke-width="2"/>
                         <circle class="lamp-glow" cx="240" cy="56" r="56" fill="url(#cafeLamp)"/>
                         <path d="M208,52 Q240,34 272,52 Z" fill="#d9572a" stroke="#6e1f0d" stroke-width="2"/>
                         <circle cx="240" cy="53" r="6" fill="#fff5cc"/>
-                        <!-- 木質吧台 -->
                         <rect x="0" y="156" width="480" height="64" fill="#4a2618"/>
                         <rect x="0" y="152" width="480" height="10" fill="#7d442a"/>
-                        <!-- 冒煙咖啡杯 -->
                         <g transform="translate(155, 118)">
                             <path class="steam-1" d="M20,0 Q15,-10 22,-18" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
                             <path class="steam-2" d="M32,-2 Q38,-12 30,-22" fill="none" stroke="#fff8f0" stroke-width="2.5" stroke-linecap="round"/>
@@ -801,7 +884,6 @@
                             <ellipse cx="32" cy="11" rx="19" ry="4" fill="#4e2b1d"/>
                             <ellipse cx="32" cy="42" rx="34" ry="6" fill="#efe2d1" stroke="#362212" stroke-width="2"/>
                         </g>
-                        <!-- 轉動黑膠唱片機 -->
                         <rect x="296" y="114" width="108" height="44" rx="5" fill="#5e2c18" stroke="#2b130a" stroke-width="2.5"/>
                         <g class="anim-vinyl">
                             <circle cx="350" cy="132" r="26" fill="#181818" stroke="#d99b26" stroke-width="2"/>
@@ -811,8 +893,6 @@
                         </g>
                     </svg>
                 </div>
-
-                <!-- 第四幕：重新掛上「OPEN 營業中」木牌 -->
                 <div class="intro-slide-layer" id="slide-3">
                     <svg viewBox="0 0 480 220" width="100%" height="100%">
                         <defs>
@@ -823,15 +903,13 @@
                         </defs>
                         <rect width="480" height="220" fill="#6b3e26"/>
                         <rect x="0" y="0" width="480" height="220" fill="url(#openBurst)"/>
-                        <!-- 懸掛細繩 -->
                         <line x1="240" y1="30" x2="175" y2="76" stroke="#fff8f0" stroke-width="3"/>
                         <line x1="240" y1="30" x2="305" y2="76" stroke="#fff8f0" stroke-width="3"/>
                         <circle cx="240" cy="30" r="6" fill="#d99b26" stroke="#3d1c0f" stroke-width="2"/>
-                        <!-- OPEN 木牌 -->
                         <rect x="130" y="74" width="220" height="92" rx="12" fill="#fff8f0" stroke="#8c2d19" stroke-width="6"/>
                         <rect x="140" y="84" width="200" height="72" rx="7" fill="none" stroke="#d99b26" stroke-width="2.5"/>
                         <text x="240" y="122" text-anchor="middle" fill="#8c2d19" font-size="30" font-weight="bold" letter-spacing="4">OPEN</text>
-                        <text x="240" y="146" text-anchor="middle" fill="#5c3a21" font-size="14" font-weight="bold" letter-spacing="2">英打喫茶店・營業中</text>
+                        <text x="240" y="146" text-anchor="middle" fill="#5c3a21" font-size="14" font-weight="bold" letter-spacing="2">英打喫茶店營業中</text>
                     </svg>
                 </div>
             </div>
@@ -869,7 +947,7 @@
         </div>
     </div>
 
-    <!-- 4. 單日營業過關 / 失敗 / 全破 結算視窗 -->
+    <!-- 4. 單日營業結算視窗 -->
     <div class="modal-overlay" id="day-result-modal">
         <div class="modal-card">
             <h2 id="day-result-title">本日營業結束！</h2>
@@ -920,6 +998,18 @@
         </div>
     </div>
 
+    <!-- 8. 音遊單曲結算視窗 -->
+    <div class="modal-overlay" id="rhythm-result-modal">
+        <div class="modal-card">
+            <h2 id="rhythm-result-title">演奏結算</h2>
+            <p id="rhythm-result-body" style="font-size:1rem; line-height:1.7;"></p>
+            <div class="modal-btns">
+                <button class="btn" id="rhythm-res-replay-btn">再玩一次</button>
+                <button class="btn btn-danger" id="rhythm-res-back-btn">返回選歌單</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 招牌 -->
     <div class="signboard">
         <h1>英打喫茶店</h1>
@@ -930,7 +1020,7 @@
     <div class="dashboard">
         <div class="stat-pill">店長: <span id="player-name">訪客</span></div>
         <div class="stat-pill">狀態: <span id="status-text">準備中</span></div>
-        <div class="stat-pill">營業額: <span id="money">0</span> 円</div>
+        <div class="stat-pill">營業額: <span id="money">0</span> </div>
         <div class="stat-pill">正確率: <span id="accuracy">100</span>%</div>
         <button class="btn-mini" id="switch-user-btn">切換暱稱</button>
         <button class="btn-mini" style="background:#5c3a21;" id="header-sync-btn">存檔碼</button>
@@ -952,12 +1042,22 @@
             <!-- 正式營業分頁 -->
             <div class="tab-buttons" id="tab-buttons" style="display: none;">
                 <button class="tab-btn active" id="btn-cafe">喫茶店經營</button>
-                <button class="tab-btn" id="btn-music">黑膠音遊</button>
+                <button class="tab-btn" id="btn-music">黑膠唱片與音遊</button>
                 <button class="tab-btn" id="btn-records">通關紀錄表</button>
             </div>
 
             <!-- 面板一：練習 / 正式營業 10 天 -->
             <div id="cafe-panel" class="game-panel active">
+                <!-- 店內背景音樂常駐播放列 -->
+                <div class="bgm-bar" id="bgm-bar" style="display:none;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong>店內播放：</strong>
+                        <select id="bgm-select"></select>
+                        <button class="btn-mini" id="bgm-toggle-btn">播放</button>
+                    </div>
+                    <span class="bgm-bonus-pill" id="bgm-bonus-pill">營業額加成: +0%</span>
+                </div>
+
                 <!-- 練習模式手指提示 -->
                 <div class="finger-prompt-box" id="prompt-box">
                     請使用手指：<span class="finger-name" id="finger-hint">左手小指</span>
@@ -969,7 +1069,7 @@
                     <div class="day-hud-top">
                         <div style="display:flex; align-items:center; gap:8px;">
                             <span class="day-badge" id="day-badge">DAY 1 / 10</span>
-                            <span class="tier-badge" id="tier-badge">初階・悠閒開店</span>
+                            <span class="tier-badge" id="tier-badge">初階悠閒開店</span>
                         </div>
                         <div style="display:flex; align-items:center; gap:10px;">
                             <span>客人: <strong id="day-cust-progress">0/3</strong></span>
@@ -1061,17 +1161,13 @@
                 </div>
             </div>
 
-            <!-- 面板二：黑膠 4 軌音遊 -->
+            <!-- 面板二：黑膠唱片選歌單 & 4 軌音遊 -->
             <div id="music-panel" class="game-panel">
                 <div id="shop-view" style="width: 100%;">
-                    <p style="text-align:center; font-weight:bold; color:#7d5a44;">唱片行（累積營業額即可解鎖曲目）</p>
-                    <div class="shop-item">
-                        <div>
-                            <strong>City Pop 單曲: "Plastic Love"</strong><br>
-                            <small>速度：慢～中速 | 價格：100 円</small>
-                        </div>
-                        <button class="btn" id="buy-btn">購買黑膠唱片</button>
-                    </div>
+                    <p style="text-align:center; font-weight:bold; color:#7d5a44; margin:0 0 10px 0;">
+                        昭和唱片行 & 點唱機選單 — 達成指定「分數」或「連擊 Combo」即可解鎖店內常駐播放與營業額加成！
+                    </p>
+                    <div id="song-list-container"></div>
                 </div>
 
                 <div id="music-view" style="display: none; width: 100%;">
@@ -1079,14 +1175,20 @@
                         <div style="display:flex; align-items:center; gap:12px;">
                             <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
                             <div>
-                                <div style="font-weight:bold; color:#ffd27a;">Plastic Love</div>
-                                <div style="font-size:0.78rem; opacity:0.85;">直接敲擊鍵盤打下落下的字母！</div>
+                                <div style="font-weight:bold; color:#ffd27a;" id="r-song-title">Neon Shibuya</div>
+                                <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop • 116 BPM • 01:15</div>
                             </div>
                         </div>
                         <div class="rhythm-stats">
+                            <div>剩餘: <span id="r-time">75s</span></div>
                             <div>得分: <span id="r-score">0</span></div>
                             <div>連擊: <span id="r-combo">0</span></div>
                         </div>
+                    </div>
+
+                    <div class="rhythm-goal-bar">
+                        <span id="r-goal-text">常駐解鎖條件：得分 ≥ 600 或 Combo ≥ 6</span>
+                        <span id="r-bonus-text" style="color:#2e7d32;">解鎖加成：+10% 營業額</span>
                     </div>
 
                     <div class="rhythm-track" id="rhythm-track">
@@ -1100,7 +1202,8 @@
 
                     <div class="rhythm-controls">
                         <button class="btn" id="r-start-btn">開始播放音遊</button>
-                        <button class="btn btn-secondary" id="r-stop-btn" disabled>停止並結算營業額</button>
+                        <button class="btn btn-secondary" id="r-stop-btn" disabled>停止並結算</button>
+                        <button class="btn btn-danger" id="r-back-btn">← 返回選歌單</button>
                     </div>
                     <div class="feedback" id="music-feedback" style="text-align:center;"></div>
                 </div>
@@ -1115,7 +1218,7 @@
                         <tr>
                             <th>玩家暱稱</th>
                             <th>最高營業日</th>
-                            <th>營業額 (円)</th>
+                            <th>營業額</th>
                             <th>接待數</th>
                             <th>音遊高分</th>
                             <th>正確率</th>
@@ -1128,7 +1231,106 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "showa_english_kissaten_v4";
+        const STORAGE_KEY = "showa_english_kissaten_v5";
+
+        // ★ 5 首 City Pop / 昭和風 Web Audio 合成編曲曲目（65~95秒）
+        const SONGS = [
+            {
+                id: 'neon_shibuya',
+                title: 'Neon Shibuya (霓虹澀谷夜)',
+                style: 'City Pop',
+                durationSec: 75,
+                bpm: 116,
+                price: 0,
+                bonusPct: 10,
+                reqScore: 600,
+                reqCombo: 6,
+                chords: [
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 261.63, 329.63, 392.00], // Am7
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [196.00, 246.94, 293.66, 349.23]  // G7
+                ],
+                bass: [130.81, 130.81, 164.81, 146.83, 110.00, 110.00, 130.81, 123.47, 146.83, 146.83, 174.61, 164.81, 98.00, 123.47, 146.83, 123.47],
+                melody: [523.25, 0, 587.33, 659.25, 587.33, 0, 493.88, 392.00, 440.00, 0, 523.25, 659.25, 587.33, 523.25, 493.88, 0]
+            },
+            {
+                id: 'harbor_breeze',
+                title: 'Harbor Breeze (橫濱海風)',
+                style: '昭和 City Pop',
+                durationSec: 80,
+                bpm: 104,
+                price: 100,
+                bonusPct: 15,
+                reqScore: 800,
+                reqCombo: 8,
+                chords: [
+                    [293.66, 369.99, 440.00, 554.37], // Dmaj7
+                    [246.94, 293.66, 369.99, 440.00], // Bm7
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 277.18, 329.63, 392.00]  // A7
+                ],
+                bass: [146.83, 0, 146.83, 185.00, 123.47, 0, 123.47, 146.83, 130.81, 0, 164.81, 146.83, 110.00, 138.59, 164.81, 138.59],
+                melody: [587.33, 659.25, 739.99, 0, 659.25, 587.33, 493.88, 0, 523.25, 659.25, 587.33, 493.88, 440.00, 0, 554.37, 0]
+            },
+            {
+                id: 'ginza_velvet',
+                title: 'Ginza Velvet (銀座絲絨咖啡)',
+                style: '昭和 Jazz Pop',
+                durationSec: 90,
+                bpm: 94,
+                price: 180,
+                bonusPct: 20,
+                reqScore: 1000,
+                reqCombo: 10,
+                chords: [
+                    [349.23, 440.00, 523.25, 659.25], // Fmaj7
+                    [329.63, 392.00, 493.88, 587.33], // Em7
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+                ],
+                bass: [87.31, 0, 110.00, 130.81, 82.41, 0, 98.00, 123.47, 146.83, 0, 130.81, 110.00, 130.81, 0, 146.83, 123.47],
+                melody: [659.25, 0, 587.33, 523.25, 493.88, 523.25, 0, 392.00, 440.00, 523.25, 659.25, 0, 523.25, 493.88, 440.00, 0]
+            },
+            {
+                id: 'showa_sunset',
+                title: 'Showa Sunset (昭和夕陽電車)',
+                style: '復古 Disco Pop',
+                durationSec: 70,
+                bpm: 122,
+                price: 260,
+                bonusPct: 25,
+                reqScore: 1200,
+                reqCombo: 12,
+                chords: [
+                    [220.00, 261.63, 329.63, 392.00], // Am7
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [196.00, 246.94, 293.66, 349.23], // G7
+                    [261.63, 329.63, 392.00, 493.88]  // Cmaj7
+                ],
+                bass: [110.00, 220.00, 110.00, 196.00, 146.83, 293.66, 146.83, 130.81, 98.00, 196.00, 98.00, 123.47, 130.81, 261.63, 196.00, 164.81],
+                melody: [523.25, 659.25, 587.33, 523.25, 659.25, 0, 783.99, 659.25, 587.33, 493.88, 523.25, 0, 659.25, 587.33, 523.25, 0]
+            },
+            {
+                id: 'midnight_kissaten',
+                title: 'Midnight Kissaten (午夜純喫茶)',
+                style: 'City Pop 經典',
+                durationSec: 95,
+                bpm: 110,
+                price: 380,
+                bonusPct: 35,
+                reqScore: 1500,
+                reqCombo: 15,
+                chords: [
+                    [311.13, 392.00, 466.16, 587.33], // Ebmaj7
+                    [261.63, 311.13, 392.00, 466.16], // Cm7
+                    [349.23, 415.30, 523.25, 622.25], // Fm7
+                    [233.08, 293.66, 349.23, 415.30]  // Bb7
+                ],
+                bass: [155.56, 155.56, 196.00, 174.61, 130.81, 130.81, 155.56, 146.83, 174.61, 174.61, 207.65, 196.00, 116.54, 146.83, 174.61, 155.56],
+                melody: [622.25, 0, 698.46, 783.99, 698.46, 622.25, 523.25, 0, 587.33, 698.46, 783.99, 698.46, 622.25, 523.25, 466.16, 0]
+            }
+        ];
 
         // 指法對應表
         const fingerMap = {
@@ -1174,21 +1376,19 @@
             4: { name: "Stage 4: 大師單字", req: 10, items: [] }
         };
 
-        // ★ 10 天關卡設定：每兩關增加一個難度階層（客人數 ↑、單字變長、時間變緊）
         const dayConfigs = [
-            { day: 1, tier: 1, label: "階級 1・悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
-            { day: 2, tier: 1, label: "階級 1・悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
-            { day: 3, tier: 2, label: "階級 2・漸入佳境", customers: 4, timeLimit: 60, rewardMult: 1.2 },
-            { day: 4, tier: 2, label: "階級 2・漸入佳境", customers: 4, timeLimit: 55, rewardMult: 1.2 },
-            { day: 5, tier: 3, label: "階級 3・午茶熱潮", customers: 5, timeLimit: 68, rewardMult: 1.4 },
-            { day: 6, tier: 3, label: "階級 3・午茶熱潮", customers: 5, timeLimit: 62, rewardMult: 1.4 },
-            { day: 7, tier: 4, label: "階級 4・口碑爆棚", customers: 6, timeLimit: 78, rewardMult: 1.6 },
-            { day: 8, tier: 4, label: "階級 4・口碑爆棚", customers: 6, timeLimit: 72, rewardMult: 1.6 },
-            { day: 9, tier: 5, label: "階級 5・傳奇老店", customers: 7, timeLimit: 90, rewardMult: 2.0 },
-            { day: 10, tier: 5, label: "階級 5・滿座祭典", customers: 8, timeLimit: 95, rewardMult: 2.5 }
+            { day: 1, tier: 1, label: "階級 1悠閒開店", customers: 3, timeLimit: 55, rewardMult: 1.0 },
+            { day: 2, tier: 1, label: "階級 1悠閒開店", customers: 3, timeLimit: 50, rewardMult: 1.0 },
+            { day: 3, tier: 2, label: "階級 2漸入佳境", customers: 4, timeLimit: 60, rewardMult: 1.2 },
+            { day: 4, tier: 2, label: "階級 2漸入佳境", customers: 4, timeLimit: 55, rewardMult: 1.2 },
+            { day: 5, tier: 3, label: "階級 3午茶熱潮", customers: 5, timeLimit: 68, rewardMult: 1.4 },
+            { day: 6, tier: 3, label: "階級 3午茶熱潮", customers: 5, timeLimit: 62, rewardMult: 1.4 },
+            { day: 7, tier: 4, label: "階級 4口碑爆棚", customers: 6, timeLimit: 78, rewardMult: 1.6 },
+            { day: 8, tier: 4, label: "階級 4口碑爆棚", customers: 6, timeLimit: 72, rewardMult: 1.6 },
+            { day: 9, tier: 5, label: "階級 5傳奇老店", customers: 7, timeLimit: 90, rewardMult: 2.0 },
+            { day: 10, tier: 5, label: "階級 5滿座祭典", customers: 8, timeLimit: 95, rewardMult: 2.5 }
         ];
 
-        // 依難度階層分組的餐點詞庫（單字由短變長）
         const orderPools = {
             1: [
                 { id: 'coffee', text: "tea", display: "Hot Tea (熱紅茶)", reward: 25 },
@@ -1230,8 +1430,15 @@
         let clearedCount = 0;
         let totalTyped = 0;
         let correctTyped = 0;
-        let hasRecord = false;
         let rhythmBest = 0;
+
+        // ★ 歌曲系統狀態
+        let ownedSongs = ['neon_shibuya'];
+        let unlockedBgmSongs = [];
+        let songStats = {}; // { songId: { bestScore: 0, bestCombo: 0 } }
+        let selectedCafeBgm = '';
+        let cafeBgmPlaying = false;
+        let activeSong = SONGS[0];
 
         let currentDay = 1;
         let maxUnlockedDay = 1;
@@ -1244,9 +1451,10 @@
         let currentTargetText = "";
         let activeTab = 'cafe';
 
-        // 音訊系統
+        // --- 音訊與合成器 ---
         let audioCtx = null;
-        let bgmInterval = null;
+        let songSynthTimer = null;
+        let songStep = 0;
 
         function initAudio() {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1254,7 +1462,7 @@
         }
         function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.12) {
             initAudio();
-            if (!audioCtx) return;
+            if (!audioCtx || !freq) return;
             try {
                 const now = audioCtx.currentTime;
                 const osc = audioCtx.createOscillator();
@@ -1267,6 +1475,29 @@
                 osc.start(now); osc.stop(now + dur);
             } catch (e) {}
         }
+        function playDrumKick() {
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.14);
+            } catch (e) {}
+        }
+        function playSnare() {
+            playTone(190, 0.06, 'triangle', 0.06);
+            playTone(420, 0.04, 'sawtooth', 0.025);
+        }
+        function playHiHat() {
+            playTone(5800, 0.025, 'square', 0.012);
+        }
         function playErrorSound() {
             playTone(155, 0.1, 'sawtooth', 0.11);
             setTimeout(() => playTone(115, 0.14, 'sawtooth', 0.1), 55);
@@ -1275,6 +1506,53 @@
             playTone(523.25, 0.12, 'sine', 0.15);
             setTimeout(() => playTone(659.25, 0.12, 'sine', 0.15), 80);
             setTimeout(() => playTone(783.99, 0.22, 'sine', 0.16), 160);
+        }
+
+        function startSongSynth(song, volScale = 1.0) {
+            stopSongSynth();
+            if (!song) return;
+            initAudio();
+            songStep = 0;
+            const stepMs = Math.round((60000 / song.bpm) / 2); // 8th note grid
+            songSynthTimer = setInterval(() => {
+                const s = songStep % 16;
+                const chordIdx = Math.floor(s / 4);
+                // 鼓點
+                if (s % 4 === 0) playDrumKick();
+                if (s % 8 === 4) playSnare();
+                if (s % 2 === 1) playHiHat();
+                // Bass
+                const bFreq = song.bass[s];
+                if (bFreq) playTone(bFreq, stepMs / 1000 * 0.9, 'triangle', 0.08 * volScale);
+                // 電鋼琴和弦
+                if (s % 4 === 0) {
+                    song.chords[chordIdx].forEach(cf => {
+                        playTone(cf, (stepMs * 3.8) / 1000, 'sine', 0.032 * volScale);
+                    });
+                }
+                // 主旋律
+                const mFreq = song.melody[s];
+                if (mFreq) playTone(mFreq, (stepMs * 1.1) / 1000, 'triangle', 0.055 * volScale);
+                songStep++;
+            }, stepMs);
+        }
+        function stopSongSynth() {
+            clearInterval(songSynthTimer);
+            songSynthTimer = null;
+        }
+
+        function getSongById(id) {
+            return SONGS.find(s => s.id === id) || null;
+        }
+        function getCurrentBonusPct() {
+            if (!selectedCafeBgm || !unlockedBgmSongs.includes(selectedCafeBgm)) return 0;
+            const s = getSongById(selectedCafeBgm);
+            return s ? s.bonusPct : 0;
+        }
+        function formatDur(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
         }
 
         // --- 存檔與跨瀏覽器存檔碼 ---
@@ -1289,13 +1567,15 @@
             if (!currentUser) return;
             const saves = getAllSaves();
             saves[currentUser] = {
-                money, clearedCount, totalTyped, correctTyped, hasRecord, rhythmBest,
+                money, clearedCount, totalTyped, correctTyped, rhythmBest,
                 maxUnlockedDay,
+                ownedSongs, unlockedBgmSongs, songStats, selectedCafeBgm,
                 lastPlayed: new Date().toLocaleString('zh-TW')
             };
             saveAllSaves(saves);
         }
         function loadPlayerData(name) {
+            stopCafeBgm();
             currentUser = name;
             const saves = getAllSaves();
             if (name && saves[name]) {
@@ -1304,26 +1584,92 @@
                 clearedCount = d.clearedCount || 0;
                 totalTyped = d.totalTyped || 0;
                 correctTyped = d.correctTyped || 0;
-                hasRecord = !!d.hasRecord;
                 rhythmBest = d.rhythmBest || 0;
                 maxUnlockedDay = d.maxUnlockedDay || 1;
                 currentDay = Math.min(maxUnlockedDay, 10);
+                ownedSongs = Array.isArray(d.ownedSongs) && d.ownedSongs.length ? d.ownedSongs : ['neon_shibuya'];
+                unlockedBgmSongs = Array.isArray(d.unlockedBgmSongs) ? d.unlockedBgmSongs : [];
+                songStats = d.songStats || {};
+                selectedCafeBgm = d.selectedCafeBgm || (unlockedBgmSongs[0] || '');
             } else {
                 money = 0; clearedCount = 0; totalTyped = 0; correctTyped = 0;
-                hasRecord = false; rhythmBest = 0; maxUnlockedDay = 1; currentDay = 1;
+                rhythmBest = 0; maxUnlockedDay = 1; currentDay = 1;
+                ownedSongs = ['neon_shibuya']; unlockedBgmSongs = []; songStats = {}; selectedCafeBgm = '';
                 if (name) saveCurrentProgress();
             }
             document.getElementById('player-name').innerText = name ? name : "訪客";
-            updateShopView();
+            refreshBgmBar();
+            renderSongList();
             updateUI();
         }
+
+        // --- 店內 BGM 控制列 ---
+        function refreshBgmBar() {
+            const sel = document.getElementById('bgm-select');
+            const pill = document.getElementById('bgm-bonus-pill');
+            const toggleBtn = document.getElementById('bgm-toggle-btn');
+            sel.innerHTML = '';
+
+            const optNone = document.createElement('option');
+            optNone.value = '';
+            optNone.innerText = '無背景音樂 (0% 加成)';
+            sel.appendChild(optNone);
+
+            unlockedBgmSongs.forEach(id => {
+                const s = getSongById(id);
+                if (!s) return;
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.innerText = `${s.title} (+${s.bonusPct}%)`;
+                sel.appendChild(opt);
+            });
+
+            if (selectedCafeBgm && !unlockedBgmSongs.includes(selectedCafeBgm)) {
+                selectedCafeBgm = '';
+            }
+            sel.value = selectedCafeBgm;
+            pill.innerText = `營業額加成: +${getCurrentBonusPct()}%`;
+            toggleBtn.innerText = cafeBgmPlaying ? '靜音' : '播放';
+        }
+
+        function stopCafeBgm() {
+            cafeBgmPlaying = false;
+            if (!rRunning) stopSongSynth();
+            const btn = document.getElementById('bgm-toggle-btn');
+            if (btn) btn.innerText = '播放';
+        }
+        function toggleCafeBgm() {
+            if (cafeBgmPlaying) {
+                stopCafeBgm();
+                return;
+            }
+            if (!selectedCafeBgm) {
+                alert('尚未選擇已解鎖的常駐歌曲！請先前往「黑膠唱片與音遊」解鎖歌曲。');
+                return;
+            }
+            const s = getSongById(selectedCafeBgm);
+            if (!s) return;
+            cafeBgmPlaying = true;
+            startSongSynth(s, 0.72);
+            document.getElementById('bgm-toggle-btn').innerText = '靜音';
+        }
+        document.getElementById('bgm-select').addEventListener('change', (e) => {
+            selectedCafeBgm = e.target.value;
+            saveCurrentProgress();
+            document.getElementById('bgm-bonus-pill').innerText = `營業額加成: +${getCurrentBonusPct()}%`;
+            if (cafeBgmPlaying) {
+                if (!selectedCafeBgm) { stopCafeBgm(); }
+                else { startSongSynth(getSongById(selectedCafeBgm), 0.72); }
+            }
+        });
+        document.getElementById('bgm-toggle-btn').addEventListener('click', toggleCafeBgm);
 
         // 登入事件
         document.getElementById('nickname-input').addEventListener('input', (e) => {
             const val = e.target.value.trim();
             const saves = getAllSaves();
             document.getElementById('login-msg').innerText =
-                (val && saves[val]) ? `找到「${val}」的存檔！(營業額 ${saves[val].money} 円・最高 Day ${saves[val].maxUnlockedDay || 1})` : '';
+                (val && saves[val]) ? `找到「${val}」的存檔！(營業額 ${saves[val].money} 最高 Day ${saves[val].maxUnlockedDay || 1})` : '';
         });
         document.getElementById('confirm-login-btn').addEventListener('click', () => {
             const val = document.getElementById('nickname-input').value.trim();
@@ -1340,6 +1686,7 @@
         document.getElementById('switch-user-btn').addEventListener('click', () => {
             stopDayTimer();
             stopRhythmGame(false);
+            stopCafeBgm();
             document.getElementById('nickname-input').value = currentUser || '';
             document.getElementById('login-msg').innerText = '';
             document.getElementById('login-modal').classList.add('show');
@@ -1380,12 +1727,12 @@
             }
         });
 
-        // --- 精美 SVG 前置小動畫（約 12 秒，4 幕淡入淡出 + 鍵盤左右鍵與按鈕切換，第 4 幕往右直接離開） ---
+        // --- 前置小動畫 ---
         const introTexts = [
-            "黃昏時分，你收到了一封舊信與黃銅鑰匙——\n那是長輩留下的昭和老字號《英打喫茶店》。",
+            "黃昏時分，你收到了一封舊信與黃銅鑰匙\n那是長輩留下的昭和老字號《英打喫茶店》。",
             "街道漸漸安靜，紅白條紋遮雨棚下的暖黃燈光依然亮著，\n只是店門已經許久沒有迎來新的客人。",
             "「希望你能用雙手與節奏，端出熱騰騰的咖啡與甜點，\n讓這間老店再次恢復往日的人氣。」",
-            "掛上 OPEN 木牌，擦亮玻璃杯——\n《英打喫茶店》今天正式重新開張！"
+            "掛上 OPEN 木牌，擦亮玻璃杯\n《英打喫茶店》今天正式重新開張！"
         ];
         let introTimer = null;
         let introActive = false;
@@ -1401,41 +1748,24 @@
                 document.getElementById(`dot-${k}`).classList.toggle('active', k === i);
             }
             document.getElementById('intro-text').innerText = introTexts[i];
-
-            // 最後一幕時，將按鈕文字改為「進入遊戲 →」
             const nextBtn = document.getElementById('intro-next-btn');
-            if (nextBtn) {
-                nextBtn.innerText = (i === introTexts.length - 1) ? '進入遊戲 →' : '下一幕 →';
-            }
-            // 第一幕時停用「上一幕」按鈕（視覺更清楚）
+            if (nextBtn) nextBtn.innerText = (i === introTexts.length - 1) ? '進入遊戲 →' : '下一幕 →';
             const prevBtn = document.getElementById('intro-prev-btn');
-            if (prevBtn) {
-                prevBtn.disabled = (i === 0);
-            }
+            if (prevBtn) prevBtn.disabled = (i === 0);
         }
-
         function jumpIntroSlide(delta) {
             if (!introActive) return;
             const target = introStep + delta;
-            // 在最後一幕往右按，直接結束動畫
-            if (target >= introTexts.length) {
-                finishIntro();
-                return;
-            }
-            // 在第一幕往左按，停留在第一幕
+            if (target >= introTexts.length) { finishIntro(); return; }
             if (target < 0) return;
             setIntroSlide(target);
         }
-
         function setIntroSlide(targetIdx) {
             if (!introActive) return;
             showIntroSlide(targetIdx);
-            // 手動切換後，將自動播放計時器重設到該幕的起點，讓後續持續自動播放
             introStartTime = Date.now() - (targetIdx * INTRO_SLIDE_MS);
-            const fillEl = document.getElementById('intro-fill');
-            fillEl.style.width = `${Math.min(100, ((targetIdx * INTRO_SLIDE_MS) / INTRO_TOTAL_MS) * 100)}%`;
+            document.getElementById('intro-fill').style.width = `${Math.min(100, ((targetIdx * INTRO_SLIDE_MS) / INTRO_TOTAL_MS) * 100)}%`;
         }
-
         function startIntroAnimation() {
             const modal = document.getElementById('intro-modal');
             const fillEl = document.getElementById('intro-fill');
@@ -1444,13 +1774,12 @@
             introStartTime = Date.now();
             showIntroSlide(0);
             fillEl.style.width = '0%';
-
             clearInterval(introTimer);
             introTimer = setInterval(() => {
                 const elapsed = Date.now() - introStartTime;
                 fillEl.style.width = `${Math.min(100, (elapsed / INTRO_TOTAL_MS) * 100)}%`;
                 const idx = Math.min(introTexts.length - 1, Math.floor(elapsed / INTRO_SLIDE_MS));
-                if (idx !== introStep) { showIntroSlide(idx); }
+                if (idx !== introStep) showIntroSlide(idx);
                 if (elapsed >= INTRO_TOTAL_MS) finishIntro();
             }, 100);
         }
@@ -1468,13 +1797,8 @@
         }
         window.addEventListener('keydown', (e) => {
             if (!introActive) return;
-            if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                jumpIntroSlide(1);
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                jumpIntroSlide(-1);
-            }
+            if (e.key === 'ArrowRight') { e.preventDefault(); jumpIntroSlide(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); jumpIntroSlide(-1); }
         });
 
         // --- 練習模式選擇 ---
@@ -1535,20 +1859,15 @@
             document.getElementById(`${tab}-panel`).classList.add('active');
 
             if (tab === 'cafe') {
+                refreshBgmBar();
                 if (currentStage === 5 && !dayActive) startDay(currentDay);
                 document.getElementById('cafe-input').focus();
             }
-            if (tab === 'music') updateShopView();
+            if (tab === 'music') {
+                stopCafeBgm();
+                showSongListView();
+            }
             if (tab === 'records') renderRecordsTable();
-        }
-
-        function updateShopView() {
-            document.getElementById('shop-view').style.display = hasRecord ? 'none' : 'block';
-            document.getElementById('music-view').style.display = hasRecord ? 'block' : 'none';
-            const buyBtn = document.getElementById('buy-btn');
-            if (hasRecord) { buyBtn.innerText = "已擁有唱片"; buyBtn.disabled = true; }
-            else if (money < 100) { buyBtn.innerText = "營業額不足 (100 円)"; buyBtn.disabled = false; }
-            else { buyBtn.innerText = "購買黑膠唱片 (100 円)"; buyBtn.disabled = false; }
         }
 
         // --- 正式營業 10 天控制 ---
@@ -1557,7 +1876,6 @@
             dayTimerInterval = null;
             dayActive = false;
         }
-
         function startDay(dayNum) {
             stopDayTimer();
             currentDay = dayNum;
@@ -1576,12 +1894,9 @@
                 if (!dayActive || currentStage !== 5 || activeTab !== 'cafe') return;
                 dayTimeLeft = Math.max(0, +(dayTimeLeft - 0.2).toFixed(1));
                 updateDayTimerUI();
-                if (dayTimeLeft <= 0) {
-                    handleDayFail();
-                }
+                if (dayTimeLeft <= 0) handleDayFail();
             }, 200);
         }
-
         function updateDayTimerUI() {
             const cfg = dayConfigs[currentDay - 1];
             const ratio = Math.max(0, Math.min(1, dayTimeLeft / cfg.timeLimit));
@@ -1590,11 +1905,12 @@
             fill.style.width = `${ratio * 100}%`;
             fill.classList.toggle('danger', ratio < 0.28);
         }
-
         function handleDayClear() {
             stopDayTimer();
             const cfg = dayConfigs[currentDay - 1];
-            const bonus = Math.round(cfg.day * 20 + dayTimeLeft * 2);
+            const bonusPct = getCurrentBonusPct();
+            const baseBonus = Math.round(cfg.day * 20 + dayTimeLeft * 2);
+            const bonus = Math.round(baseBonus * (1 + bonusPct / 100));
             money += bonus;
             if (currentDay >= maxUnlockedDay && maxUnlockedDay < 10) maxUnlockedDay = currentDay + 1;
             saveCurrentProgress();
@@ -1604,10 +1920,11 @@
             const titleEl = document.getElementById('day-result-title');
             const bodyEl = document.getElementById('day-result-body');
             const btnsEl = document.getElementById('day-result-btns');
+            const bgmNote = bonusPct > 0 ? `<br><small style="color:#2e7d32;">（含店內音樂加成 +${bonusPct}%）</small>` : '';
 
             if (currentDay === 10) {
                 titleEl.innerText = "恭喜通關！傳奇喫茶店達成";
-                bodyEl.innerHTML = `你成功撐過了 <strong>Day 10 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus} 円</strong><br>現在店裡每天都高朋滿座！`;
+                bodyEl.innerHTML = `你成功撐過了 <strong>Day 10 滿座祭典</strong>！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>現在店裡每天都高朋滿座！`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(1)">重新挑戰 Day 1</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndOpenMusic()">去玩黑膠音遊</button>
@@ -1615,7 +1932,7 @@
             } else {
                 const nextCfg = dayConfigs[currentDay];
                 titleEl.innerText = `Day ${currentDay} 營業達標！`;
-                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus} 円</strong><br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}・${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
+                bodyEl.innerHTML = `今天順利接待了 <strong>${cfg.customers}</strong> 位客人！<br>剩餘時間獎勵：<strong>+${bonus}</strong>${bgmNote}<br>下一關：<strong>Day ${nextCfg.day}（${nextCfg.label}${nextCfg.customers} 位客人／限時 ${nextCfg.timeLimit} 秒）</strong>`;
                 btnsEl.innerHTML = `
                     <button class="btn" onclick="closeDayResultAndStart(${currentDay + 1})">開始 Day ${currentDay + 1}</button>
                     <button class="btn btn-secondary" onclick="closeDayResultAndStart(${currentDay})">重玩本日</button>
@@ -1623,7 +1940,6 @@
             }
             document.getElementById('day-result-modal').classList.add('show');
         }
-
         function handleDayFail() {
             stopDayTimer();
             const cfg = dayConfigs[currentDay - 1];
@@ -1636,7 +1952,6 @@
             `;
             document.getElementById('day-result-modal').classList.add('show');
         }
-
         function closeDayResultAndStart(dayNum) {
             document.getElementById('day-result-modal').classList.remove('show');
             startDay(dayNum);
@@ -1646,7 +1961,6 @@
             switchTab('music');
         }
 
-        // 選擇天數視窗
         document.getElementById('open-day-select-btn').addEventListener('click', () => {
             const grid = document.getElementById('day-selector-grid');
             grid.innerHTML = '';
@@ -1684,6 +1998,7 @@
             document.getElementById('btn-cafe').classList.add('active');
             updateUI();
             if (s === 5) {
+                refreshBgmBar();
                 startDay(currentDay);
             } else {
                 loadCafeTarget();
@@ -1708,7 +2023,6 @@
                 box.innerHTML = `<div class="sundae-glass"><div class="sundae-sauce" id="st-sauce"></div><div class="sundae-icecream" id="st-icecream"></div><div class="sundae-fruit" id="st-fruit"></div></div>`;
             }
         }
-
         function updateStageAnimation(id, r) {
             const el = (x) => document.getElementById(x);
             if (id === 'soda') {
@@ -1736,7 +2050,6 @@
                 if (el('st-fruit')) el('st-fruit').style.opacity = r >= 1 ? '1' : '0';
             }
         }
-
         function loadCafeTarget() {
             if (currentStage === 5) {
                 const cfg = dayConfigs[currentDay - 1];
@@ -1776,12 +2089,15 @@
                     playWinSound();
                     if (currentStage === 5) {
                         const cfg = dayConfigs[currentDay - 1];
-                        const reward = Math.round(currentOrderObj.reward * cfg.rewardMult);
+                        const bonusPct = getCurrentBonusPct();
+                        const baseReward = Math.round(currentOrderObj.reward * cfg.rewardMult);
+                        const reward = Math.round(baseReward * (1 + bonusPct / 100));
                         money += reward;
                         clearedCount++;
                         dayCustDone++;
                         document.getElementById('day-cust-progress').innerText = `${dayCustDone}/${cfg.customers}`;
-                        document.getElementById('cafe-feedback').innerText = `製作完成！獲得 ${reward} 円`;
+                        document.getElementById('cafe-feedback').innerText =
+                            bonusPct > 0 ? `製作完成！獲得 ${reward} (含音樂加成 +${bonusPct}%)` : `製作完成！獲得 ${reward}`;
 
                         if (dayCustDone >= cfg.customers) {
                             saveCurrentProgress();
@@ -1792,7 +2108,7 @@
                     } else {
                         progress++;
                         money += 25;
-                        document.getElementById('cafe-feedback').innerText = `練習完成 (+25 円)`;
+                        document.getElementById('cafe-feedback').innerText = `練習完成 (+25)`;
                         if (progress >= 10) {
                             if (currentStage === 4) {
                                 document.getElementById('victory-modal').classList.add('show');
@@ -1821,43 +2137,128 @@
                 `<span class="matched">${target.substring(0, input.length)}</span><span class="unmatched">${target.substring(input.length)}</span>`;
         }
 
-        // --- 黑膠 4 軌音遊 ---
-        document.getElementById('buy-btn').addEventListener('click', () => {
-            if (money >= 100) {
-                money -= 100; hasRecord = true;
-                saveCurrentProgress(); updateShopView(); updateUI();
-                playWinSound();
-            } else {
-                alert("營業額不足 100 円！先接待幾位客人賺取營業額吧！");
+        // --- 黑膠唱片選歌單 & 4 軌音遊 ---
+        function renderSongList() {
+            const box = document.getElementById('song-list-container');
+            box.innerHTML = '';
+            SONGS.forEach(s => {
+                const owned = ownedSongs.includes(s.id);
+                const bgmUnlocked = unlockedBgmSongs.includes(s.id);
+                const st = songStats[s.id] || { bestScore: 0, bestCombo: 0 };
+                const isSelected = selectedCafeBgm === s.id;
+
+                const card = document.createElement('div');
+                card.className = 'song-card' + (bgmUnlocked ? ' unlocked' : '');
+
+                let actionsHtml = '';
+                if (!owned) {
+                    actionsHtml = `<button class="btn" onclick="buySong('${s.id}')">購買 (${s.price})</button>`;
+                } else {
+                    actionsHtml += `<button class="btn" onclick="openSongInRhythm('${s.id}')">挑戰音遊</button>`;
+                    if (bgmUnlocked) {
+                        actionsHtml += `<button class="btn ${isSelected ? 'btn-success' : 'btn-secondary'}" onclick="equipCafeBgm('${s.id}')">${isSelected ? '店內播放中' : '設為店內BGM'}</button>`;
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="song-card-info">
+                        <div class="song-title">
+                            ${s.title}
+                            <span class="song-badge">${s.style}</span>
+                            <span class="song-badge bonus">+${s.bonusPct}% 營業額</span>
+                            ${bgmUnlocked ? '<span class="song-badge ok">常駐已解鎖</span>' : ''}
+                        </div>
+                        <div class="song-meta">
+                            長度: ${formatDur(s.durationSec)} • 節奏: ${s.bpm} BPM • 常駐門檻: 得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}<br>
+                            個人紀錄: 最高分 ${st.bestScore} / 最高連擊 ${st.bestCombo}
+                        </div>
+                    </div>
+                    <div class="song-card-actions">${actionsHtml}</div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        function buySong(id) {
+            const s = getSongById(id);
+            if (!s) return;
+            if (ownedSongs.includes(id)) return;
+            if (money < s.price) {
+                alert(`營業額不足！購買「${s.title}」需要 ${s.price}。`);
+                return;
             }
-        });
+            money -= s.price;
+            ownedSongs.push(id);
+            playWinSound();
+            saveCurrentProgress();
+            renderSongList();
+            updateUI();
+        }
+
+        function equipCafeBgm(id) {
+            if (!unlockedBgmSongs.includes(id)) return;
+            selectedCafeBgm = id;
+            saveCurrentProgress();
+            refreshBgmBar();
+            renderSongList();
+            alert(`已將「${getSongById(id).title}」設為店內常駐背景音樂！（營業額加成 +${getSongById(id).bonusPct}%）`);
+        }
+
+        function showSongListView() {
+            stopRhythmGame(false);
+            document.getElementById('shop-view').style.display = 'block';
+            document.getElementById('music-view').style.display = 'none';
+            renderSongList();
+        }
+
+        function openSongInRhythm(id) {
+            const s = getSongById(id);
+            if (!s) return;
+            activeSong = s;
+            stopCafeBgm();
+            document.getElementById('shop-view').style.display = 'none';
+            document.getElementById('music-view').style.display = 'block';
+            document.getElementById('r-song-title').innerText = s.title;
+            document.getElementById('r-song-meta').innerText = `${s.style} • ${s.bpm} BPM • ${formatDur(s.durationSec)}`;
+            document.getElementById('r-time').innerText = `${s.durationSec}s`;
+            document.getElementById('r-score').innerText = '0';
+            document.getElementById('r-combo').innerText = '0';
+            document.getElementById('r-goal-text').innerText = `常駐解鎖條件：得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}`;
+            document.getElementById('r-bonus-text').innerText = `解鎖加成：+${s.bonusPct}% 營業額`;
+            document.getElementById('music-feedback').innerText = '點擊「開始播放音遊」即可隨著節奏敲擊字母！';
+        }
 
         const RHYTHM_KEYS = "asdfjkl;qweruiop";
         let rRunning = false;
         let rNotes = [];
         let rScore = 0;
         let rCombo = 0;
+        let rMaxCombo = 0;
+        let rTimeLeft = 0;
         let rRaf = null;
         let rSpawnTimer = null;
+        let rCountdownTimer = null;
 
         function startRhythmGame() {
-            if (rRunning) return;
+            if (rRunning || !activeSong) return;
+            stopCafeBgm();
             rRunning = true;
-            rScore = 0; rCombo = 0; rNotes = [];
+            rScore = 0; rCombo = 0; rMaxCombo = 0; rNotes = [];
+            rTimeLeft = activeSong.durationSec;
+
             document.getElementById('r-score').innerText = '0';
             document.getElementById('r-combo').innerText = '0';
+            document.getElementById('r-time').innerText = `${rTimeLeft}s`;
             document.getElementById('music-feedback').innerText = '直接按鍵盤上對應的字母即可擊打！';
             document.getElementById('vinyl').classList.add('playing');
             document.getElementById('r-start-btn').disabled = true;
             document.getElementById('r-stop-btn').disabled = false;
 
-            const bassNotes = [196, 246.94, 293.66, 329.63, 293.66, 246.94];
-            let bi = 0;
-            clearInterval(bgmInterval);
-            bgmInterval = setInterval(() => {
-                playTone(bassNotes[bi], 0.24, 'sine', 0.05);
-                bi = (bi + 1) % bassNotes.length;
-            }, 340);
+            startSongSynth(activeSong, 1.0);
+
+            const beatMs = Math.round(60000 / activeSong.bpm);
+            const spawnInterval = Math.max(520, Math.round(beatMs * 1.4));
+            const fallSpeed = 1.65 + (activeSong.bpm - 90) * 0.018;
 
             rSpawnTimer = setInterval(() => {
                 if (!rRunning) return;
@@ -1869,13 +2270,20 @@
                 el.style.top = '-52px';
                 document.getElementById(`lane-${lane}`).appendChild(el);
                 rNotes.push({ char, lane, y: -52, el });
-            }, 950);
+            }, spawnInterval);
+
+            rCountdownTimer = setInterval(() => {
+                if (!rRunning) return;
+                rTimeLeft = Math.max(0, rTimeLeft - 1);
+                document.getElementById('r-time').innerText = `${rTimeLeft}s`;
+                if (rTimeLeft <= 0) stopRhythmGame(true);
+            }, 1000);
 
             function loop() {
                 if (!rRunning) return;
                 for (let i = rNotes.length - 1; i >= 0; i--) {
                     const n = rNotes[i];
-                    n.y += 1.9;
+                    n.y += fallSpeed;
                     n.el.style.top = `${n.y}px`;
                     if (n.y > 275) {
                         n.el.remove();
@@ -1891,22 +2299,50 @@
         }
 
         function stopRhythmGame(settle = true) {
-            if (!rRunning && !settle) return;
+            const wasRunning = rRunning;
             rRunning = false;
             clearInterval(rSpawnTimer);
-            clearInterval(bgmInterval);
+            clearInterval(rCountdownTimer);
+            stopSongSynth();
             cancelAnimationFrame(rRaf);
             document.getElementById('vinyl').classList.remove('playing');
             document.getElementById('r-start-btn').disabled = false;
             document.getElementById('r-stop-btn').disabled = true;
             rNotes.forEach(n => n.el.remove());
             rNotes = [];
-            if (settle && rScore > 0) {
-                const earned = Math.max(10, Math.round(rScore / 4));
+
+            if (settle && wasRunning && activeSong) {
+                const earned = Math.max(0, Math.round(rScore / 4));
                 money += earned;
                 if (rScore > rhythmBest) rhythmBest = rScore;
-                saveCurrentProgress(); updateUI();
-                document.getElementById('music-feedback').innerText = `演奏結束！得分 ${rScore}，獲得營業額 +${earned} 円`;
+
+                if (!songStats[activeSong.id]) songStats[activeSong.id] = { bestScore: 0, bestCombo: 0 };
+                if (rScore > songStats[activeSong.id].bestScore) songStats[activeSong.id].bestScore = rScore;
+                if (rMaxCombo > songStats[activeSong.id].bestCombo) songStats[activeSong.id].bestCombo = rMaxCombo;
+
+                const alreadyUnlocked = unlockedBgmSongs.includes(activeSong.id);
+                const metCondition = (rScore >= activeSong.reqScore || rMaxCombo >= activeSong.reqCombo);
+                let unlockMsg = '';
+
+                if (metCondition && !alreadyUnlocked) {
+                    unlockedBgmSongs.push(activeSong.id);
+                    if (!selectedCafeBgm) selectedCafeBgm = activeSong.id;
+                    unlockMsg = `<br><strong style="color:#2e7d32;">恭喜達成條件！已解鎖「${activeSong.title}」店內常駐播放（+${activeSong.bonusPct}% 營業額）！</strong>`;
+                    playWinSound();
+                } else if (alreadyUnlocked) {
+                    unlockMsg = `<br><small style="color:#2e7d32;">此歌曲已解鎖店內常駐播放（+${activeSong.bonusPct}% 營業額）</small>`;
+                } else {
+                    unlockMsg = `<br><small style="color:#8c2d19;">尚未達成常駐條件（需得分 ≥ ${activeSong.reqScore} 或 Combo ≥ ${activeSong.reqCombo}）</small>`;
+                }
+
+                saveCurrentProgress();
+                refreshBgmBar();
+                updateUI();
+
+                document.getElementById('rhythm-result-title').innerText = `${activeSong.title} 結算`;
+                document.getElementById('rhythm-result-body').innerHTML =
+                    `本次得分：<strong>${rScore}</strong> ／ 最高連擊：<strong>${rMaxCombo}</strong><br>獲得營業額：<strong>+${earned}</strong>${unlockMsg}`;
+                document.getElementById('rhythm-result-modal').classList.add('show');
             }
         }
 
@@ -1920,6 +2356,15 @@
 
         document.getElementById('r-start-btn').addEventListener('click', startRhythmGame);
         document.getElementById('r-stop-btn').addEventListener('click', () => stopRhythmGame(true));
+        document.getElementById('r-back-btn').addEventListener('click', showSongListView);
+        document.getElementById('rhythm-res-replay-btn').addEventListener('click', () => {
+            document.getElementById('rhythm-result-modal').classList.remove('show');
+            startRhythmGame();
+        });
+        document.getElementById('rhythm-res-back-btn').addEventListener('click', () => {
+            document.getElementById('rhythm-result-modal').classList.remove('show');
+            showSongListView();
+        });
 
         window.addEventListener('keydown', (e) => {
             if (!rRunning || activeTab !== 'music') return;
@@ -1936,6 +2381,7 @@
                 hit.el.remove();
                 rNotes.splice(bestIdx, 1);
                 rCombo++;
+                if (rCombo > rMaxCombo) rMaxCombo = rCombo;
                 if (bestDist <= 34) {
                     rScore += 100; playTone(784, 0.12, 'triangle', 0.14); showJudge('PERFECT!', '#ffe082');
                 } else {
@@ -1978,11 +2424,13 @@
                 document.getElementById('prompt-box').style.display = "none";
                 document.getElementById('day-hud').style.display = "block";
                 document.getElementById('tab-buttons').style.display = "flex";
+                document.getElementById('bgm-bar').style.display = "flex";
             } else {
                 document.getElementById('status-text').innerText = stages[currentStage].name;
                 document.getElementById('prompt-box').style.display = "block";
                 document.getElementById('day-hud').style.display = "none";
                 document.getElementById('tab-buttons').style.display = "none";
+                document.getElementById('bgm-bar').style.display = "none";
             }
             for (let i = 1; i <= 5; i++) {
                 document.getElementById(`btn-s${i}`).classList.remove('active');
@@ -1992,6 +2440,8 @@
 
         // 初始化
         initKeyboardUI();
+        refreshBgmBar();
+        renderSongList();
         updateUI();
         loadCafeTarget();
     </script>
