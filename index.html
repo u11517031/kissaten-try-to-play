@@ -715,12 +715,12 @@
     <!-- 1. 暱稱登入視窗 -->
     <div class="modal-overlay show" id="login-modal">
         <div class="modal-card">
-            <h2>歡迎光臨 英打喫茶店</h2>
+            <h2>～歡迎光臨 英打喫茶店～</h2>
             <p style="font-size:0.92rem; line-height:1.55;">
-                請輸入你的<strong>店長暱稱</strong>來開始或繼續遊戲！<br>
-                <small style="color:#7d5a44;">系統會自動從 Google 試算表讀取該暱稱的最新雲端進度（本機不存檔）。</small>
+                請輸入你的<strong>店長名稱</strong>來開始或繼續遊戲！<br>
+                <small style="color:#7d5a44;">系統會自動從 Google 試算表讀取該名稱的最新雲端進度</small>
             </p>
-            <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入暱稱 (例如: 香菇)" maxlength="14">
+            <input type="text" id="nickname-input" class="nickname-input" placeholder="請輸入名稱 " maxlength="14">
             <div class="modal-btns">
                 <button class="btn" id="confirm-login-btn">確認並開始</button>
                 <button class="btn btn-secondary" id="guest-login-btn">訪客模式</button>
@@ -855,7 +855,7 @@
     <!-- 5. 詢問是否進入練習模式 -->
     <div class="modal-overlay" id="practice-choice-modal">
         <div class="modal-card">
-            <h2>準備開店營業了嗎？</h2>
+            <h2>是否準備開店營業？</h2>
             <p style="font-size:0.95rem; line-height:1.6;">在正式迎接第 1 天的客人之前，要先進行 <strong>Stage 1～4 盲打指法練習</strong> 熟悉鍵盤位置嗎？</p>
             <div class="modal-btns">
                 <button class="btn" id="choose-practice-btn">先去練習 (Stage 1~4)</button>
@@ -1124,7 +1124,7 @@
 
         const SONGS = [
             {
-                id: 'neon_shibuya', title: 'Neon Shibuya (霓虹澀谷夜)', style: 'City Pop', difficulty: '★☆☆☆☆',
+                id: 'neon_shibuya', title: 'Neon Shibuya ', difficulty: '★☆☆☆☆',
                 keyPool: 'asdfghjkl', keyLabel: '中排 9 鍵 (a~l)', spawnMs: 1150, fallSpeed: 1.45, durationSec: 75, bpm: 116,
                 price: 0, bonusPct: 10, reqScore: 600, reqCombo: 6,
                 chords: [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[293.66,349.23,440.00,523.25],[196.00,246.94,293.66,349.23]],
@@ -1132,7 +1132,7 @@
                 melody: [523.25,0,587.33,659.25,587.33,0,493.88,392.00,440.00,0,523.25,659.25,587.33,523.25,493.88,0]
             },
             {
-                id: 'harbor_breeze', title: 'Harbor Breeze (橫濱海風)', style: '昭和 City Pop', difficulty: '★★☆☆☆',
+                id: 'harbor_breeze', title: 'Harbor Breeze ',  difficulty: '★★☆☆☆',
                 keyPool: 'qwertyuiopasdfghjkl', keyLabel: '上排＋中排 (q~p、a~l)', spawnMs: 1020, fallSpeed: 1.6, durationSec: 80, bpm: 104,
                 price: 35000, bonusPct: 15, reqScore: 800, reqCombo: 8,
                 chords: [[293.66,369.99,440.00,554.37],[246.94,293.66,369.99,440.00],[261.63,329.63,392.00,493.88],[220.00,277.18,329.63,392.00]],
@@ -1140,7 +1140,7 @@
                 melody: [587.33,659.25,739.99,0,659.25,587.33,493.88,0,523.25,659.25,587.33,493.88,440.00,0,554.37,0]
             },
             {
-                id: 'ginza_velvet', title: 'Ginza Velvet (銀座絲絨咖啡)', style: '昭和 Jazz Pop', difficulty: '★★★☆☆',
+                id: 'ginza_velvet', title: 'Ginza Velvet ',  difficulty: '★★★☆☆',
                 keyPool: 'zxcvbnmasdfghjkl', keyLabel: '下排＋中排 (z~m、a~l)', spawnMs: 920, fallSpeed: 1.75, durationSec: 90, bpm: 94,
                 price: 75000, bonusPct: 20, reqScore: 1000, reqCombo: 10,
                 chords: [[349.23,440.00,523.25,659.25],[329.63,392.00,493.88,587.33],[293.66,349.23,440.00,523.25],[261.63,329.63,392.00,493.88]],
@@ -1148,7 +1148,7 @@
                 melody: [659.25,0,587.33,523.25,493.88,523.25,0,392.00,440.00,523.25,659.25,0,523.25,493.88,440.00,0]
             },
             {
-                id: 'showa_sunset', title: 'Showa Sunset (昭和夕陽電車)', style: '復古 Disco Pop', difficulty: '★★★★☆',
+                id: 'showa_sunset', title: 'Showa Sunset ', difficulty: '★★★★☆',
                 keyPool: 'abcdefghijklmnopqrstuvwxyz', keyLabel: '全字母 (a~z慢速少次)', spawnMs: 1380, fallSpeed: 1.38, durationSec: 70, bpm: 122,
                 price: 120000, bonusPct: 25, reqScore: 1100, reqCombo: 10,
                 chords: [[220.00,261.63,329.63,392.00],[293.66,349.23,440.00,523.25],[196.00,246.94,293.66,349.23],[261.63,329.63,392.00,493.88]],
@@ -1156,7 +1156,7 @@
                 melody: [523.25,659.25,587.33,523.25,659.25,0,783.99,659.25,587.33,493.88,523.25,0,659.25,587.33,523.25,0]
             },
             {
-                id: 'midnight_kissaten', title: 'Midnight Kissaten (午夜純喫茶)', style: 'City Pop 經典', difficulty: '★★★★★',
+                id: 'midnight_kissaten', title: 'Midnight Kissaten ', difficulty: '★★★★★',
                 keyPool: 'abcdefghijklmnopqrstuvwxyz', keyLabel: '全字母 (a~z密集高速)', spawnMs: 680, fallSpeed: 2.1, durationSec: 95, bpm: 110,
                 price: 190000, bonusPct: 35, reqScore: 1500, reqCombo: 15,
                 chords: [[311.13,392.00,466.16,587.33],[261.63,311.13,392.00,466.16],[349.23,415.30,523.25,622.25],[233.08,293.66,349.23,415.30]],
@@ -1200,8 +1200,8 @@
             { day: 14, tier: 7, label: "階級 7 霓虹夜茶", customers: 8, timeLimit: 82, rewardMult: 2.1 },
             { day: 15, tier: 8, label: "階級 8 老店傳奇", customers: 8, timeLimit: 86, rewardMult: 2.3 },
             { day: 16, tier: 8, label: "階級 8 老店傳奇", customers: 9, timeLimit: 92, rewardMult: 2.3 },
-            { day: 17, tier: 9, label: "階級 9 銀座名所", customers: 9, timeLimit: 90, rewardMult: 2.6 },
-            { day: 18, tier: 9, label: "階級 9 銀座名所", customers: 9, timeLimit: 86, rewardMult: 2.6 },
+            { day: 17, tier: 9, label: "階級 9 當地名所", customers: 9, timeLimit: 90, rewardMult: 2.6 },
+            { day: 18, tier: 9, label: "階級 9 當地名所", customers: 9, timeLimit: 86, rewardMult: 2.6 },
             { day: 19, tier: 10, label: "階級 10 百年老店", customers: 10, timeLimit: 98, rewardMult: 3.0 },
             { day: 20, tier: 10, label: "階級 10 滿座祭典", customers: 10, timeLimit: 95, rewardMult: 3.5 }
         ];
