@@ -49,7 +49,7 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .signboard {
             text-align: center;
@@ -72,6 +72,46 @@
             font-weight: bold;
             letter-spacing: 2px;
             margin-top: 2px;
+        }
+
+        /* 營業選單：移至介面上方橫向排列 */
+        .top-nav-wrap {
+            width: 100%;
+            max-width: 1220px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 3px solid var(--main-brick);
+            border-radius: 14px;
+            padding: 8px 16px;
+            box-shadow: 4px 4px 0px var(--main-brick);
+        }
+        .tab-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--main-brick);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 2.5px 0 var(--main-brick);
+            white-space: nowrap;
+            transition: all 0.1s ease;
+        }
+        .tab-btn:active { transform: translateY(2px); box-shadow: none; }
+        .tab-btn.active {
+            background: var(--main-brick);
+            color: #fff8f0;
+            box-shadow: 0 2.5px 0 var(--accent-gold);
         }
 
         /* 三欄式寬敞排版 */
@@ -131,32 +171,6 @@
         }
         .stage-btn.final-shop.active {
             background: #1b5e20;
-            box-shadow: 0 2px 0 var(--accent-gold);
-        }
-
-        .tab-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            margin-top: 6px;
-            padding-top: 8px;
-            border-top: 2px dashed #d2b48c;
-        }
-        .tab-btn {
-            width: 100%;
-            padding: 8px 6px;
-            border: 2px solid var(--main-brick);
-            background: var(--bg-cream);
-            color: var(--text-dark);
-            font-weight: bold;
-            font-size: 0.84rem;
-            cursor: pointer;
-            border-radius: 8px;
-            box-shadow: 0 2px 0 var(--main-brick);
-        }
-        .tab-btn.active {
-            background: var(--main-brick);
-            color: #fff8f0;
             box-shadow: 0 2px 0 var(--accent-gold);
         }
 
@@ -704,9 +718,9 @@
             .app-layout { grid-template-columns: 1fr; }
             .side-card { flex-direction: row; flex-wrap: wrap; justify-content: center; }
             .side-title { width: 100%; }
-            .stage-btn, .tab-btn, .btn-side { width: auto; flex: 1 1 130px; }
-            .tab-buttons { width: 100%; flex-direction: row; border-top: none; padding-top: 0; margin-top: 0; }
+            .stage-btn, .btn-side { width: auto; flex: 1 1 130px; }
             .stat-box { flex: 1 1 90px; }
+            .tab-btn { padding: 7px 14px; font-size: 0.84rem; }
         }
     </style>
 </head>
@@ -731,7 +745,7 @@
     <!-- 2. 音量調整選單 -->
     <div class="modal-overlay" id="volume-modal">
         <div class="modal-card" style="max-width:400px;">
-            <h2>🔊 音量設定</h2>
+            <h2> 音量設定</h2>
             <div class="vol-row">
                 <span>背景音樂</span>
                 <input type="range" id="bgm-vol-slider" min="0" max="100" value="70">
@@ -751,7 +765,7 @@
     <!-- 3. 暫停視窗 -->
     <div class="modal-overlay" id="pause-modal">
         <div class="modal-card" style="max-width:380px;">
-            <h2>⏸ 遊戲暫停中</h2>
+            <h2> 遊戲暫停中</h2>
             <p style="font-size:0.92rem; color:#6e503c;">計時已暫停。點擊下方按鈕或再按一次 <strong>空白鍵</strong> 即可繼續！</p>
             <div class="modal-btns">
                 <button class="btn btn-success" id="resume-btn">繼續遊戲</button>
@@ -914,9 +928,18 @@
         </div>
     </div>
 
+    <!-- 營業選單：已移至介面上方 -->
+    <div class="top-nav-wrap">
+        <div class="tab-buttons" id="tab-buttons" style="display: none;">
+            <button class="tab-btn active" id="btn-cafe">喫茶店經營</button>
+            <button class="tab-btn" id="btn-music">黑膠唱片與音遊</button>
+            <button class="tab-btn" id="btn-records">本次遊玩紀錄</button>
+        </div>
+    </div>
+
     <!-- 三欄式主畫面 -->
     <div class="app-layout">
-        <!-- 左邊欄：關卡與模式選單 -->
+        <!-- 左邊欄：關卡選擇 -->
         <aside class="side-card">
             <div class="side-title">關卡選擇</div>
             <button class="stage-btn active" id="btn-s1" onclick="selectStage(1)">Stage 1<br><small>左手基準</small></button>
@@ -924,13 +947,6 @@
             <button class="stage-btn" id="btn-s3" onclick="selectStage(3)">Stage 3<br><small>左右混合</small></button>
             <button class="stage-btn" id="btn-s4" onclick="selectStage(4)">Stage 4<br><small>大師單字</small></button>
             <button class="stage-btn final-shop" id="btn-s5" onclick="selectStage(5)">正式營業<br><small>Day 1 ~ 20</small></button>
-
-            <div class="tab-buttons" id="tab-buttons" style="display: none;">
-                <div class="side-title" style="border-bottom:none; padding-bottom:0; margin-bottom:2px;">營業選單</div>
-                <button class="tab-btn active" id="btn-cafe">喫茶店經營</button>
-                <button class="tab-btn" id="btn-music">黑膠唱片與音遊</button>
-                <button class="tab-btn" id="btn-records">本次遊玩紀錄</button>
-            </div>
         </aside>
 
         <!-- 中間欄：主遊戲舞台 -->
@@ -963,7 +979,7 @@
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span>客人: <strong id="day-cust-progress">0/3</strong></span>
                                 <span>剩餘: <strong id="day-timer-text">55s</strong></span>
-                                <button class="btn-mini" style="background:#8c2d19;" id="pause-btn">⏸ 暫停</button>
+                                <button class="btn-mini" style="background:#8c2d19;" id="pause-btn"> 暫停</button>
                                 <button class="btn-mini" style="background:#7d5a44;" id="open-day-select-btn">選天數</button>
                             </div>
                         </div>
@@ -1037,7 +1053,7 @@
                 <div id="music-panel" class="game-panel">
                     <div id="shop-view" style="width: 100%;">
                         <p style="text-align:center; font-weight:bold; color:#7d5a44; margin:0 0 10px 0; font-size:0.88rem;">
-                            昭和唱片行 & 點唱機選單 — 達成指定「分數」或「連擊 Combo」即可解鎖店內常駐播放與營業額加成！
+                            昭和唱片行 & 點唱機選單  達成指定「分數」或「連擊 Combo」即可解鎖店內常駐播放與營業額加成！
                         </p>
                         <div id="song-list-container"></div>
                     </div>
@@ -1048,7 +1064,7 @@
                                 <div class="vinyl-record" id="vinyl"><div class="vinyl-center"></div></div>
                                 <div>
                                     <div style="font-weight:bold; color:#ffd27a; font-size:0.98rem;" id="r-song-title">Neon Shibuya</div>
-                                    <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop · 116 BPM · 01:15</div>
+                                    <div style="font-size:0.78rem; opacity:0.85;" id="r-song-meta">City Pop  116 BPM  01:15</div>
                                 </div>
                             </div>
                             <div class="rhythm-stats">
@@ -1060,7 +1076,7 @@
 
                         <div class="rhythm-goal-bar">
                             <span id="r-key-hint" style="color:#5c3a21;">指法範圍：a s d f g h j k l</span>
-                            <span id="r-goal-text">常駐條件：得分 ≥ 600 或 Combo ≥ 6</span>
+                            <span id="r-goal-text">常駐條件：得分  600 或 Combo  6</span>
                             <span id="r-bonus-text" style="color:#2e7d32;">解鎖加成：+10% 營業額</span>
                         </div>
 
@@ -1075,7 +1091,7 @@
 
                         <div class="rhythm-controls">
                             <button class="btn" id="r-start-btn">開始播放音遊</button>
-                            <button class="btn btn-secondary" id="r-pause-btn" disabled>⏸ 暫停</button>
+                            <button class="btn btn-secondary" id="r-pause-btn" disabled> 暫停</button>
                             <button class="btn btn-secondary" id="r-stop-btn" disabled>停止並結算</button>
                             <button class="btn btn-danger" id="r-back-btn">← 返回選歌單</button>
                         </div>
@@ -1086,7 +1102,7 @@
                 <!-- 面板三：本次遊玩紀錄表 -->
                 <div id="records-panel" class="game-panel">
                     <h3 style="margin:0 0 6px 0; color:var(--main-brick);">本次遊玩紀錄</h3>
-                    <p style="font-size:0.86rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；結束前請點擊右側「☁ 同步雲端」存檔，下次輸入相同暱稱即可自動讀取接續遊玩。</p>
+                    <p style="font-size:0.86rem; margin:0 0 10px 0; color:#666;">本遊戲已關閉本機自動存檔；結束前請點擊右側「 同步雲端」存檔，下次輸入相同暱稱即可自動讀取接續遊玩。</p>
                     <table class="record-list">
                         <thead>
                             <tr><th>玩家暱稱</th><th>最高營業日</th><th>營業額</th><th>接待數</th><th>音遊高分</th><th>正確率</th></tr>
@@ -1112,9 +1128,9 @@
                 <div class="stat-label">打字正確率</div>
                 <div class="stat-value"><span id="accuracy">100</span>%</div>
             </div>
-            <button class="btn-side" style="background:#5c3a21;" id="open-volume-btn">🔊 音量設定</button>
+            <button class="btn-side" style="background:#5c3a21;" id="open-volume-btn"> 音量設定</button>
             <button class="btn-side" id="switch-user-btn">切換店長暱稱</button>
-            <button class="btn-side" style="background:#2e7d32; border-color:#1b5e20; box-shadow:0 2.5px 0 #1b5e20;" id="gdrive-sync-btn">☁ 同步雲端</button>
+            <button class="btn-side" style="background:#2e7d32; border-color:#1b5e20; box-shadow:0 2.5px 0 #1b5e20;" id="gdrive-sync-btn"> 同步雲端</button>
         </aside>
     </div>
 
@@ -1491,7 +1507,7 @@
             const val = document.getElementById('nickname-input').value.trim();
             if (!val) { alert("請輸入暱稱，或選擇「訪客模式」喔！"); return; }
             const btn = document.getElementById('confirm-login-btn'), old = btn.innerText;
-            btn.disabled = true; btn.innerText = "⏳ 讀取雲端存檔中...";
+            btn.disabled = true; btn.innerText = " 讀取雲端存檔中...";
             resetSessionData(val);
             try {
                 const res = await fetch(GAS_WEBAPP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "load", nickname: val }) });
@@ -1719,7 +1735,7 @@
                 let actions = !owned
                     ? `<button class="btn" onclick="buySong('${s.id}')">購買 (${s.price.toLocaleString()} 元)</button>`
                     : `<button class="btn" onclick="openSongInRhythm('${s.id}')">挑戰音遊</button>` + (bgmUnlocked ? `<button class="btn ${selectedCafeBgm===s.id?'btn-success':'btn-secondary'}" onclick="equipCafeBgm('${s.id}')">${selectedCafeBgm===s.id?'播放中':'設為BGM'}</button>` : '');
-                card.innerHTML = `<div class="song-card-info"><div class="song-title">${s.title} <span class="song-badge diff">${s.difficulty}</span> <span class="song-badge bonus">+${s.bonusPct}%</span> ${bgmUnlocked?'<span class="song-badge ok">已解鎖</span>':''}</div><div class="song-meta">指法：<strong>${s.keyLabel}</strong> · 門檻: 得分≥${s.reqScore} 或 Combo≥${s.reqCombo} · 最高 ${st.bestScore}分</div></div><div class="song-card-actions">${actions}</div>`;
+                card.innerHTML = `<div class="song-card-info"><div class="song-title">${s.title} <span class="song-badge diff">${s.difficulty}</span> <span class="song-badge bonus">+${s.bonusPct}%</span> ${bgmUnlocked?'<span class="song-badge ok">已解鎖</span>':''}</div><div class="song-meta">指法：<strong>${s.keyLabel}</strong>  門檻: 得分${s.reqScore} 或 Combo${s.reqCombo}  最高 ${st.bestScore}分</div></div><div class="song-card-actions">${actions}</div>`;
                 box.appendChild(card);
             });
         }
@@ -1733,11 +1749,11 @@
         function openSongInRhythm(id) {
             const s = getSongById(id); if (!s) return; activeSong = s; stopCafeBgm();
             document.getElementById('shop-view').style.display = 'none'; document.getElementById('music-view').style.display = 'block';
-            document.getElementById('r-song-title').innerText = `${s.title} · ${s.difficulty}`;
-            document.getElementById('r-song-meta').innerText = `${s.style} · ${s.bpm} BPM · ${formatDur(s.durationSec)}`;
+            document.getElementById('r-song-title').innerText = `${s.title}  ${s.difficulty}`;
+            document.getElementById('r-song-meta').innerText = `${s.style}  ${s.bpm} BPM  ${formatDur(s.durationSec)}`;
             document.getElementById('r-time').innerText = `${s.durationSec}s`; document.getElementById('r-score').innerText = '0'; document.getElementById('r-combo').innerText = '0';
             document.getElementById('r-key-hint').innerText = `指法：${s.keyLabel}`;
-            document.getElementById('r-goal-text').innerText = `門檻：得分 ≥ ${s.reqScore} 或 Combo ≥ ${s.reqCombo}`;
+            document.getElementById('r-goal-text').innerText = `門檻：得分  ${s.reqScore} 或 Combo  ${s.reqCombo}`;
             document.getElementById('r-bonus-text').innerText = `加成：+${s.bonusPct}% 營業額`;
         }
 
@@ -1838,7 +1854,7 @@
 
         document.getElementById('gdrive-sync-btn').addEventListener('click', async () => {
             const btn = document.getElementById('gdrive-sync-btn'), old = btn.innerText;
-            btn.disabled = true; btn.innerText = "⏳ 同步中...";
+            btn.disabled = true; btn.innerText = " 同步中...";
             const acc = totalTyped === 0 ? 100 : Math.round((correctTyped / totalTyped) * 100);
             try {
                 const res = await fetch(GAS_WEBAPP_URL, {
